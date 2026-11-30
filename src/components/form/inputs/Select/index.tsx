@@ -122,8 +122,6 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
   const [open, setOpen] = React.useState(false)
   // rem widths reserved at the end of the input for the clear and dropdown adornments
   const reservedSingleEndAdornmentWidth = 2
-  const reservedMultipleTagsEndAdornmentWidth = 2.2
-  const reservedMultipleWithCounterEndAdornmentWidth = 3
   const wrapperRef = React.useRef<HTMLDivElement>(null)
 
   const {
@@ -191,11 +189,6 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
 
   const selectedTagCount =
     multiple && Array.isArray(resolvedValue) ? resolvedValue.length : 0
-  const hasLimitTagCounter =
-    multiple && (limitTags ?? -1) > -1 && selectedTagCount > (limitTags ?? -1)
-  const reservedMultipleEndAdornmentWidth = hasLimitTagCounter
-    ? reservedMultipleWithCounterEndAdornmentWidth
-    : reservedMultipleTagsEndAdornmentWidth
 
   const [inputValue, setInputValue] = React.useState('')
   const resolvedInputValue = dropdownSearch ? '' : inputValue
@@ -396,6 +389,7 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
       <Autocomplete
         id={id}
         ref={wrapperRef}
+        fullWidth
         open={open}
         onOpen={() => setOpen(true)}
         multiple={multiple}
@@ -476,6 +470,7 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
         renderInput={(params) => (
           <TextField
             {...params}
+            fullWidth
             disabled={disabled}
             error={hasError}
             placeholder={
@@ -494,9 +489,19 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
               ...(multiple
                 ? {
                     '& .MuiAutocomplete-inputRoot': {
+                      display: 'flex',
                       alignItems: 'center',
                       flexWrap: 'nowrap',
-                      pr: `calc(${reservedMultipleEndAdornmentWidth}rem) !important`,
+                      boxSizing: 'border-box',
+                      pr: spacingRoleBasedTokens['padding-md'],
+                    },
+                    '& .MuiAutocomplete-input': {
+                      width: 0,
+                      minWidth: 0,
+                      flexGrow: 0,
+                    },
+                    '& .MuiAutocomplete-tag': {
+                      display: 'none',
                     },
                   }
                 : {
@@ -793,9 +798,12 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
           return (
             <span
               style={{
+                display: 'block',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
+                flex: 1,
+                minWidth: 0,
               }}
             >
               {withOverflow}
