@@ -112,7 +112,6 @@ function RcSesPhoneInputFormControl(props: Props) {
   }
 
   const open = Boolean(anchorEl)
-  const dialogId = useId()
   const popperId = useId()
 
   const countryOptions = React.useMemo(
