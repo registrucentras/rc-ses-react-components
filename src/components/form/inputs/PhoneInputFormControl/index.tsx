@@ -15,7 +15,7 @@ import Autocomplete, {
 } from '@mui/material/Autocomplete'
 import countriesList from 'countries-phone-masks'
 import { Mask } from 'maska'
-import React, { useMemo } from 'react'
+import React, { useId, useMemo } from 'react'
 import { UseControllerProps, useController } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -112,7 +112,8 @@ function RcSesPhoneInputFormControl(props: Props) {
   }
 
   const open = Boolean(anchorEl)
-  const popperId = open && id ? `${id}-country-select-popup` : undefined
+  const dialogId = useId()
+  const popperId = useId()
 
   const countryOptions = React.useMemo(
     () =>
@@ -147,9 +148,9 @@ function RcSesPhoneInputFormControl(props: Props) {
               >
                 <InputAdornment position='start' sx={{ mr: 0 }}>
                   <Button
-                    aria-describedby={popperId}
+                    aria-controls={popperId}
+                    aria-expanded={open}
                     aria-label={t('aria.countrySelectorLabel')}
-                    aria-haspopup='dialog'
                     color='inherit'
                     disabled={disabled}
                     onClick={handleClick}
@@ -211,7 +212,6 @@ function RcSesPhoneInputFormControl(props: Props) {
       />
       <Popper
         anchorEl={anchorEl}
-        id={popperId}
         open={open}
         placement='bottom-start'
         modifiers={[
@@ -233,7 +233,7 @@ function RcSesPhoneInputFormControl(props: Props) {
         }}
       >
         <ClickAwayListener onClickAway={handleClose}>
-          <Box role='dialog'>
+          <Box id={popperId} role='dialog' aria-label={t('aria.countrySelectorLabel')}>
             <Autocomplete
               disableClearable
               disableListWrap

@@ -64,7 +64,10 @@
     },
 
     "RcSesFileDropzone": {
-      "label": "Drag and drop file over this area or <1>click here</1> to browse"
+      "label": "Drag and drop file over this area or <1>click here</1> to browse",
+      "aria": {
+        "dropzoneLabel": "File upload area"
+      }
     },
 
     "RcSesFileUpload": {

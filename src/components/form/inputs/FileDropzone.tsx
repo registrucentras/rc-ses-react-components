@@ -1,4 +1,4 @@
-import { Box, IconButton, Stack, Typography, styled } from '@mui/material'
+import { Box, IconButton, Stack, Typography } from '@mui/material'
 import React, { useCallback, useMemo } from 'react'
 import type { DropzoneOptions } from 'react-dropzone'
 import { useDropzone } from 'react-dropzone'
@@ -16,12 +16,6 @@ import { typographyTokens } from '@/theme/typographyTokens'
 import RcSesFormControlWrapper, {
   RcSesFormControlWrapperProps,
 } from '../components/FormControlWrapper'
-
-const StyledCloseIcon = styled(XCircleFillIcon)({
-  '& svg path': {
-    fill: colorTokens['text-default'],
-  },
-})
 
 type TControllerProps = UseControllerProps<any, any>
 type ImmediateControllerProps = 'control' | 'disabled' | 'rules'
@@ -185,7 +179,7 @@ function RcSesFileDropzone(props: Props) {
 
                     <Box sx={{ ml: 'auto' }}>
                       <IconButton size='small' onClick={(e) => onRemoveFile(e, index)}>
-                        <StyledCloseIcon />
+                        <XCircleFillIcon fillColor={colorTokens['text-default']} />
                       </IconButton>
                     </Box>
                   </Stack>
