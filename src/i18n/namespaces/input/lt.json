@@ -64,7 +64,10 @@
     },
 
     "RcSesFileDropzone": {
-      "label": "Nutempkite failą čia arba <1>įkelkite</1> iš kompiuterio"
+      "label": "Nutempkite failą čia arba <1>įkelkite</1> iš kompiuterio",
+      "aria": {
+        "dropzoneLabel": "Failų įkėlimo sritis"
+      }
     },
 
     "RcSesFileUpload": {
@@ -133,7 +136,8 @@
 
     "RcSesBottomSheet": {
       "aria": {
-        "back": "Atgal"
+        "back": "Atgal",
+        "close": "Uždaryti"
       }
     },
 
