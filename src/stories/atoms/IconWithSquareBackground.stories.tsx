@@ -15,7 +15,7 @@ const meta: Meta<typeof RcSesIconWithSquareBackground> = {
     },
     variant: {
       control: { type: 'select' },
-      options: ['solid', 'soft', 'muted'],
+      options: ['solid', 'soft', 'muted', 'cyan'],
     },
   },
 }

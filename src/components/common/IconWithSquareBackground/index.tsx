@@ -7,7 +7,7 @@ import { colorTokens } from '@/theme/colorTokens'
 import { sizeTokens } from '@/theme/sizeTokens'
 
 type SquareTileSize = 40 | 44
-type SquareTileVariant = 'solid' | 'soft' | 'muted'
+type SquareTileVariant = 'solid' | 'soft' | 'muted' | 'cyan'
 
 interface Props {
   Icon: React.JSXElementConstructor<IconProps>
@@ -38,6 +38,11 @@ function IconWithSquareBackground(props: Props) {
     iconColor: string
   }>(() => {
     switch (variant) {
+      case 'cyan':
+        return {
+          backgroundColor: 'var(--rc-color-cyans-50)',
+          iconColor: colorTokens['text-default'],
+        }
       case 'soft':
         return {
           backgroundColor: colorTokens['surface-brand-subtle'],

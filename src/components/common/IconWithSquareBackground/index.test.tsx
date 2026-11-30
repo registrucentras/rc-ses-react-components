@@ -40,7 +40,7 @@ describe('RcSesIconWithSquareBackground', () => {
     expect(root).toHaveStyle({ height: '2.5rem', width: '2.5rem' })
   })
 
-  test.each(['solid', 'soft', 'muted'] as const)(
+  test.each(['solid', 'soft', 'muted', 'cyan'] as const)(
     'renders without crashing for the %s variant',
     (variant) => {
       const { container } = renderTile(
