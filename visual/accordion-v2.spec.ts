@@ -2,6 +2,29 @@ import { expect, test } from '@playwright/test'
 
 import expectNoSeriousA11yIssues from './a11y'
 
+const formWidths = [375, 768, 1440]
+
+formWidths.forEach((width) => {
+  test(`existing form container keeps v2 cards inset at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 })
+    await page.goto('/iframe.html?id=organisms-serviceformcontainer--main&viewMode=story')
+    const container = page.locator('.MuiContainer-root').first()
+    const card = container.locator('.MuiAccordion-root').first()
+    await expect(card).toBeVisible()
+    const padding = width < 600 ? 16 : 24
+    await expect(container).toHaveCSS('padding-left', `${padding}px`)
+    await expect(container).toHaveCSS('padding-right', `${padding}px`)
+    await expect(container).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    const outer = (await container.boundingBox())!
+    const inner = (await card.boundingBox())!
+    expect(inner.x - outer.x).toBeCloseTo(padding, 1)
+    expect(outer.x + outer.width - inner.x - inner.width).toBeCloseTo(padding, 1)
+    await expect(page).toHaveScreenshot(`accordion-form-container-${width}.png`, {
+      fullPage: true,
+    })
+  })
+})
+
 test('default disclosure keyboard, regions, disabled and pinned semantics', async ({
   page,
 }) => {

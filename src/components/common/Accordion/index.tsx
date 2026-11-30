@@ -229,7 +229,7 @@ function RcSesAccordion({
         >
           {menu && Icon && (
             <Box component='span' aria-hidden='true'>
-              <IconWithSquareBackground Icon={Icon} size={24} variant='soft' />
+              <IconWithSquareBackground Icon={Icon} size={24} variant='cyan' />
             </Box>
           )}
           {text}
