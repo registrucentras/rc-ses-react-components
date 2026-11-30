@@ -495,6 +495,7 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
                 ? {
                     '& .MuiAutocomplete-inputRoot': {
                       alignItems: 'center',
+                      flexWrap: 'nowrap',
                       pr: `calc(${reservedMultipleEndAdornmentWidth}rem) !important`,
                     },
                   }
