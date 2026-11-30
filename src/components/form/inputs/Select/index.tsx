@@ -789,7 +789,17 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
               ? `${summary}, ${t('hiddenTagOverflow', { count: hiddenTagCount })}`
               : summary
 
-          return <span>{withOverflow}</span>
+          return (
+            <span
+              style={{
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {withOverflow}
+            </span>
+          )
         }}
         {...slotProps?.field}
         sx={[
