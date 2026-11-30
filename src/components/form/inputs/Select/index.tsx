@@ -499,6 +499,7 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
                       width: 0,
                       minWidth: 0,
                       flexGrow: 0,
+                      caretColor: 'transparent',
                     },
                     '& .MuiAutocomplete-tag': {
                       display: 'none',
