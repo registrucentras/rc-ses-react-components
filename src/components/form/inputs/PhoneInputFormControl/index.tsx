@@ -15,7 +15,7 @@ import Autocomplete, {
 } from '@mui/material/Autocomplete'
 import countriesList from 'countries-phone-masks'
 import { Mask } from 'maska'
-import React, { useMemo } from 'react'
+import React, { useId, useMemo } from 'react'
 import { UseControllerProps, useController } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
@@ -69,7 +69,7 @@ function RcSesPhoneInputFormControl(props: Props) {
     keyPrefix: 'components.RcSesPhoneInputFormControl',
   })
 
-  const { id, control, name, rules, slotProps } = props
+  const { id, control, name, rules, slotProps, disabled, errors } = props
 
   const [country, setCountry] = React.useState<Country>(DEFAULT_COUNTRY)
 
@@ -112,7 +112,7 @@ function RcSesPhoneInputFormControl(props: Props) {
   }
 
   const open = Boolean(anchorEl)
-  const popperId = open ? 'phoneNumberAutocomplete' : undefined
+  const popperId = useId()
 
   const countryOptions = React.useMemo(
     () =>
@@ -128,6 +128,8 @@ function RcSesPhoneInputFormControl(props: Props) {
       <TextField
         {...controllerProps}
         fullWidth
+        disabled={disabled}
+        error={!!errors}
         slotProps={{
           // Was inputProps: targets the native <input>.
           htmlInput: {
@@ -145,10 +147,11 @@ function RcSesPhoneInputFormControl(props: Props) {
               >
                 <InputAdornment position='start' sx={{ mr: 0 }}>
                   <Button
-                    aria-describedby={popperId}
+                    aria-controls={popperId}
+                    aria-expanded={open}
                     aria-label={t('aria.countrySelectorLabel')}
-                    aria-haspopup
                     color='inherit'
+                    disabled={disabled}
                     onClick={handleClick}
                     sx={{
                       backgroundColor: colorTokens['surface-base'],
@@ -208,23 +211,28 @@ function RcSesPhoneInputFormControl(props: Props) {
       />
       <Popper
         anchorEl={anchorEl}
-        id={popperId}
         open={open}
         placement='bottom-start'
-        role='menu'
+        modifiers={[
+          {
+            name: 'offset',
+            options: {
+              offset: [0, 8],
+            },
+          },
+        ]}
         sx={{
           backgroundColor: colorTokens['surface-base'],
           border: `${borderTokens['stroke-1']} solid ${colorTokens['border-subtle']}`,
           borderRadius: borderTokens['radius-8'],
           boxShadow: effectTokens['elevation-md'],
-
           color: colorTokens['text-default'],
           width: '18.75rem',
           zIndex: theme.zIndex.modal,
         }}
       >
         <ClickAwayListener onClickAway={handleClose}>
-          <Box>
+          <Box id={popperId} role='dialog' aria-label={t('aria.countrySelectorLabel')}>
             <Autocomplete
               disableClearable
               disableListWrap
@@ -239,6 +247,12 @@ function RcSesPhoneInputFormControl(props: Props) {
                 setAnchorEl(null)
                 setCountry(selection)
                 controllerProps.onChange('')
+              }}
+              onKeyDown={(e) => {
+                // ESC closes the popup
+                if (e.key === 'Escape') {
+                  handleClose()
+                }
               }}
               open
               options={countryOptions}
