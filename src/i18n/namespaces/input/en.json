@@ -133,8 +133,7 @@
 
     "RcSesBottomSheet": {
       "aria": {
-        "back": "Back",
-        "close": "Close"
+        "back": "Back"
       }
     },
 

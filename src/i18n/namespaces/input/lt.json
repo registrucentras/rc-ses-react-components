@@ -133,8 +133,7 @@
 
     "RcSesBottomSheet": {
       "aria": {
-        "back": "Atgal",
-        "close": "Uždaryti"
+        "back": "Atgal"
       }
     },
 
