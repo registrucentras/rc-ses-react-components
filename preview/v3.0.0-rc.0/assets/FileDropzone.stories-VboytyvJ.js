@@ -1,0 +1,16 @@
+import{j as r}from"./iframe-BnXr7E48.js";import{u as l}from"./index.esm-DaF28Qyc.js";import{R as t,F as d}from"./FileUploadTokenPreview-CQf8Bwa3.js";import{F as u}from"./FieldPreviewRow-BgKmV0-I.js";import{F as c}from"./FieldView-CkQ6-Aau.js";import{F as b}from"./Fields-DeEG-r8K.js";import{P as f}from"./PreviewTitle-CXTXFmyo.js";import"./preload-helper-PPVm8Dsz.js";import"./IconWithCircularBackground-C8NEEI9U.js";import"./Box-Cii-rDsG.js";import"./generateUtilityClasses-DGi4yQgU.js";import"./index-BERkyrTP.js";import"./useTranslation-DbxEyekU.js";import"./index--v2bRsTS.js";import"./index-mJb2NYdf.js";import"./getThemeProps-DJPVgPk2.js";import"./FormControl-xCZVcGzJ.js";import"./useFormControl-DVovREeE.js";import"./isMuiElement-DXMFBlNj.js";import"./memoTheme-BoWy4_hd.js";import"./FormLabel-BTu4UFpN.js";import"./createSimplePaletteValueFilter-bm0fmN_7.js";import"./FormHelperText-28vHyA79.js";import"./v4-Dnyct6Ft.js";import"./Stack-BghHxUBm.js";import"./styled-Cy28ZVuB.js";import"./useThemeProps-CMqPHzV6.js";import"./Typography-CkSmSrI4.js";import"./IconButton-Ck2pfqmM.js";import"./utils-CDc0CroC.js";import"./ButtonBase-DRE5wglQ.js";import"./useTheme-EqNMRbo7.js";import"./useTimeout-BR3STihP.js";import"./useReducedMotion-BZPC5lrN.js";import"./CircularProgress-DF8pdFJR.js";import"./Button-lMmB5Bsi.js";const $={title:"Organisms/FileDropzone",component:t,argTypes:{control:{table:{disable:!0}},errors:{table:{disable:!0}},rules:{table:{disable:!0}},name:{table:{disable:!0}},id:{table:{disable:!0}}},tags:["autodocs"]};function x(i){const{control:a,formState:{errors:n}}=l({mode:"all",defaultValues:{documents:[],documentsDisabled:[],documentsError:[]}}),{label:p,slotProps:m}=i;return r.jsxs(b,{children:[r.jsx(c,{children:r.jsx(t,{id:"documents",name:"documents",control:a,rules:{required:!0},label:p,errors:n?.documents,slotProps:m})}),r.jsxs(u,{children:[r.jsx(f,{children:"State previews"}),r.jsx(t,{id:"documentsDisabled",name:"documentsDisabled",control:a,rules:{required:!0},label:"Disabled",disabled:!0,errors:n?.documentsDisabled,slotProps:m}),r.jsx(t,{id:"documentsError",name:"documentsError",control:a,rules:{required:!0},label:"Error",errors:{message:"Error Message",type:"required"},slotProps:m})]})]})}const e={render:i=>r.jsx(x,{...i}),args:{label:"Upload files",slotProps:{wrapper:{labelSubtitle:"Tinkami formatai: .doc, .docx, .pdf"}}}},o={render:()=>r.jsx(d,{dropzone:!0})},s={render:()=>r.jsx(d,{dropzone:!0,overrides:!0})};e.parameters={...e.parameters,docs:{...e.parameters?.docs,source:{originalSource:`{
+  render: args => <FileDropzoneDemo {...args} />,
+  args: {
+    label: 'Upload files',
+    slotProps: {
+      wrapper: {
+        labelSubtitle: 'Tinkami formatai: .doc, .docx, .pdf'
+      }
+    }
+  }
+}`,...e.parameters?.docs?.source}}};o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  render: () => <FileUploadTokenPreview dropzone />
+}`,...o.parameters?.docs?.source}}};s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  render: () => <FileUploadTokenPreview dropzone overrides />
+}`,...s.parameters?.docs?.source}}};const rr=["Main","TokenBindings","TokenOverrides"];export{e as Main,o as TokenBindings,s as TokenOverrides,rr as __namedExportsOrder,$ as default};
+//# sourceMappingURL=FileDropzone.stories-VboytyvJ.js.map
