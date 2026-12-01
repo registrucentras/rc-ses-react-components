@@ -17,6 +17,7 @@ import RcSesCard from '@/components/common/Card'
 import RcSesCardShell from '@/components/common/CardShell'
 import RcSesCardFooter from '@/components/common/CardShell/CardFooter'
 import DataPagination from '@/components/common/DataPagination'
+import RcSesDivider from '@/components/common/Divider'
 import RcSesEmptyState from '@/components/common/EmptyState'
 import RcSesFilterChip from '@/components/common/FilterChip'
 import RcSesIconWithCircularBackground from '@/components/common/IconWithCircularBackground'
@@ -89,6 +90,8 @@ export { RcSesAccordion, useAccordionController }
 export type { AccordionProps, AccordionMenuItem } from '@/components/common/Accordion'
 export { RcSesLinkTile }
 export type { LinkTileProps } from '@/components/common/LinkTile'
+export { RcSesDivider }
+export type { DividerProps } from '@/components/common/Divider'
 export { RcSesAdvancedList, RcSesAdvancedListItem, RcSesAdvancedListItemShell }
 export {
   RcSesAlert,
