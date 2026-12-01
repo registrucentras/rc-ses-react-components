@@ -797,6 +797,7 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
+                width: 0,
                 flex: 1,
                 minWidth: 0,
               }}
