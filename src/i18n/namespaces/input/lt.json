@@ -64,7 +64,10 @@
     },
 
     "RcSesFileDropzone": {
-      "label": "Nutempkite failą čia arba <1>įkelkite</1> iš kompiuterio"
+      "label": "Nutempkite failą čia arba <1>įkelkite</1> iš kompiuterio",
+      "aria": {
+        "dropzoneLabel": "Failų įkėlimo sritis"
+      }
     },
 
     "RcSesFileUpload": {
@@ -98,8 +101,10 @@
     "RcSesSelect": {
       "searchPlaceholder": "Ieškoti",
       "selectAllLabel": "Visi",
+      "placeholder": "Pasirinkite",
       "noOptionsText": "Rezultatų nerasta",
-      "loadingText": "Kraunama..."
+      "loadingText": "Kraunama...",
+      "hiddenTagOverflow": "ir dar {{count}}"
     },
 
     "RcSesSearchInput": {
@@ -133,7 +138,8 @@
 
     "RcSesBottomSheet": {
       "aria": {
-        "back": "Atgal"
+        "back": "Atgal",
+        "close": "Uždaryti"
       }
     },
 
