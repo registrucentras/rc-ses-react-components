@@ -392,7 +392,6 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
       <Autocomplete
         id={id}
         ref={wrapperRef}
-        fullWidth
         open={open}
         onOpen={() => setOpen(true)}
         multiple={multiple}
@@ -473,7 +472,6 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
         renderInput={(params) => (
           <TextField
             {...params}
-            fullWidth
             disabled={disabled}
             error={hasError}
             placeholder={
@@ -502,7 +500,6 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
                       width: 0,
                       minWidth: 0,
                       flexGrow: 0,
-                      caretColor: 'transparent',
                     },
                   }
                 : {
