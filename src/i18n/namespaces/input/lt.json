@@ -1,5 +1,12 @@
 {
   "components": {
+    "RcSesTextField": {
+      "clear": "Išvalyti reikšmę",
+      "togglePassword": "Rodyti slaptažodį",
+      "explain": "Paaiškinimas: {{label}}",
+      "field": "laukas",
+      "loading": "Kraunama"
+    },
     "DataPagination": {
       "navigation": "Puslapiavimas",
       "page": "Eiti į {{page}} puslapį",
@@ -57,7 +64,10 @@
     },
 
     "RcSesFileDropzone": {
-      "label": "Nutempkite failą čia arba <1>įkelkite</1> iš kompiuterio"
+      "label": "Nutempkite failą čia arba <1>įkelkite</1> iš kompiuterio",
+      "aria": {
+        "dropzoneLabel": "Failų įkėlimo sritis"
+      }
     },
 
     "RcSesFileUpload": {
@@ -128,7 +138,8 @@
 
     "RcSesBottomSheet": {
       "aria": {
-        "back": "Atgal"
+        "back": "Atgal",
+        "close": "Uždaryti"
       }
     },
 

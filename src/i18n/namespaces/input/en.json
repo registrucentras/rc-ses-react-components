@@ -1,5 +1,12 @@
 {
   "components": {
+    "RcSesTextField": {
+      "clear": "Clear value",
+      "togglePassword": "Show password",
+      "explain": "Help: {{label}}",
+      "field": "field",
+      "loading": "Loading"
+    },
     "DataPagination": {
       "navigation": "Pagination",
       "page": "Go to page {{page}}",
@@ -57,7 +64,10 @@
     },
 
     "RcSesFileDropzone": {
-      "label": "Drag and drop file over this area or <1>click here</1> to browse"
+      "label": "Drag and drop file over this area or <1>click here</1> to browse",
+      "aria": {
+        "dropzoneLabel": "File upload area"
+      }
     },
 
     "RcSesFileUpload": {
@@ -128,7 +138,8 @@
 
     "RcSesBottomSheet": {
       "aria": {
-        "back": "Back"
+        "back": "Back",
+        "close": "Close"
       }
     },
 

@@ -3,7 +3,7 @@ import { ContainerProps } from '@mui/system'
 import React, { useMemo } from 'react'
 
 import useAccordionController from '@/components/common/Accordion/hooks/useAccordionController'
-import palette from '@/theme/palette'
+import { colorTokens } from '@/theme/colorTokens'
 
 import ServiceWizardStepper from '../../ServiceWizardStepper'
 import AccordionCollapseControls from './components/AccordionCollapseControls'
@@ -53,10 +53,10 @@ function RcSesServiceFormContainer({
       maxWidth={showProgressStepper ? 'lg' : 'md'}
       {...slotProps?.container}
       sx={{
-        backgroundColor: { xs: palette.grey['100'], md: 'white' },
+        backgroundColor: colorTokens['surface-base'],
         pb: { md: 8 },
         pt: { xs: 0, md: 6 },
-        px: { xs: 0, md: 3 },
+        px: { md: 3 },
         ...slotProps?.container?.sx,
       }}
     >
