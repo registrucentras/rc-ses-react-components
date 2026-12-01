@@ -86,6 +86,7 @@ export { RcSesPalette, RcSesTheme }
 export { createRcSesTokenTheme } from '@/theme/tokenTheme'
 export type { RcSesTokenThemeOptions, RcSesNativeTheme } from '@/theme/tokenTheme'
 export { RcSesAccordion, useAccordionController }
+export type { AccordionProps, AccordionMenuItem } from '@/components/common/Accordion'
 export { RcSesDivider }
 export type { DividerProps } from '@/components/common/Divider'
 export { RcSesAdvancedList, RcSesAdvancedListItem, RcSesAdvancedListItemShell }

@@ -1,4 +1,4 @@
-import { Box, Chip, Paper, TextField } from '@mui/material'
+import { Box, Paper, TextField } from '@mui/material'
 import Autocomplete, { AutocompleteProps } from '@mui/material/Autocomplete'
 import React, { useMemo } from 'react'
 import { FieldValues, UseControllerProps, useController } from 'react-hook-form'
@@ -122,8 +122,6 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
   const [open, setOpen] = React.useState(false)
   // rem widths reserved at the end of the input for the clear and dropdown adornments
   const reservedSingleEndAdornmentWidth = 2
-  const reservedMultipleTagsEndAdornmentWidth = 2.2
-  const reservedMultipleWithCounterEndAdornmentWidth = 3
   const wrapperRef = React.useRef<HTMLDivElement>(null)
 
   const {
@@ -132,7 +130,6 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
     control,
     errors,
     label,
-    limitTags,
     loading,
     onInputChange,
     options,
@@ -146,6 +143,10 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
     selectAllLabel,
     ...fieldProps
   } = props
+
+  const limitTags = multiple
+    ? (props as MultiSelectProps<TFieldValues>).limitTags
+    : undefined
 
   const resolvedDropdownSearchPlaceholder =
     dropdownSearchPlaceholder ?? t('searchPlaceholder')
@@ -191,11 +192,6 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
 
   const selectedTagCount =
     multiple && Array.isArray(resolvedValue) ? resolvedValue.length : 0
-  const hasLimitTagCounter =
-    multiple && (limitTags ?? -1) > -1 && selectedTagCount > (limitTags ?? -1)
-  const reservedMultipleEndAdornmentWidth = hasLimitTagCounter
-    ? reservedMultipleWithCounterEndAdornmentWidth
-    : reservedMultipleTagsEndAdornmentWidth
 
   const [inputValue, setInputValue] = React.useState('')
   const resolvedInputValue = dropdownSearch ? '' : inputValue
@@ -478,7 +474,11 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
             {...params}
             disabled={disabled}
             error={hasError}
-            placeholder={!multiple && selectedSingleLabel ? undefined : placeholder}
+            placeholder={
+              selectedSingleLabel || selectedTagCount > 0
+                ? undefined
+                : (placeholder ?? (multiple ? t('placeholder') : undefined))
+            }
             sx={{
               ...(dropdownSearch || (!multiple && selectedSingleLabel)
                 ? {
@@ -490,8 +490,16 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
               ...(multiple
                 ? {
                     '& .MuiAutocomplete-inputRoot': {
+                      display: 'flex',
                       alignItems: 'center',
-                      pr: `calc(${reservedMultipleEndAdornmentWidth}rem) !important`,
+                      flexWrap: 'nowrap',
+                      overflow: 'hidden',
+                      boxSizing: 'border-box',
+                    },
+                    '& .MuiAutocomplete-input': {
+                      width: 0,
+                      minWidth: 0,
+                      flexGrow: 0,
                     },
                   }
                 : {
@@ -668,7 +676,7 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
                     flex: 1,
                     fontFamily: '"Public Sans", sans-serif',
                     fontSize: typographyTokens['font-size-body-small'],
-                    fontWeight: 600,
+                    fontWeight: typographyTokens['font-weight-semibold'],
                     lineHeight: typographyTokens['line-height-body-small'],
                     overflowWrap: 'anywhere',
                   }}
@@ -763,53 +771,39 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
             </Box>
           )
         }}
-        renderValue={(tagValues, getItemProps, ownerState) => {
-          // MUI 9 merged renderTags into renderValue, so this now runs for
-          // single-select too where v7's renderTags did not. Single-select must
-          // keep showing the plain label - rendering a deletable Chip there both
-          // looks wrong and makes the field taller.
-          const selected = Array.isArray(tagValues) ? tagValues : [tagValues]
+        renderValue={(tagValues) => {
           if (!multiple) {
-            return selected[0]?.label ?? ''
+            const selected = Array.isArray(tagValues) ? tagValues[0] : tagValues
+            return selected?.label ?? ''
           }
 
-          const visibleTagLimit = ownerState.limitTags ?? -1
-          const shouldLimitTags =
-            visibleTagLimit > -1 && selected.length > visibleTagLimit
-          const visibleTags = shouldLimitTags
-            ? selected.slice(0, visibleTagLimit)
-            : selected
-          const hiddenTagCount = selected.length - visibleTags.length
+          // Multi-select with text display and overflow indicator
+          const selected = Array.isArray(tagValues) ? tagValues : []
+          const visibleLimit = limitTags ?? -1
+          const shouldLimit = visibleLimit > -1 && selected.length > visibleLimit
+          const visibleItems = shouldLimit ? selected.slice(0, visibleLimit) : selected
+          const hiddenCount = selected.length - visibleItems.length
+
+          const summary = visibleItems.map((o) => o.label).join(', ')
+          const withOverflow =
+            hiddenCount > 0
+              ? `${summary}, ${t('hiddenTagOverflow', { count: hiddenCount })}`
+              : summary
 
           return (
-            <>
-              {visibleTags.map((option, index) => (
-                // getItemProps no longer returns a key, so it comes from the option.
-                <Chip
-                  key={option.value ?? index}
-                  label={option.label}
-                  size='small'
-                  sx={{
-                    height: 'auto',
-                    maxWidth: `calc(100% - ${reservedMultipleEndAdornmentWidth}rem)`,
-                    '& .MuiChip-label': {
-                      display: 'block',
-                      overflowWrap: 'anywhere',
-                      py: spacingRoleBasedTokens['space-4'],
-                      textOverflow: 'clip',
-                      whiteSpace: 'normal',
-                    },
-                  }}
-                  {...getItemProps({ index })}
-                />
-              ))}
-
-              {hiddenTagCount > 0 && (
-                <Box component='span' className='MuiAutocomplete-tag'>
-                  {ownerState.getLimitTagsText?.(hiddenTagCount) ?? `+${hiddenTagCount}`}
-                </Box>
-              )}
-            </>
+            <span
+              style={{
+                display: 'block',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+                width: 0,
+                flex: 1,
+                minWidth: 0,
+              }}
+            >
+              {withOverflow}
+            </span>
           )
         }}
         {...slotProps?.field}
