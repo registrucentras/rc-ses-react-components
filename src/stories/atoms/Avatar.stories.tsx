@@ -33,7 +33,7 @@ export const AllVariants: Story = {
   render: () => (
     <Stack spacing={2}>
       <Stack direction='row' spacing={1}>
-        <Avatar type='person' name='Viktoras Petraitis' />
+        <Avatar type='person' name='Viktoras Petraitis Tests' />
         <Avatar type='person' name='Viktoras Petraitis' showIndicator />
         <Avatar type='person' name='viktor' />
       </Stack>
