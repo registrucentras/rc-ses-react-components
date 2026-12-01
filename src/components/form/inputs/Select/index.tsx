@@ -130,7 +130,6 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
     control,
     errors,
     label,
-    limitTags,
     loading,
     onInputChange,
     options,
@@ -144,6 +143,10 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
     selectAllLabel,
     ...fieldProps
   } = props
+
+  const limitTags = multiple
+    ? (props as MultiSelectProps<TFieldValues>).limitTags
+    : undefined
 
   const resolvedDropdownSearchPlaceholder =
     dropdownSearchPlaceholder ?? t('searchPlaceholder')
@@ -492,17 +495,14 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
                       display: 'flex',
                       alignItems: 'center',
                       flexWrap: 'nowrap',
+                      overflow: 'hidden',
                       boxSizing: 'border-box',
-                      pr: spacingRoleBasedTokens['padding-md'],
                     },
                     '& .MuiAutocomplete-input': {
                       width: 0,
                       minWidth: 0,
                       flexGrow: 0,
                       caretColor: 'transparent',
-                    },
-                    '& .MuiAutocomplete-tag': {
-                      display: 'none',
                     },
                   }
                 : {
@@ -775,25 +775,22 @@ function RcSesSelect<TFieldValues extends FieldValues = FieldValues>(
           )
         }}
         renderValue={(tagValues) => {
-          // Text summary for both single and multi-select (no chips)
-          const selected = Array.isArray(tagValues) ? tagValues : [tagValues]
           if (!multiple) {
-            return selected[0]?.label ?? ''
+            const selected = Array.isArray(tagValues) ? tagValues[0] : tagValues
+            return selected?.label ?? ''
           }
 
-          // Multi-select with selections: show comma-separated labels
-          const visibleTagLimit = limitTags ?? -1
-          const shouldLimitTags =
-            visibleTagLimit > -1 && selected.length > visibleTagLimit
-          const visibleLabels = shouldLimitTags
-            ? selected.slice(0, visibleTagLimit).map((o) => o.label)
-            : selected.map((o) => o.label)
-          const hiddenTagCount = selected.length - visibleLabels.length
+          // Multi-select with text display and overflow indicator
+          const selected = Array.isArray(tagValues) ? tagValues : []
+          const visibleLimit = limitTags ?? -1
+          const shouldLimit = visibleLimit > -1 && selected.length > visibleLimit
+          const visibleItems = shouldLimit ? selected.slice(0, visibleLimit) : selected
+          const hiddenCount = selected.length - visibleItems.length
 
-          const summary = visibleLabels.join(', ')
+          const summary = visibleItems.map((o) => o.label).join(', ')
           const withOverflow =
-            hiddenTagCount > 0
-              ? `${summary}, ${t('hiddenTagOverflow', { count: hiddenTagCount })}`
+            hiddenCount > 0
+              ? `${summary}, ${t('hiddenTagOverflow', { count: hiddenCount })}`
               : summary
 
           return (
