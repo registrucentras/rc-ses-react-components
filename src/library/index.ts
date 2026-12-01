@@ -23,6 +23,7 @@ import RcSesFilterChip from '@/components/common/FilterChip'
 import RcSesIconWithCircularBackground from '@/components/common/IconWithCircularBackground'
 import RcSesIconWithSquareBackground from '@/components/common/IconWithSquareBackground'
 import RcSesImageCard from '@/components/common/ImageCard'
+import RcSesLinkTile from '@/components/common/LinkTile'
 import ListWithIcons from '@/components/common/ListWithIcons'
 import RcSesSegmentedControl from '@/components/common/SegmentedControl'
 import RcSesServiceLinks from '@/components/common/ServiceLinks'
@@ -87,6 +88,8 @@ export { createRcSesTokenTheme } from '@/theme/tokenTheme'
 export type { RcSesTokenThemeOptions, RcSesNativeTheme } from '@/theme/tokenTheme'
 export { RcSesAccordion, useAccordionController }
 export type { AccordionProps, AccordionMenuItem } from '@/components/common/Accordion'
+export { RcSesLinkTile }
+export type { LinkTileProps } from '@/components/common/LinkTile'
 export { RcSesDivider }
 export type { DividerProps } from '@/components/common/Divider'
 export { RcSesAdvancedList, RcSesAdvancedListItem, RcSesAdvancedListItemShell }

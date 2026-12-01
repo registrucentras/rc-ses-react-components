@@ -1,4 +1,3 @@
-import { FalloutShelterIcon } from '@phosphor-icons/react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 
@@ -153,6 +152,7 @@ describe('RcSesBottomSheet', () => {
     fireEvent.click(screen.getByRole('button'))
 
     expect(onClose).toHaveBeenCalledTimes(1)
+    expect(onClose).toHaveBeenCalledWith(expect.anything(), 'closeButtonClick')
     expect(onBack).not.toHaveBeenCalled()
   })
 
