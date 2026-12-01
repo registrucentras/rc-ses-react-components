@@ -17,7 +17,7 @@ const meta: Meta<typeof RcSesSelect> = {
     docs: {
       description: {
         component:
-          'RcSesSelect uses DS tokens and keeps its existing API: chips, limitTags, search and selectAll.',
+          'RcSesSelect uses DS tokens and supports text display with limitTags, search and selectAll for multi-select fields.',
       },
     },
   },
@@ -600,7 +600,7 @@ export const AllVariants: Story = {
 
           <VariantCard
             title='Multi select + limit tags'
-            description='Daugybinis pasirinkimas su limitTags={1}, kai pertekliniai pasirinkimai sutraukiami i +N.'
+            description='Daugybinis pasirinkimas su limitTags={1}, rodomas kaip tekstas su "ir dar N" indikatoriu.'
           >
             <RcSesSelect
               id='limited-multi-select'
