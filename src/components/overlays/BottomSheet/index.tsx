@@ -77,7 +77,7 @@ export interface RcSesBottomSheetProps extends Omit<
   size?: 'sm' | 'md'
   onClose?: (
     event: unknown,
-    reason: 'backdropClick' | 'escapeKeyDown' | 'swipeDown',
+    reason: 'backdropClick' | 'escapeKeyDown' | 'swipeDown' | 'closeButtonClick',
   ) => void
 }
 
@@ -229,7 +229,7 @@ function RcSesBottomSheet({
               size='medium'
               color='inherit'
               variant='link'
-              onClick={onClose as () => void}
+              onClick={(event) => onClose?.(event, 'closeButtonClick')}
               aria-label={t('aria.close')}
               sx={{
                 marginLeft: 'auto',
