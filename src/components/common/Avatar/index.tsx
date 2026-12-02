@@ -20,7 +20,7 @@ type Props = {
   indicatorLabel?: string
 } & ({ type: 'person'; name: string } | { type: 'company'; name?: string })
 
-function Avatar({ type, name, showIndicator = false, indicatorLabel }: Props) {
+function RcSesAvatar({ type, name, showIndicator = false, indicatorLabel }: Props) {
   const isCompany = type === 'company'
   const label = [name, showIndicator && indicatorLabel].filter(Boolean).join(', ')
 
@@ -78,4 +78,4 @@ function Avatar({ type, name, showIndicator = false, indicatorLabel }: Props) {
   )
 }
 
-export default memo(Avatar)
+export default memo(RcSesAvatar)

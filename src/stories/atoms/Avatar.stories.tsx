@@ -1,11 +1,11 @@
 import { Stack } from '@mui/material'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import Avatar from '@/components/common/Avatar'
+import RcSesAvatar from '@/components/common/Avatar'
 
 const meta = {
   title: 'Atoms/Avatar',
-  component: Avatar,
+  component: RcSesAvatar,
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
@@ -23,7 +23,7 @@ const meta = {
     name: 'Jonas Petraitis',
     showIndicator: false,
   },
-} satisfies Meta<typeof Avatar>
+} satisfies Meta<typeof RcSesAvatar>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -33,13 +33,13 @@ export const AllVariants: Story = {
   render: () => (
     <Stack spacing={2}>
       <Stack direction='row' spacing={1}>
-        <Avatar type='person' name='Viktoras Petraitis Tests' />
-        <Avatar type='person' name='Viktoras Petraitis' showIndicator />
-        <Avatar type='person' name='viktor' />
+        <RcSesAvatar type='person' name='Viktoras Petraitis Tests' />
+        <RcSesAvatar type='person' name='Viktoras Petraitis' showIndicator />
+        <RcSesAvatar type='person' name='viktor' />
       </Stack>
       <Stack direction='row' spacing={1}>
-        <Avatar type='company' name='Kilo' />
-        <Avatar type='company' name='RC' showIndicator />
+        <RcSesAvatar type='company' name='Kilo' />
+        <RcSesAvatar type='company' name='RC' showIndicator />
       </Stack>
     </Stack>
   ),

@@ -9,6 +9,7 @@ import RcSesAdvancedList from '@/components/common/AdvancedList'
 import RcSesAdvancedListItem from '@/components/common/AdvancedList/components/AdvancedListItem'
 import RcSesAdvancedListItemShell from '@/components/common/AdvancedList/components/AdvancedListItemShell'
 import RcSesAlert from '@/components/common/Alert'
+import RcSesAvatar from '@/components/common/Avatar'
 import RcSesBadge from '@/components/common/Badge'
 import RcSesBreadcrumbs from '@/components/common/Breadcrumbs'
 import RcSesButton from '@/components/common/Button'
@@ -95,6 +96,7 @@ export type { DividerProps } from '@/components/common/Divider'
 export { RcSesAdvancedList, RcSesAdvancedListItem, RcSesAdvancedListItemShell }
 export {
   RcSesAlert,
+  RcSesAvatar,
   RcSesEmptyState,
   RcSesBadge,
   RcSesFilterChip,
