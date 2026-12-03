@@ -355,7 +355,8 @@
   --rc-icon-size-control: var(--rc-icon-size-20);
   --rc-icon-size-feature: var(--rc-icon-size-24);
   --rc-icon-size-inline: var(--rc-icon-size-16);
-    --rc-icon-size-8: 0.5rem;
+  --rc-icon-size-8: 0.5rem;
+  --rc-icon-size-10: 0.625rem;
   --rc-icon-size-12: 0.75rem;
   --rc-icon-size-14: 0.875rem;
   --rc-icon-size-16: 1rem;
