@@ -9,6 +9,7 @@ import RcSesAdvancedList from '@/components/common/AdvancedList'
 import RcSesAdvancedListItem from '@/components/common/AdvancedList/components/AdvancedListItem'
 import RcSesAdvancedListItemShell from '@/components/common/AdvancedList/components/AdvancedListItemShell'
 import RcSesAlert from '@/components/common/Alert'
+import RcSesAvatar from '@/components/common/Avatar'
 import RcSesBadge from '@/components/common/Badge'
 import RcSesBottomNavItem from '@/components/common/BottomNavItem'
 import RcSesBreadcrumbs from '@/components/common/Breadcrumbs'
@@ -26,6 +27,7 @@ import RcSesIconWithSquareBackground from '@/components/common/IconWithSquareBac
 import RcSesImageCard from '@/components/common/ImageCard'
 import RcSesLinkTile from '@/components/common/LinkTile'
 import ListWithIcons from '@/components/common/ListWithIcons'
+import RcSesMenuPanel from '@/components/common/MenuPanel'
 import RcSesSegmentedControl from '@/components/common/SegmentedControl'
 import RcSesServiceLinks from '@/components/common/ServiceLinks'
 import RcSesSideNavLayout from '@/components/common/SideNav/SideNavLayout'
@@ -95,9 +97,11 @@ export { RcSesLinkTile }
 export type { LinkTileProps } from '@/components/common/LinkTile'
 export { RcSesDivider }
 export type { DividerProps } from '@/components/common/Divider'
+export type { MenuPanelProps } from '@/components/common/MenuPanel'
 export { RcSesAdvancedList, RcSesAdvancedListItem, RcSesAdvancedListItemShell }
 export {
   RcSesAlert,
+  RcSesAvatar,
   RcSesEmptyState,
   RcSesBadge,
   RcSesFilterChip,
@@ -110,6 +114,7 @@ export {
   RcSesCard,
   RcSesCardShell,
   RcSesTitleBlock,
+  RcSesMenuPanel,
   RcSesCardFooter,
   RcSesDialog,
   RcSesFooter,
