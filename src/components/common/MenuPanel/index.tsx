@@ -8,15 +8,17 @@ import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 
 export interface MenuPanelProps {
   children: ReactNode
+  id?: string
   testId?: string
   role?: 'menu' | 'listbox'
+  ariaLabel?: string
+  onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>
   sx?: SxProps<Theme>
 }
 
 const StyledPanel = styled(Paper)(() => ({
   display: 'flex',
   flexDirection: 'column',
-  alignItems: 'flex-start',
   gap: spacingRoleBasedTokens['space-4'],
   padding: spacingRoleBasedTokens['space-8'],
   backgroundColor: colorTokens['surface-base'],
@@ -26,8 +28,16 @@ const StyledPanel = styled(Paper)(() => ({
 }))
 
 const MenuPanel = React.forwardRef<HTMLDivElement, MenuPanelProps>(
-  ({ children, testId, role = 'listbox', sx }, ref) => (
-    <StyledPanel ref={ref} data-testid={testId} role={role} sx={sx}>
+  ({ children, id, testId, role = 'listbox', ariaLabel, onKeyDown, sx }, ref) => (
+    <StyledPanel
+      ref={ref}
+      id={id}
+      data-testid={testId}
+      role={role}
+      aria-label={ariaLabel}
+      onKeyDown={onKeyDown}
+      sx={sx}
+    >
       {children}
     </StyledPanel>
   ),
