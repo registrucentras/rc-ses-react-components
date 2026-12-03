@@ -1,8 +1,8 @@
-// Avatar.tsx
 import { Box, Avatar as MuiAvatar } from '@mui/material'
 import { BriefcaseIcon } from '@phosphor-icons/react'
 import { memo } from 'react'
 
+import { borderTokens } from '@/theme/borderTokens'
 import { colorTokens } from '@/theme/colorTokens'
 import { sizeTokens } from '@/theme/sizeTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
@@ -15,12 +15,12 @@ const getInitials = (name: string) =>
     .map((part) => Array.from(part)[0]?.toLocaleUpperCase() ?? '')
     .join('')
 
-type Props = {
+export type AvatarProps = {
   showIndicator?: boolean
   indicatorLabel?: string
 } & ({ type: 'person'; name: string } | { type: 'company'; name?: string })
 
-function RcSesAvatar({ type, name, showIndicator = false, indicatorLabel }: Props) {
+function RcSesAvatar({ type, name, showIndicator = false, indicatorLabel }: AvatarProps) {
   const isCompany = type === 'company'
   const label = [name, showIndicator && indicatorLabel].filter(Boolean).join(', ')
 
@@ -68,9 +68,9 @@ function RcSesAvatar({ type, name, showIndicator = false, indicatorLabel }: Prop
             right: 0,
             width: sizeTokens['icon-size-10'],
             height: sizeTokens['icon-size-10'],
-            borderRadius: 'var(--rc-radius-full)',
-            bgcolor: 'var(--rc-color-red-500)',
-            boxShadow: `0 0 0 var(--rc-stroke-2) ${colorTokens['surface-base']}`,
+            borderRadius: borderTokens['radius-pill'],
+            bgcolor: colorTokens['status-error-border'],
+            boxShadow: `0 0 0 ${borderTokens['stroke-2']} ${colorTokens['surface-base']}`,
           }}
         />
       )}
