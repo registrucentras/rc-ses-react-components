@@ -25,7 +25,7 @@ lockedStories.forEach((story) => {
   })
 })
 
-test('Wrapped long segments fill the background without horizontal overflow', async ({
+test('Long segments share the track equally without horizontal overflow', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 900 })
@@ -40,7 +40,11 @@ test('Wrapped long segments fill the background without horizontal overflow', as
   await Promise.all(
     (await group.getByRole('radio').all()).map(async (button) => {
       const box = await button.boundingBox()
-      expect(box!.width).toBeCloseTo(bounds!.width - 8, 0)
+      expect(box!.width).toBeCloseTo((bounds!.width - 16) / 3, 0)
+      expect(box!.y).toBeCloseTo(bounds!.y + 4, 0)
+      expect(
+        await button.evaluate((element) => element.scrollWidth <= element.clientWidth),
+      ).toBe(true)
     }),
   )
 })
@@ -57,6 +61,7 @@ widths.forEach((width) => {
     const selected = page.getByRole('radio', { name: 'Selected', exact: true })
     const available = page.getByRole('radio', { name: 'Available', exact: true })
     await expect(group).toHaveCSS('padding', '4px')
+    expect((await group.boundingBox())!.width).toBeLessThanOrEqual(width)
     await expect(group).toHaveCSS('gap', '8px 4px')
     await expect(group).toHaveCSS('border-radius', '12px')
     await expect(selected).toHaveCSS('padding', '10px 18px')
