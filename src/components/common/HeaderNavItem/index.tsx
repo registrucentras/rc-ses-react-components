@@ -8,69 +8,58 @@ import { typographyTokens } from '@/theme/typographyTokens'
 
 export interface HeaderNavItemProps {
   label: string
-  isCurrent?: boolean
-  isOpen?: boolean
-  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void
+  current?: boolean
+  expanded?: boolean
+  href?: string
+  onClick?: (e: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => void
   submenuId?: string
   ariaLabel?: string
   showDropdown?: boolean
   sx?: SxProps<Theme>
+  target?: string
+  rel?: string
 }
 
-interface StyledButtonProps {
-  $isHovering: boolean
-  $isOpen: boolean
-}
-
-const StyledButton = styled(ButtonBase)<StyledButtonProps>(
-  ({ $isHovering, $isOpen }) => ({
-    display: 'flex',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacingRoleBasedTokens['space-12'],
-    paddingLeft: spacingRoleBasedTokens['space-8'],
-    paddingRight: spacingRoleBasedTokens['space-8'],
-    paddingTop: spacingRoleBasedTokens['space-16'],
-    paddingBottom: spacingRoleBasedTokens['space-16'],
-    backgroundColor:
-      $isHovering || $isOpen ? colorTokens['surface-sunken'] : 'transparent',
-    minHeight: '54px',
-    cursor: 'pointer',
-    transition: 'background-color 150ms',
-    position: 'relative',
-    '&:focus-visible': {
-      outline: 'none',
-      boxShadow: `inset 0 0 0 ${spacingRoleBasedTokens['space-2']} ${colorTokens['border-focus']}`,
-    },
-  }),
-)
+const StyledButton = styled(ButtonBase)({
+  display: 'flex',
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: spacingRoleBasedTokens['space-12'],
+  paddingLeft: spacingRoleBasedTokens['space-8'],
+  paddingRight: spacingRoleBasedTokens['space-8'],
+  paddingTop: spacingRoleBasedTokens['space-16'],
+  paddingBottom: spacingRoleBasedTokens['space-16'],
+  minHeight: '54px',
+  cursor: 'pointer',
+  transition: 'background-color 150ms',
+  position: 'relative',
+  border: 'none',
+  textDecoration: 'none',
+  '&:hover': {
+    backgroundColor: colorTokens['surface-sunken'],
+  },
+  '&:focus-visible': {
+    outline: 'none',
+    boxShadow: `inset 0 0 0 ${spacingRoleBasedTokens['space-2']} ${colorTokens['border-focus']}`,
+  },
+})
 
 interface ItemColorState {
   label: string
   caret: string
 }
 
-const getStateColor = (
-  isCurrent: boolean,
-  isHovering: boolean,
-  isOpen: boolean,
-): ItemColorState => {
-  if (isOpen) {
+const getStateColor = (current: boolean, expanded: boolean): ItemColorState => {
+  if (expanded) {
     return {
       label: colorTokens['text-default'],
       caret: colorTokens['text-default'],
     }
   }
-  if (isCurrent) {
+  if (current) {
     return {
       label: colorTokens['control-selected'],
       caret: colorTokens['control-selected'],
-    }
-  }
-  if (isHovering) {
-    return {
-      label: colorTokens['text-link-hover'],
-      caret: colorTokens['text-link-hover'],
     }
   }
   return {
@@ -79,89 +68,99 @@ const getStateColor = (
   }
 }
 
-interface StyledLabelProps {
-  $isCurrent: boolean
-  $isHovering: boolean
-  $isOpen: boolean
-}
-
-const StyledLabel = styled(Typography)<StyledLabelProps>(({
-  $isCurrent,
-  $isHovering,
-  $isOpen,
-}) => {
-  const state = getStateColor($isCurrent, $isHovering, $isOpen)
-
-  return {
-    color: state.label,
-    fontFamily: typographyTokens['font-family'],
-    fontSize: typographyTokens['font-size-body-regular'],
-    fontWeight: typographyTokens['font-weight-regular'],
-    lineHeight: typographyTokens['line-height-body-regular'],
-  }
+const StyledLabel = styled(Typography)({
+  fontFamily: typographyTokens['font-family'],
+  fontSize: typographyTokens['font-size-body-regular'],
+  fontWeight: typographyTokens['font-weight-regular'],
+  lineHeight: typographyTokens['line-height-body-regular'],
 })
 
-const ActiveIndicator = styled(Box)<{ $visible: boolean }>(({ $visible }) => ({
+const ActiveIndicator = styled(Box)({
   position: 'absolute',
   bottom: 0,
   width: '100%',
   height: '2px',
   backgroundColor: colorTokens['control-selected'],
-  opacity: $visible ? 1 : 0,
   transition: 'opacity 150ms ease-in-out',
   pointerEvents: 'none',
-}))
+})
 
-const HeaderNavItem = forwardRef<HTMLButtonElement, HeaderNavItemProps>(
+const HeaderNavItem = forwardRef<
+  HTMLButtonElement | HTMLAnchorElement,
+  HeaderNavItemProps
+>(
   (
     {
       label,
-      isCurrent = false,
-      isOpen = false,
+      current = false,
+      expanded = false,
+      href,
       onClick,
       submenuId,
       ariaLabel,
       showDropdown = true,
+      target,
+      rel,
       sx,
     },
     ref,
   ) => {
-    const [isHovering, setIsHovering] = React.useState(false)
+    const isLink = !!href
+    const state = getStateColor(current, expanded)
+
+    const interactiveProps: Record<string, unknown> = isLink
+      ? {
+          href,
+          target,
+          rel: target === '_blank' ? rel || 'noopener noreferrer' : rel,
+        }
+      : {}
+
+    const buttonSx: SxProps<Theme> = {
+      backgroundColor: expanded ? colorTokens['surface-sunken'] : 'transparent',
+      ...sx,
+    }
+
+    const labelSx: SxProps<Theme> = {
+      color: state.label,
+    }
+
+    const indicatorSx: SxProps<Theme> = {
+      opacity: current || expanded ? 1 : 0,
+    }
 
     return (
       <StyledButton
-        $isHovering={isHovering}
-        $isOpen={isOpen}
-        {...(isCurrent && { 'aria-current': 'page' })}
-        {...(submenuId && {
-          'aria-expanded': isOpen ? 'true' : 'false',
-          'aria-controls': submenuId,
-        })}
+        {...({
+          as: isLink ? 'a' : 'button',
+        } as any)}
+        {...(isLink &&
+          current && {
+            'aria-current': 'page',
+          })}
+        {...(!isLink &&
+          submenuId && {
+            'aria-expanded': expanded ? 'true' : 'false',
+            'aria-controls': submenuId,
+          })}
         aria-label={ariaLabel || label}
-        ref={ref}
+        ref={ref as any}
         title={label}
         onClick={onClick}
-        onMouseEnter={() => setIsHovering(true)}
-        onMouseLeave={() => setIsHovering(false)}
-        sx={sx}
+        sx={buttonSx}
+        {...interactiveProps}
       >
-        <StyledLabel $isCurrent={isCurrent} $isHovering={isHovering} $isOpen={isOpen}>
-          {label}
-        </StyledLabel>
+        <StyledLabel sx={labelSx}>{label}</StyledLabel>
 
         {showDropdown &&
           submenuId &&
-          (() => {
-            const state = getStateColor(isCurrent, isHovering, isOpen)
+          (expanded ? (
+            <CaretUpIcon aria-hidden='true' size={16} fillColor={state.caret} />
+          ) : (
+            <CaretDownIcon aria-hidden='true' size={16} fillColor={state.caret} />
+          ))}
 
-            return isOpen ? (
-              <CaretUpIcon aria-hidden='true' size={16} fillColor={state.caret} />
-            ) : (
-              <CaretDownIcon aria-hidden='true' size={16} fillColor={state.caret} />
-            )
-          })()}
-
-        <ActiveIndicator $visible={isCurrent} />
+        <ActiveIndicator sx={indicatorSx} />
       </StyledButton>
     )
   },

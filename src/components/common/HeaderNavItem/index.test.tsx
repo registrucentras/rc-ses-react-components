@@ -20,15 +20,15 @@ describe('HeaderNavItem', () => {
   })
 
   describe('button behavior', () => {
-    it('sets aria-current="page" when isCurrent is true', () => {
-      const { container } = render(<HeaderNavItem label='Paslaugos' isCurrent />)
-      const button = container.querySelector('button')
-      expect(button).toHaveAttribute('aria-current', 'page')
+    it('renders as button when no href is provided', () => {
+      const { container } = render(<HeaderNavItem label='Paslaugos' submenuId='menu' />)
+      expect(container.querySelector('button')).toBeInTheDocument()
+      expect(container.querySelector('a')).not.toBeInTheDocument()
     })
 
-    it('sets aria-expanded based on isOpen state when submenuId is provided', () => {
+    it('sets aria-expanded based on expanded state when submenuId is provided', () => {
       const { container: openContainer } = render(
-        <HeaderNavItem label='Paslaugos' isOpen submenuId='submenu' />,
+        <HeaderNavItem label='Paslaugos' expanded submenuId='submenu' />,
       )
       expect(openContainer.querySelector('button')).toHaveAttribute(
         'aria-expanded',
@@ -36,7 +36,7 @@ describe('HeaderNavItem', () => {
       )
 
       const { container: closedContainer } = render(
-        <HeaderNavItem label='Paslaugos' isOpen={false} submenuId='submenu' />,
+        <HeaderNavItem label='Paslaugos' expanded={false} submenuId='submenu' />,
       )
       expect(closedContainer.querySelector('button')).toHaveAttribute(
         'aria-expanded',
@@ -60,6 +60,32 @@ describe('HeaderNavItem', () => {
       const button = screen.getByRole('button', { name: 'Paslaugos' })
       button.click()
       expect(handleClick).toHaveBeenCalled()
+    })
+  })
+
+  describe('link behavior', () => {
+    it('renders as anchor when href is provided', () => {
+      const { container } = render(<HeaderNavItem label='Home' href='/' />)
+      const link = container.querySelector('a[href="/"]')
+      expect(link).toBeInTheDocument()
+      expect(container.querySelector('button')).not.toBeInTheDocument()
+    })
+
+    it('sets aria-current="page" on link when href and current are provided', () => {
+      const { container } = render(
+        <HeaderNavItem label='Current Page' href='/current' current />,
+      )
+      const link = container.querySelector('a[href="/current"]')
+      expect(link).toHaveAttribute('aria-current', 'page')
+    })
+
+    it('supports target="_blank" for new tab links', () => {
+      const { container } = render(
+        <HeaderNavItem label='External' href='https://example.com' target='_blank' />,
+      )
+      const link = container.querySelector('a')
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer')
     })
   })
 

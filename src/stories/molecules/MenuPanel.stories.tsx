@@ -14,16 +14,12 @@ const meta = {
     docs: {
       description: {
         component:
-          'A flexible dropdown panel container with consistent elevation and surface styling. Supports custom role attributes for accessibility and sizing via the sx prop. Can render as borderless.',
+          'A flexible dropdown panel container with consistent elevation and surface styling. Supports custom role attributes for accessibility and sizing via the sx prop.',
       },
     },
   },
   tags: ['autodocs'],
   argTypes: {
-    borderLess: {
-      control: 'boolean',
-      description: 'If true, removes border, shadow, border-radius, and background color',
-    },
     role: {
       control: 'radio',
       options: ['menu', 'listbox'],

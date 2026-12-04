@@ -1,10 +1,8 @@
+import { Box } from '@mui/material'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import React from 'react'
 
 import HeaderNavItem from '@/components/common/HeaderNavItem'
-import MenuPanel from '@/components/common/MenuPanel'
-import { borderTokens } from '@/theme/borderTokens'
-import { colorTokens } from '@/theme/colorTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 
 const meta = {
@@ -15,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A header navigation item component for menu bars and navigation headers. Renders as a button with optional dropdown indicator. Automatically handles hover and focus states, while parent controls semantic state via isCurrent and isOpen props. Includes full accessibility support (aria-current, aria-expanded, aria-controls).',
+          'A header navigation item component for menu bars and navigation headers. Can render as a button with optional dropdown or as a link. Automatically handles hover and focus states, while parent controls semantic state via current and expanded props. Includes full accessibility support (aria-current, aria-expanded, aria-controls).',
       },
     },
   },
@@ -23,8 +21,8 @@ const meta = {
   argTypes: {
     onClick: { action: 'clicked' },
     label: { control: 'text' },
-    isCurrent: { control: 'boolean' },
-    isOpen: { control: 'boolean' },
+    current: { control: 'boolean' },
+    expanded: { control: 'boolean' },
   },
 } satisfies Meta<typeof HeaderNavItem>
 
@@ -37,17 +35,19 @@ export const Default: Story = {
     submenuId: 'paslaugos-submenu',
   },
   render: (args) => {
-    const [isOpen, setIsOpen] = React.useState(false)
+    const [expanded, setExpanded] = React.useState(false)
 
     return (
       <div>
-        <HeaderNavItem {...args} isOpen={isOpen} onClick={() => setIsOpen(!isOpen)} />
-        {isOpen && (
-          <MenuPanel borderLess id={args.submenuId}>
-            <div style={{ padding: spacingRoleBasedTokens['space-12'] }}>
-              Submenu content would appear here
-            </div>
-          </MenuPanel>
+        <HeaderNavItem
+          {...args}
+          expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        />
+        {expanded && (
+          <Box id={args.submenuId} sx={{ padding: spacingRoleBasedTokens['space-12'] }}>
+            Submenu content would appear here
+          </Box>
         )}
       </div>
     )
@@ -59,17 +59,63 @@ export const WithoutDropdown: Story = {
     label: 'Paslaugos',
   },
   render: (args) => {
-    const [isOpen, setIsOpen] = React.useState(false)
+    const [expanded, setExpanded] = React.useState(false)
 
     return (
       <HeaderNavItem
         {...args}
-        isOpen={isOpen}
-        onClick={() => setIsOpen(!isOpen)}
+        expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
         showDropdown={false}
       />
     )
   },
+}
+export const Hover: Story = {
+  args: {
+    label: 'Hover State',
+    submenuId: 'menu-hover',
+  },
+  render: (args) => <HeaderNavItem {...args} expanded />,
+}
+
+export const Focus: Story = {
+  args: {
+    label: 'Focus State',
+    submenuId: 'menu-focus',
+  },
+  render: (args) => {
+    const ref = React.useRef<HTMLButtonElement>(null)
+
+    React.useEffect(() => {
+      ref.current?.focus()
+    }, [])
+
+    return <HeaderNavItem {...args} ref={ref} />
+  },
+}
+
+export const Open: Story = {
+  args: {
+    label: 'Open State',
+    submenuId: 'menu-open',
+  },
+  render: (args) => (
+    <div>
+      <HeaderNavItem {...args} expanded />
+      <Box id={args.submenuId} sx={{ padding: spacingRoleBasedTokens['space-12'] }}>
+        Submenu is visible
+      </Box>
+    </div>
+  ),
+}
+
+export const CurrentState: Story = {
+  args: {
+    label: 'Current State',
+    submenuId: 'menu-current',
+  },
+  render: (args) => <HeaderNavItem {...args} current />,
 }
 
 export const MultipleItems: Story = {
@@ -94,17 +140,14 @@ export const MultipleItems: Story = {
             display: 'flex',
             flexDirection: 'row',
             gap: spacingRoleBasedTokens['space-16'],
-            border: `${borderTokens['stroke-1']} solid ${colorTokens['border-subtle']}`,
-            borderRadius: borderTokens['radius-8'],
-            overflow: 'visible',
             padding: `0 ${spacingRoleBasedTokens['space-8']}`,
           }}
         >
           <HeaderNavItem
             label='Pradžia'
             submenuId='start-menu'
-            isCurrent={currentIndex === 0}
-            isOpen={openIndex === 0}
+            current={currentIndex === 0}
+            expanded={openIndex === 0}
             showDropdown={false}
             onClick={() => {
               setCurrentIndex(0)
@@ -113,9 +156,9 @@ export const MultipleItems: Story = {
           />
           <HeaderNavItem
             label='Naujienos'
-            isCurrent={currentIndex === 1}
+            current={currentIndex === 1}
             submenuId='news-menu'
-            isOpen={openIndex === 1}
+            expanded={openIndex === 1}
             onClick={() => {
               setCurrentIndex(1)
               setOpenIndex(openIndex === 1 ? null : 1)
@@ -123,9 +166,9 @@ export const MultipleItems: Story = {
           />
           <HeaderNavItem
             label='Apie mus'
-            isCurrent={currentIndex === 2}
+            current={currentIndex === 2}
             submenuId='about-menu'
-            isOpen={openIndex === 2}
+            expanded={openIndex === 2}
             onClick={() => {
               setCurrentIndex(2)
               setOpenIndex(openIndex === 2 ? null : 2)
@@ -134,23 +177,23 @@ export const MultipleItems: Story = {
         </div>
 
         {openIndex === 1 && (
-          <MenuPanel borderLess id='news-menu'>
-            <div style={{ padding: spacingRoleBasedTokens['space-12'] }}>
+          <Box id='news-menu' sx={{ display: 'flex', flexDirection: 'column' }}>
+            <Box sx={{ padding: spacingRoleBasedTokens['space-12'] }}>
               Naujausi straipsniai
-            </div>
-            <div style={{ padding: spacingRoleBasedTokens['space-12'] }}>Archyvas</div>
-          </MenuPanel>
+            </Box>
+            <Box sx={{ padding: spacingRoleBasedTokens['space-12'] }}>Archyvas</Box>
+          </Box>
         )}
         {openIndex === 2 && (
-          <MenuPanel borderLess id='about-menu'>
-            <div style={{ padding: spacingRoleBasedTokens['space-12'] }}>
+          <Box id='about-menu' sx={{ display: 'flex', flexDirection: 'column' }}>
+            <Box sx={{ padding: spacingRoleBasedTokens['space-12'] }}>
               Apie organizaciją
-            </div>
-            <div style={{ padding: spacingRoleBasedTokens['space-12'] }}>Kontaktai</div>
-            <div style={{ padding: spacingRoleBasedTokens['space-12'] }}>
+            </Box>
+            <Box sx={{ padding: spacingRoleBasedTokens['space-12'] }}>Kontaktai</Box>
+            <Box sx={{ padding: spacingRoleBasedTokens['space-12'] }}>
               Dažnai užduodami klausimai
-            </div>
-          </MenuPanel>
+            </Box>
+          </Box>
         )}
       </div>
     )
