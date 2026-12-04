@@ -11,8 +11,7 @@ export interface MenuPanelItemProps {
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void
   ariaLabel?: string
   leading?: React.ReactNode
-  count?: number
-  showCount?: boolean
+  trailing?: React.ReactNode
   description?: string
   showDescription?: boolean
   sx?: SxProps<Theme>
@@ -113,33 +112,6 @@ const StyledDescription = styled(Typography)<{
   }
 })
 
-const Badge = styled(Box)(
-  {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: '20px',
-    height: '20px',
-    paddingX: spacingRoleBasedTokens['space-6'],
-    backgroundColor: colorTokens['status-error-bg'],
-    color: colorTokens['text-inverse'],
-    borderRadius: '10px',
-    fontFamily: typographyTokens['font-family'],
-    fontSize: typographyTokens['font-size-body-small'],
-    fontWeight: typographyTokens['font-weight-semibold'],
-    lineHeight: '1',
-    marginLeft: spacingRoleBasedTokens['space-4'],
-    flexShrink: 0,
-  },
-  ({ theme }) => ({
-    [theme.breakpoints.down('sm')]: {
-      minWidth: '18px',
-      height: '18px',
-      paddingX: spacingRoleBasedTokens['space-4'],
-    },
-  }),
-)
-
 const ActiveIndicator = styled(Box)<{ $visible: boolean }>(({ $visible }) => ({
   position: 'absolute',
   left: 0,
@@ -160,8 +132,7 @@ const MenuPanelItem = forwardRef<HTMLButtonElement, MenuPanelItemProps>(
       onClick,
       ariaLabel,
       leading,
-      count,
-      showCount = false,
+      trailing,
       description,
       showDescription = false,
       sx,
@@ -170,8 +141,7 @@ const MenuPanelItem = forwardRef<HTMLButtonElement, MenuPanelItemProps>(
   ) => {
     const [isHovering, setIsHovering] = React.useState(false)
 
-    const accessibleLabel =
-      ariaLabel || (showCount && count ? `${label}, ${count} neperskaitytos` : label)
+    const accessibleLabel = ariaLabel || label
 
     return (
       <StyledButton
@@ -194,16 +164,14 @@ const MenuPanelItem = forwardRef<HTMLButtonElement, MenuPanelItemProps>(
               display: 'flex',
               flexDirection: 'row',
               alignItems: 'center',
-              gap: spacingRoleBasedTokens['space-8'],
+              gap: spacingRoleBasedTokens['space-4'],
             }}
           >
             <StyledLabel $isCurrent={isCurrent} $isHovering={isHovering}>
               {label}
             </StyledLabel>
 
-            {showCount && count !== undefined && count > 0 && (
-              <Badge aria-hidden='true'>{count > 99 ? '99+' : count}</Badge>
-            )}
+            {trailing && <Box sx={{ flexShrink: 0 }}>{trailing}</Box>}
           </Box>
         </ContentWrapper>
 
