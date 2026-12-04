@@ -87,6 +87,7 @@ declare module '@mui/x-date-pickers/models' {
 
 export { RcSesPalette, RcSesTheme }
 export { createRcSesTokenTheme } from '@/theme/tokenTheme'
+export { setRcSesLanguage } from '@/i18n/i18n'
 export type { RcSesTokenThemeOptions, RcSesNativeTheme } from '@/theme/tokenTheme'
 export { RcSesAccordion, useAccordionController }
 export type { AccordionProps, AccordionMenuItem } from '@/components/common/Accordion'
