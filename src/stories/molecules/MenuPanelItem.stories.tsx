@@ -1,23 +1,35 @@
-import { Box, Paper } from '@mui/material'
-import type { Meta, StoryObj } from '@storybook/react'
+import { Box } from '@mui/material'
+import { GearFineIcon } from '@phosphor-icons/react'
+import { ArrowsClockwiseIcon } from '@phosphor-icons/react/dist/ssr'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import React from 'react'
 
 import { EnvelopeSimpleIcon } from '@/assets/icons/phosphorIcons'
+import Badge from '@/components/common/Badge'
+import MenuPanel from '@/components/common/MenuPanel'
 import MenuPanelItem from '@/components/common/MenuPanelItem'
-import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
+import { colorTokens } from '@/library'
 
 const meta: Meta<typeof MenuPanelItem> = {
   component: MenuPanelItem,
   title: 'Molecules/MenuPanelItem',
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Menu item component that renders as a button or link. Displays a label with optional leading slot and trailing slot.',
+      },
+    },
+  },
   argTypes: {
     label: {
       control: 'text',
       description: 'Label text',
     },
-    isCurrent: {
-      control: 'boolean',
-      description: 'Whether the item is current/active',
+    href: {
+      control: 'text',
+      description: 'URL for link rendering (button if omitted)',
     },
     onClick: {
       action: 'clicked',
@@ -25,23 +37,11 @@ const meta: Meta<typeof MenuPanelItem> = {
     },
     leading: {
       control: false,
-      description: 'Leading icon or element (decorative)',
+      description: 'Leading icon or element',
     },
-    count: {
-      control: 'number',
-      description: 'Badge count number',
-    },
-    showCount: {
-      control: 'boolean',
-      description: 'Whether to show the count badge',
-    },
-    description: {
-      control: 'text',
-      description: 'Description text (second line)',
-    },
-    showDescription: {
-      control: 'boolean',
-      description: 'Whether to show the description',
+    trailing: {
+      control: false,
+      description: 'Trailing element (e.g., badge, counter)',
     },
     ariaLabel: {
       control: 'text',
@@ -70,118 +70,68 @@ export const WithCount: Story = {
   args: {
     label: 'Žinutės',
     leading: <EnvelopeSimpleIcon size={20} />,
-    count: 5,
-    showCount: true,
+    trailing: <Badge label='5' variant='error' size='small' showIcon={false} />,
   },
 }
 
-export const WithDescription: Story = {
-  args: {
-    label: 'Prisijungti',
-    description: 'Savitarna / Gyventojams, įmonėms ir organizacijoms',
-    showDescription: true,
-  },
-}
-
-export const Current: Story = {
-  args: {
-    label: 'Pradžia',
-    isCurrent: true,
-  },
-}
-
-export const CurrentWithCount: Story = {
-  args: {
-    label: 'Žinutės',
-    leading: <EnvelopeSimpleIcon size={20} />,
-    count: 2,
-    showCount: true,
-    isCurrent: true,
-  },
-}
-
-export const InMenuPanel: Story = {
+export const InsideMenuPanel: Story = {
   render: () => (
-    <Paper sx={{ width: 320 }}>
-      <MenuPanelItem label='Pradžia' />
+    <MenuPanel>
       <MenuPanelItem
         label='Žinutės'
-        leading={<EnvelopeSimpleIcon size={20} />}
-        count={3}
-        showCount
+        leading={<EnvelopeSimpleIcon size={24} />}
+        trailing={<Badge label='3' variant='brand' size='small' showIcon={false} />}
       />
-      <MenuPanelItem
-        label='Prisijungti'
-        description='Savitarna / Gyventojams, įmonėms ir organizacijoms'
-        showDescription
-      />
-      <MenuPanelItem label='Nustatymai' isCurrent />
-    </Paper>
+      <MenuPanelItem label='Profilio nustatymai' leading={<GearFineIcon size={24} />} />
+      <MenuPanelItem label='Atsijungti' leading={<ArrowsClockwiseIcon size={24} />} />
+    </MenuPanel>
   ),
 }
 
-export const States: Story = {
-  render: () => (
-    <Box
+export const AsLink: Story = {
+  args: {
+    label: 'Žinutės',
+    href: '/messages',
+    leading: <EnvelopeSimpleIcon size={20} />,
+    trailing: <Badge label='5' variant='error' size='small' showIcon={false} />,
+  },
+}
+
+export const Hover: Story = {
+  args: {
+    label: 'Hover State',
+    leading: <EnvelopeSimpleIcon size={20} />,
+  },
+  render: (args) => (
+    <MenuPanelItem
+      {...args}
       sx={{
-        width: 320,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: spacingRoleBasedTokens['space-16'],
+        backgroundColor: colorTokens['surface-sunken'],
+        color: colorTokens['text-link-hover'],
+        '& .MuiTypography-root': {
+          color: colorTokens['text-link-hover'],
+        },
       }}
-    >
-      <Box>
-        <Box
-          sx={{ mb: spacingRoleBasedTokens['space-8'], fontSize: 12, fontWeight: 600 }}
-        >
-          Rest State
-        </Box>
-        <Paper>
-          <MenuPanelItem label='Profilis' />
-        </Paper>
-      </Box>
-
-      <Box>
-        <Box
-          sx={{ mb: spacingRoleBasedTokens['space-8'], fontSize: 12, fontWeight: 600 }}
-        >
-          Current State
-        </Box>
-        <Paper>
-          <MenuPanelItem label='Profilis' isCurrent />
-        </Paper>
-      </Box>
-
-      <Box>
-        <Box
-          sx={{ mb: spacingRoleBasedTokens['space-8'], fontSize: 12, fontWeight: 600 }}
-        >
-          With Badge
-        </Box>
-        <Paper>
-          <MenuPanelItem
-            label='Žinutės'
-            leading={<EnvelopeSimpleIcon size={20} />}
-            count={5}
-            showCount
-          />
-        </Paper>
-      </Box>
-
-      <Box>
-        <Box
-          sx={{ mb: spacingRoleBasedTokens['space-8'], fontSize: 12, fontWeight: 600 }}
-        >
-          With Description
-        </Box>
-        <Paper>
-          <MenuPanelItem
-            label='Prisijungti'
-            description='Savitarna / Gyventojams, įmonėms ir organizacijoms'
-            showDescription
-          />
-        </Paper>
-      </Box>
-    </Box>
+    />
   ),
+}
+
+export const Focus: Story = {
+  args: {
+    label: 'Focus State',
+    leading: <EnvelopeSimpleIcon size={20} />,
+  },
+  render: (args) => {
+    const ref = React.useRef<HTMLButtonElement>(null)
+
+    React.useEffect(() => {
+      ref.current?.focus()
+    }, [])
+
+    return (
+      <Box sx={{ padding: 1 }}>
+        <MenuPanelItem {...args} ref={ref} />
+      </Box>
+    )
+  },
 }

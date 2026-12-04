@@ -27,6 +27,7 @@ import RcSesImageCard from '@/components/common/ImageCard'
 import RcSesLinkTile from '@/components/common/LinkTile'
 import ListWithIcons from '@/components/common/ListWithIcons'
 import RcSesMenuPanel from '@/components/common/MenuPanel'
+import RcSesMenuPanelItem from '@/components/common/MenuPanelItem'
 import RcSesSegmentedControl from '@/components/common/SegmentedControl'
 import RcSesServiceLinks from '@/components/common/ServiceLinks'
 import RcSesSideNavLayout from '@/components/common/SideNav/SideNavLayout'
@@ -96,6 +97,8 @@ export type { LinkTileProps } from '@/components/common/LinkTile'
 export { RcSesDivider }
 export type { DividerProps } from '@/components/common/Divider'
 export type { MenuPanelProps } from '@/components/common/MenuPanel'
+export { RcSesMenuPanelItem }
+export type { MenuPanelItemProps } from '@/components/common/MenuPanelItem'
 export { RcSesAdvancedList, RcSesAdvancedListItem, RcSesAdvancedListItemShell }
 export {
   RcSesAlert,
