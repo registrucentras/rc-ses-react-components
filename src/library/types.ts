@@ -3,6 +3,7 @@ import {
   AdvancedListItemShellState,
   AdvancedListItemShellTestIds,
 } from '@/components/common/AdvancedList/components/AdvancedListItemShell/AdvancedListItemShell.types'
+import { AvatarProps } from '@/components/common/Avatar'
 import { RcSesCardProps } from '@/components/common/Card'
 import {
   CardFooterAlign,
@@ -74,6 +75,7 @@ export type {
 }
 export type { RcSesServiceLinksProps, RcSesServiceLinkItem, RcSesServiceLinksTestIds }
 export type { ButtonProps }
+export type { AvatarProps }
 export type {
   AdvancedListItemShellProps,
   AdvancedListItemShellState,

@@ -64,7 +64,10 @@
     },
 
     "RcSesFileDropzone": {
-      "label": "Drag and drop file over this area or <1>click here</1> to browse"
+      "label": "Drag and drop file over this area or <1>click here</1> to browse",
+      "aria": {
+        "dropzoneLabel": "File upload area"
+      }
     },
 
     "RcSesFileUpload": {
@@ -98,8 +101,10 @@
     "RcSesSelect": {
       "searchPlaceholder": "Search",
       "selectAllLabel": "All",
+      "placeholder": "Select",
       "noOptionsText": "No results found",
-      "loadingText": "Loading..."
+      "loadingText": "Loading...",
+      "hiddenTagOverflow": "and {{count}} more"
     },
 
     "RcSesSearchInput": {
@@ -133,7 +138,8 @@
 
     "RcSesBottomSheet": {
       "aria": {
-        "back": "Back"
+        "back": "Back",
+        "close": "Close"
       }
     },
 
