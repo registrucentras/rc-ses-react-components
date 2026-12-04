@@ -27,63 +27,84 @@ const StyledButton = styled(ButtonBase)<StyledButtonProps>(
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacingRoleBasedTokens['space-8'],
-    paddingX: spacingRoleBasedTokens['space-8'],
-    paddingY: spacingRoleBasedTokens['space-16'],
+    gap: spacingRoleBasedTokens['space-12'],
+    paddingLeft: spacingRoleBasedTokens['space-8'],
+    paddingRight: spacingRoleBasedTokens['space-8'],
+    paddingTop: spacingRoleBasedTokens['space-16'],
+    paddingBottom: spacingRoleBasedTokens['space-16'],
     backgroundColor:
       $isHovering || $isOpen ? colorTokens['surface-sunken'] : 'transparent',
-    border: 'none',
-    borderRadius: 0,
     minHeight: '54px',
     cursor: 'pointer',
-    textDecoration: 'none',
-    color: 'inherit',
-    transition: 'background-color 150ms, border 150ms, color 150ms',
+    transition: 'background-color 150ms',
     position: 'relative',
-    font: 'inherit',
-    '&:hover': { backgroundColor: colorTokens['surface-sunken'] },
     '&:focus-visible': {
       outline: 'none',
-      border: `${spacingRoleBasedTokens['space-2']} solid ${colorTokens['border-focus']}`,
+      boxShadow: `inset 0 0 0 ${spacingRoleBasedTokens['space-2']} ${colorTokens['border-focus']}`,
     },
   }),
 )
 
+interface ItemColorState {
+  label: string
+  caret: string
+}
+
+const getStateColor = (
+  isCurrent: boolean,
+  isHovering: boolean,
+  isOpen: boolean,
+): ItemColorState => {
+  if (isOpen) {
+    return {
+      label: colorTokens['text-default'],
+      caret: colorTokens['text-default'],
+    }
+  }
+  if (isCurrent) {
+    return {
+      label: colorTokens['control-selected'],
+      caret: colorTokens['control-selected'],
+    }
+  }
+  if (isHovering) {
+    return {
+      label: colorTokens['text-link-hover'],
+      caret: colorTokens['text-link-hover'],
+    }
+  }
+  return {
+    label: colorTokens['text-default'],
+    caret: colorTokens['text-default'],
+  }
+}
+
 interface StyledLabelProps {
   $isCurrent: boolean
-  $isOpen: boolean
   $isHovering: boolean
+  $isOpen: boolean
 }
 
 const StyledLabel = styled(Typography)<StyledLabelProps>(({
   $isCurrent,
-  $isOpen,
   $isHovering,
+  $isOpen,
 }) => {
-  let color = colorTokens['text-default'] as string
-  if ($isCurrent) {
-    color = colorTokens['control-selected']
-  } else if ($isHovering || $isOpen) {
-    color = colorTokens['text-link-hover']
-  }
+  const state = getStateColor($isCurrent, $isHovering, $isOpen)
 
   return {
-    color,
+    color: state.label,
     fontFamily: typographyTokens['font-family'],
     fontSize: typographyTokens['font-size-body-regular'],
     fontWeight: typographyTokens['font-weight-regular'],
     lineHeight: typographyTokens['line-height-body-regular'],
-    letterSpacing: 0,
-    margin: 0,
-    padding: 0,
   }
 })
 
 const ActiveIndicator = styled(Box)<{ $visible: boolean }>(({ $visible }) => ({
   position: 'absolute',
   bottom: 0,
-  left: 0,
-  right: 0,
+  width: '100%',
   height: '2px',
   backgroundColor: colorTokens['control-selected'],
   opacity: $visible ? 1 : 0,
@@ -124,24 +145,26 @@ const HeaderNavItem = forwardRef<HTMLButtonElement, HeaderNavItemProps>(
         onMouseLeave={() => setIsHovering(false)}
         sx={sx}
       >
-        <StyledLabel $isCurrent={isCurrent} $isOpen={isOpen} $isHovering={isHovering}>
+        <StyledLabel $isCurrent={isCurrent} $isHovering={isHovering} $isOpen={isOpen}>
           {label}
         </StyledLabel>
 
         {showDropdown &&
           submenuId &&
-          (isOpen ? (
-            <CaretUpIcon aria-hidden='true' size={16} style={{ flexShrink: 0 }} />
-          ) : (
-            <CaretDownIcon aria-hidden='true' size={16} style={{ flexShrink: 0 }} />
-          ))}
+          (() => {
+            const state = getStateColor(isCurrent, isHovering, isOpen)
+
+            return isOpen ? (
+              <CaretUpIcon aria-hidden='true' size={16} fillColor={state.caret} />
+            ) : (
+              <CaretDownIcon aria-hidden='true' size={16} fillColor={state.caret} />
+            )
+          })()}
 
         <ActiveIndicator $visible={isCurrent} />
       </StyledButton>
     )
   },
 )
-
-HeaderNavItem.displayName = 'HeaderNavItem'
 
 export default HeaderNavItem
