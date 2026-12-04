@@ -1,13 +1,24 @@
-import type { Meta } from '@storybook/react-vite'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CSSProperties, useState } from 'react'
+import { fn, within } from 'storybook/test'
 
-import RcSesSegmentedControl from '@/components/common/SegmentedControl'
+import { ArrowRightIcon, ListIcon, UserIcon } from '@/assets/icons/phosphorIcons'
+import RcSesSegmentedControl, {
+  type RcSesSegmentOption,
+} from '@/components/common/SegmentedControl'
 
 const meta = {
   title: 'Molecules/SegmentedControl',
   component: RcSesSegmentedControl,
+  args: { options: [], value: '', onChange: fn() },
   parameters: {
     layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Options support leftIcon and rightIcon component slots. With label, icons are decorative. For an icon-only segment omit label, provide exactly one icon slot and the required aria-label. Existing text-only options remain valid. Segments divide the available width equally; their labels wrap. Keyboard focus adds Focus-ring/default to both selected and unselected segments.',
+      },
+    },
   },
   tags: ['autodocs'],
   argTypes: {
@@ -42,6 +53,71 @@ const meta = {
 
 export default meta
 
+type Story = StoryObj<typeof meta>
+
+function IconExample({
+  position = 'left',
+  size = 'regular',
+}: {
+  position?: 'left' | 'right' | 'only'
+  size?: 'small' | 'regular'
+}) {
+  const [value, setValue] = useState('person')
+  const options: RcSesSegmentOption[] = [
+    { id: 'person', label: 'Asmuo', Icon: UserIcon },
+    { id: 'list', label: 'Įrašų sąrašas', Icon: ListIcon },
+    { id: 'next', label: 'Toliau', Icon: ArrowRightIcon },
+  ].map(({ id, label, Icon }) => {
+    if (position === 'only') return { id, 'aria-label': label, leftIcon: Icon }
+    if (position === 'right') return { id, label, rightIcon: Icon }
+    return { id, label, leftIcon: Icon }
+  })
+  return (
+    <div style={{ width: 560, maxWidth: 'calc(100vw - 32px)' }}>
+      <RcSesSegmentedControl
+        options={options}
+        value={value}
+        onChange={setValue}
+        size={size}
+        ariaLabel='Rodinio pasirinkimas'
+      />
+    </div>
+  )
+}
+
+export const IconsLeft: Story = { render: () => <IconExample /> }
+export const IconsRight: Story = { render: () => <IconExample position='right' /> }
+export const IconOnly: Story = { render: () => <IconExample position='only' /> }
+export const IconsSmall: Story = { render: () => <IconExample size='small' /> }
+export const IconOnlySmall: Story = {
+  render: () => <IconExample position='only' size='small' />,
+}
+export const SelectedFocus: Story = {
+  render: () => <IconExample />,
+  play: ({ canvasElement }) => {
+    within(canvasElement).getAllByRole('radio')[0].focus()
+  },
+}
+export const IconsDisabled: Story = {
+  render: () => (
+    <div style={{ width: 500, maxWidth: 'calc(100vw - 32px)' }}>
+      <RcSesSegmentedControl
+        options={[
+          {
+            id: 'selected',
+            label: 'Selected disabled',
+            leftIcon: UserIcon,
+            disabled: true,
+          },
+          { id: 'disabled', label: 'Disabled', rightIcon: ListIcon, disabled: true },
+        ]}
+        value='selected'
+        onChange={() => {}}
+      />
+    </div>
+  ),
+}
+
 const DefaultComponent = ({
   options,
   value: initialValue,
@@ -52,17 +128,19 @@ const DefaultComponent = ({
 }: any) => {
   const [value, setValue] = useState(initialValue)
   return (
-    <RcSesSegmentedControl
-      options={options}
-      value={value}
-      onChange={(newValue) => {
-        setValue(newValue)
-        onChange?.(newValue)
-      }}
-      size={size}
-      role={role}
-      disableBg={disableBg}
-    />
+    <div style={{ width: 'min(560px, calc(100vw - 32px))', maxWidth: '100%' }}>
+      <RcSesSegmentedControl
+        options={options}
+        value={value}
+        onChange={(newValue) => {
+          setValue(newValue)
+          onChange?.(newValue)
+        }}
+        size={size}
+        role={role}
+        disableBg={disableBg}
+      />
+    </div>
   )
 }
 
