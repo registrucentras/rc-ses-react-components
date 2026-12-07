@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import React from 'react'
 
 import HeaderNavItem from '@/components/common/HeaderNavItem'
+import { colorTokens } from '@/theme/colorTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 
 const meta = {
@@ -76,7 +77,20 @@ export const Hover: Story = {
     label: 'Hover State',
     submenuId: 'menu-hover',
   },
-  render: (args) => <HeaderNavItem {...args} expanded />,
+  render: (args) => (
+    <HeaderNavItem
+      {...args}
+      sx={{
+        backgroundColor: colorTokens['surface-sunken'],
+        '& .MuiTypography-root': {
+          color: colorTokens['text-link-hover'],
+        },
+        '& svg': {
+          fill: colorTokens['text-link-hover'],
+        },
+      }}
+    />
+  ),
 }
 
 export const Focus: Story = {

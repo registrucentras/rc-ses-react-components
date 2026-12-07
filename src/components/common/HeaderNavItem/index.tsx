@@ -2,6 +2,7 @@ import { Box, ButtonBase, SxProps, Theme, Typography, styled } from '@mui/materi
 import React, { forwardRef } from 'react'
 
 import { CaretDownIcon, CaretUpIcon } from '@/assets/icons/phosphorIcons'
+import { borderTokens } from '@/theme/borderTokens'
 import { colorTokens } from '@/theme/colorTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
@@ -31,16 +32,20 @@ const StyledButton = styled(ButtonBase)({
   paddingBottom: spacingRoleBasedTokens['space-16'],
   minHeight: '54px',
   cursor: 'pointer',
-  transition: 'background-color 150ms',
+  transition: 'background-color 150ms, color 150ms',
   position: 'relative',
   border: 'none',
   textDecoration: 'none',
   '&:hover': {
     backgroundColor: colorTokens['surface-sunken'],
+    color: colorTokens['text-link-hover'],
+    '& .caret-icon': {
+      color: colorTokens['text-link-hover'],
+    },
   },
   '&:focus-visible': {
-    outline: 'none',
-    boxShadow: `inset 0 0 0 ${spacingRoleBasedTokens['space-2']} ${colorTokens['border-focus']}`,
+    outline: `${borderTokens['stroke-2']} solid ${colorTokens['border-focus']}`,
+    outlineOffset: `-${borderTokens['stroke-2']}`,
   },
 })
 
@@ -78,6 +83,8 @@ const StyledLabel = styled(Typography)({
 const ActiveIndicator = styled(Box)({
   position: 'absolute',
   bottom: 0,
+  left: 0,
+  right: 0,
   width: '100%',
   height: '2px',
   backgroundColor: colorTokens['control-selected'],
@@ -105,6 +112,8 @@ const HeaderNavItem = forwardRef<
     },
     ref,
   ) => {
+    const [isHovered, setIsHovered] = React.useState(false)
+    const [isFocused, setIsFocused] = React.useState(false)
     const isLink = !!href
     const state = getStateColor(current, expanded)
 
@@ -122,11 +131,11 @@ const HeaderNavItem = forwardRef<
     }
 
     const labelSx: SxProps<Theme> = {
-      color: state.label,
+      color: isHovered ? colorTokens['text-link-hover'] : state.label,
     }
 
     const indicatorSx: SxProps<Theme> = {
-      opacity: current || expanded ? 1 : 0,
+      opacity: !isFocused && (current || expanded) ? 1 : 0,
     }
 
     return (
@@ -147,6 +156,10 @@ const HeaderNavItem = forwardRef<
         ref={ref as any}
         title={label}
         onClick={onClick}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
         sx={buttonSx}
         {...interactiveProps}
       >
@@ -155,9 +168,19 @@ const HeaderNavItem = forwardRef<
         {showDropdown &&
           submenuId &&
           (expanded ? (
-            <CaretUpIcon aria-hidden='true' size={16} fillColor={state.caret} />
+            <CaretUpIcon
+              aria-hidden='true'
+              size={16}
+              fillColor={isHovered ? colorTokens['text-link-hover'] : state.caret}
+              className='caret-icon'
+            />
           ) : (
-            <CaretDownIcon aria-hidden='true' size={16} fillColor={state.caret} />
+            <CaretDownIcon
+              aria-hidden='true'
+              size={16}
+              fillColor={isHovered ? colorTokens['text-link-hover'] : state.caret}
+              className='caret-icon'
+            />
           ))}
 
         <ActiveIndicator sx={indicatorSx} />
