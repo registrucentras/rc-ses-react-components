@@ -150,11 +150,12 @@ const RcSesSegmentedControl = React.forwardRef<
     const containerStyles = useMemo<React.CSSProperties>(
       () => ({
         display: 'flex',
-        flexWrap: 'nowrap',
+        flexWrap: 'wrap',
+        alignItems: 'flex-start',
         gap: `${spacingRoleBasedTokens['space-8']} ${spacingTokens['spacing-aliases-segmented-segment-gap']}`,
         padding: spacingTokens['spacing-aliases-segmented-track-padding'],
         backgroundColor: disableBg ? 'transparent' : colorTokens['surface-sunken'],
-        width: '100%',
+        width: 'max-content',
         boxSizing: 'border-box',
         maxWidth: '100%',
         borderRadius: borderTokens['radius-12'],

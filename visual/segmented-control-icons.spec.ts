@@ -27,8 +27,8 @@ widths.forEach((width) => {
         }),
       )
       boxes.forEach((box) => {
-        expect(Math.abs(box.width - boxes[0].width)).toBeLessThan(1)
-        expect(box.y).toBe(boxes[0].y)
+        const row = boxes.filter((other) => other.y === box.y)
+        expect(Math.abs(box.width - row[0].width)).toBeLessThan(1)
         expect(box.overflow).toBe(false)
       })
       const first = buttons.first()
@@ -36,6 +36,8 @@ widths.forEach((width) => {
       const svg = first.locator('svg')
       await expect(svg).toHaveCSS('width', `${icon}px`)
       await expect(svg).toHaveCSS('height', `${icon}px`)
+      await expect(svg).toHaveAttribute('width', `${icon}`)
+      await expect(svg).toHaveAttribute('height', `${icon}`)
       await expect(svg.locator('..')).toHaveAttribute('aria-hidden', 'true')
       expect(await svg.evaluate((element) => element.innerHTML.length)).toBeGreaterThan(0)
       await expect(first).toHaveCSS('column-gap', '8px')
@@ -76,6 +78,41 @@ test('disabled icon segments retain disabled and selected-disabled styling', asy
 })
 
 const iconOnlyStories = ['icon-only', 'icon-only-small']
+
+test('track hugs its segments when the consumer container grows', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/iframe.html?id=molecules-segmentedcontrol--icons-left&viewMode=story')
+  const group = page.getByRole('radiogroup')
+  await expect(group).toBeVisible()
+  const before = (await group.boundingBox())!.width
+  await group.evaluate((element) => {
+    element.parentElement!.style.width = '900px'
+  })
+  expect((await group.boundingBox())!.width).toBeCloseTo(before, 0)
+  expect(before).toBeLessThan(560)
+})
+
+const wrappingHeights = [
+  { story: 'regular-with-disabled', height: 44 },
+  { story: 'small-with-disabled', height: 36 },
+]
+wrappingHeights.forEach(({ story, height }) => {
+  test(`${story}: wrapped label does not stretch other segments`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 900 })
+    await page.goto(`/iframe.html?id=molecules-segmentedcontrol--${story}&viewMode=story`)
+    const selected = page.getByRole('radio').first()
+    await expect(selected).toBeVisible()
+    const labelHeight = (await selected.locator('span').first().boundingBox())!.height
+    expect((await selected.boundingBox())!.height).toBe(
+      Math.max(height, labelHeight + height - 20),
+    )
+    const disabled = page.getByRole('radio').nth(1)
+    expect((await disabled.boundingBox())!.height).toBeGreaterThan(
+      (await selected.boundingBox())!.height,
+    )
+  })
+})
+
 iconOnlyStories.forEach((story) => {
   test(`${story} has names, keyboard selection and a visible selected focus ring`, async ({
     page,

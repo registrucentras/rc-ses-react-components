@@ -5,7 +5,6 @@ import IconProps from '@/assets/IconProps'
 import { borderTokens } from '@/theme/borderTokens'
 import { colorTokens } from '@/theme/colorTokens'
 import { effectTokens } from '@/theme/effectTokens'
-import { sizeTokens } from '@/theme/sizeTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 import { spacingTokens } from '@/theme/spacingTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
@@ -88,9 +87,10 @@ const RcSesSegmentButton = React.forwardRef<HTMLButtonElement, RcSesSegmentButto
     const buttonStyles = useMemo(
       () => ({
         flex: '1 1 0',
-        minWidth: '0',
+        minWidth: 'auto',
         height: 'auto',
-        wordBreak: 'break-word',
+        wordBreak: 'normal',
+        overflowWrap: 'break-word',
         fontFamily: '"Public Sans", sans-serif',
         border: `${borderTokens['border-focus']} solid ${
           isSelected
@@ -120,10 +120,7 @@ const RcSesSegmentButton = React.forwardRef<HTMLButtonElement, RcSesSegmentButto
         <Icon
           fillColor='currentColor'
           focusable='false'
-          style={{
-            width: sizeTokens[size === 'small' ? 'icon-size-16' : 'icon-size-20'],
-            height: sizeTokens[size === 'small' ? 'icon-size-16' : 'icon-size-20'],
-          }}
+          size={size === 'small' ? 16 : 20}
         />
       </Box>
     )
@@ -168,7 +165,7 @@ const RcSesSegmentButton = React.forwardRef<HTMLButtonElement, RcSesSegmentButto
       >
         {option.leftIcon && renderIcon(option.leftIcon)}
         {option.label !== undefined && (
-          <Box component='span' sx={{ flex: '1 1 0', minWidth: 0 }}>
+          <Box component='span' sx={{ flex: '1 1 auto' }}>
             {option.label}
           </Box>
         )}

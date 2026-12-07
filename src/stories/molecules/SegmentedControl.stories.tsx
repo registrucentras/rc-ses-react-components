@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Options support leftIcon and rightIcon component slots. With label, icons are decorative. For an icon-only segment omit label, provide exactly one icon slot and the required aria-label. Existing text-only options remain valid. Segments divide the available width equally; their labels wrap. Keyboard focus adds Focus-ring/default to both selected and unselected segments.',
+          'Options support leftIcon and rightIcon component slots. With label, icons are decorative. For an icon-only segment omit label, provide exactly one icon slot and the required aria-label. Existing text-only options remain valid. The track hugs its content; segments share each row equally and wrap as whole segments when needed. A wrapping label only increases its own segment height. Keyboard focus adds Focus-ring/default to both selected and unselected segments.',
       },
     },
   },
@@ -128,19 +128,17 @@ const DefaultComponent = ({
 }: any) => {
   const [value, setValue] = useState(initialValue)
   return (
-    <div style={{ width: 'min(560px, calc(100vw - 32px))', maxWidth: '100%' }}>
-      <RcSesSegmentedControl
-        options={options}
-        value={value}
-        onChange={(newValue) => {
-          setValue(newValue)
-          onChange?.(newValue)
-        }}
-        size={size}
-        role={role}
-        disableBg={disableBg}
-      />
-    </div>
+    <RcSesSegmentedControl
+      options={options}
+      value={value}
+      onChange={(newValue) => {
+        setValue(newValue)
+        onChange?.(newValue)
+      }}
+      size={size}
+      role={role}
+      disableBg={disableBg}
+    />
   )
 }
 
