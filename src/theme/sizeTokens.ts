@@ -6,6 +6,7 @@ const sizeTokens = {
   'icon-size-feature': 'var(--rc-icon-size-feature)',
   'icon-size-inline': 'var(--rc-icon-size-inline)',
   'icon-size-8': 'var(--rc-icon-size-8)',
+  'icon-size-10': 'var(--rc-icon-size-10)',
   'icon-size-12': 'var(--rc-icon-size-12)',
   'icon-size-14': 'var(--rc-icon-size-14)',
   'icon-size-16': 'var(--rc-icon-size-16)',
