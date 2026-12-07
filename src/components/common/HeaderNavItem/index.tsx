@@ -47,28 +47,14 @@ const StyledButton = styled(ButtonBase)({
   },
 })
 
-interface ItemColorState {
-  label: string
-  caret: string
-}
-
-const getStateColor = (current: boolean, expanded: boolean): ItemColorState => {
+const getStateColor = (current: boolean, expanded: boolean): string => {
   if (expanded) {
-    return {
-      label: colorTokens['text-default'],
-      caret: colorTokens['text-default'],
-    }
+    return colorTokens['text-default']
   }
   if (current) {
-    return {
-      label: colorTokens['control-selected'],
-      caret: colorTokens['control-selected'],
-    }
+    return colorTokens['control-selected']
   }
-  return {
-    label: colorTokens['text-default'],
-    caret: colorTokens['text-default'],
-  }
+  return colorTokens['text-default']
 }
 
 const StyledLabel = styled(Typography)({
@@ -128,7 +114,7 @@ const HeaderNavItem = forwardRef<
 
     const buttonSx: SxProps<Theme> = {
       backgroundColor: expanded ? colorTokens['surface-sunken'] : 'transparent',
-      color: state.label,
+      color: state,
       ...sx,
     }
 
