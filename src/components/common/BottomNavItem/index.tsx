@@ -1,5 +1,6 @@
 import { Box, ButtonBase, SxProps, Theme } from '@mui/material'
 import {
+  ElementType,
   ForwardedRef,
   HTMLAttributes,
   JSXElementConstructor,
@@ -12,7 +13,6 @@ import IconProps from '@/assets/IconProps'
 import normalizeSx from '@/components/utils/normalizeSx'
 import { borderTokens } from '@/theme/borderTokens'
 import { colorTokens } from '@/theme/colorTokens'
-import { sizeTokens } from '@/theme/sizeTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 import '@/theme/tokens.css'
 import { typographyTokens } from '@/theme/typographyTokens'
@@ -38,6 +38,8 @@ export type BottomNavItemProps = CommonProps &
   (
     | {
         href: string
+        /** Receives anchor props, including href. Router adapters should forward the ref. */
+        linkComponent?: ElementType
         current?: boolean
         expanded?: never
         target?: string
@@ -46,6 +48,7 @@ export type BottomNavItemProps = CommonProps &
       }
     | {
         href?: never
+        linkComponent?: never
         current?: never
         expanded: boolean
         target?: never
@@ -63,6 +66,7 @@ const RcSesBottomNavItem = forwardRef<
     Icon,
     IconActive,
     href,
+    linkComponent,
     current,
     expanded,
     target,
@@ -151,19 +155,20 @@ const RcSesBottomNavItem = forwardRef<
           weight={active ? 'fill' : 'regular'}
           fillColor='currentColor'
           focusable='false'
-          style={{
-            width: sizeTokens['icon-size-20'],
-            height: sizeTokens['icon-size-20'],
-          }}
+          size={20}
         />
       </Box>
       <Box
         component='span'
         sx={{
-          width: '100%',
+          boxSizing: 'border-box',
+          // Let labels use the item's inline padding without changing the hit area.
+          width: `calc(100% + ${spacingRoleBasedTokens['space-12']} * 2)`,
+          marginInline: `calc(-1 * ${spacingRoleBasedTokens['space-12']})`,
+          paddingInline: spacingRoleBasedTokens['space-2'],
           minWidth: 0,
           whiteSpace: 'normal',
-          overflowWrap: 'anywhere',
+          overflowWrap: 'break-word',
         }}
       >
         {label}
@@ -175,8 +180,8 @@ const RcSesBottomNavItem = forwardRef<
     return (
       <ButtonBase
         {...shared}
-        component='a'
-        ref={ref as ForwardedRef<HTMLAnchorElement>}
+        component={linkComponent ?? 'a'}
+        ref={ref}
         href={props.href}
         onClick={props.onClick}
         target={target}

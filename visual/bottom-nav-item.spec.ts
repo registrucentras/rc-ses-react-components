@@ -35,6 +35,60 @@ test('menu keyboard toggling and current semantics', async ({ page }) => {
 })
 
 const widths = [320, 375, 768, 1440]
+const mobileWidths = [320, 375]
+mobileWidths.forEach((width) => {
+  test(`standard private labels stay whole and Current stays clean at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 812 })
+    await page.goto('/iframe.html?id=molecules-bottomnavitem--private&viewMode=story')
+    await expect(page.getByRole('navigation')).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    const items = page.getByRole('navigation').locator(':scope > *')
+    await expect(items).toHaveCount(5)
+    const dimensions = await items.evaluateAll((elements) =>
+      elements.map((element) => {
+        const { width: w, height } = element.getBoundingClientRect()
+        const label = element.lastElementChild!
+        return {
+          width: w,
+          height,
+          labelHeight: label.getBoundingClientRect().height,
+          overflow: element.scrollWidth > element.clientWidth,
+        }
+      }),
+    )
+    dimensions.forEach((item) => {
+      expect(item.height).toBe(62)
+      expect(item.labelHeight).toBe(20)
+      expect(item.overflow).toBe(false)
+      expect(Math.abs(item.width - dimensions[0].width)).toBeLessThan(1)
+    })
+    const current = page.getByRole('link', { name: 'Pradžia' })
+    await expect(current).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    await expect(current.locator('svg')).toHaveAttribute('width', '20')
+    await expect(current.locator('svg')).toHaveAttribute('height', '20')
+    await expectNoSeriousA11yIssues(page, '#storybook-root')
+  })
+})
+
+test('router link navigates without a document reload and keeps focus semantics', async ({
+  page,
+}) => {
+  await page.goto(
+    '/iframe.html?id=molecules-bottomnavitem--client-side-routing&viewMode=story',
+  )
+  const help = page.getByRole('link', { name: 'Pagalba' })
+  await expect(help).toBeVisible()
+  const initialUrl = page.url()
+  await help.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('status')).toHaveText('Puslapis: /help')
+  await expect(help).toHaveAttribute('aria-current', 'page')
+  await expect(help).toBeFocused()
+  expect(page.url()).toBe(initialUrl)
+})
+
 widths.forEach((width) => {
   test(`equal widths and untruncated labels at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 812 })

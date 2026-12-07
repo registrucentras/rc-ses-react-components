@@ -7,7 +7,8 @@ import {
   QuestionIcon,
 } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
+import { ComponentProps, forwardRef, useState } from 'react'
+import { Link, MemoryRouter, useLocation } from 'react-router-dom'
 import { fn } from 'storybook/test'
 
 import createIcon from '@/assets/icons/createIcon'
@@ -26,12 +27,16 @@ const meta = {
   component: RcSesBottomNavItem,
   tags: ['autodocs'],
   args: { href: '#home', label: 'Pradžia', Icon: House },
-  argTypes: { Icon: { control: false }, IconActive: { control: false } },
+  argTypes: {
+    Icon: { control: false },
+    IconActive: { control: false },
+    linkComponent: { control: false },
+  },
   parameters: {
     docs: {
       description: {
         component:
-          'Only the item is exported; applications compose their own nav. With href, renders a native link; current=true sets aria-current="page". Without href, expanded and onClick are required: renders a button, exposes aria-expanded, and shows Current while expanded. Pass aria-controls to associate the menu. Icon is decorative; active items render IconActive or the same Icon with weight="fill". All items use flex: 1 1 0, min-width: 44px and min-height: 62px. Use a flex row with stretch alignment; text wraps and rows grow instead of truncating labels. The Public/Private stories are local compositions, not a Bottom-nav library component.',
+          'Only the item is exported; applications compose their own nav. With href, renders a native link by default; linkComponent accepts a ref-forwarding router adapter that receives href and other anchor props; current=true sets aria-current="page". Without href, expanded and onClick are required: renders a button, exposes aria-expanded, and shows Current while expanded. Pass aria-controls to associate the menu. Icon is decorative; active items render IconActive or the same Icon with weight="fill". All items use flex: 1 1 0, min-width: 44px and min-height: 62px. Use a flex row with stretch alignment; text wraps and rows grow instead of truncating labels. The Public/Private stories are local compositions, not a Bottom-nav library component.',
       },
     },
   },
@@ -39,6 +44,59 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+const RouterLinkAdapter = forwardRef<HTMLAnchorElement, ComponentProps<'a'>>(
+  ({ href, ...props }, ref) => <Link {...props} ref={ref} to={href ?? '/'} />,
+)
+RouterLinkAdapter.displayName = 'RouterLinkAdapter'
+
+function RouterNavigation() {
+  const { pathname } = useLocation()
+  return (
+    <Stack spacing={2} sx={{ pt: 2 }}>
+      <Typography role='status'>Puslapis: {pathname}</Typography>
+      <Box
+        component='nav'
+        aria-label='Router navigation'
+        sx={{ display: 'flex', width: '100%' }}
+      >
+        <RcSesBottomNavItem
+          href='/home'
+          linkComponent={RouterLinkAdapter}
+          label='Pradžia'
+          Icon={House}
+          current={pathname === '/home'}
+        />
+        <RcSesBottomNavItem
+          href='/help'
+          linkComponent={RouterLinkAdapter}
+          label='Pagalba'
+          Icon={Help}
+          current={pathname === '/help'}
+        />
+      </Box>
+    </Stack>
+  )
+}
+
+export const ClientSideRouting: Story = {
+  render: () => (
+    <MemoryRouter
+      initialEntries={['/home']}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <RouterNavigation />
+    </MemoryRouter>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass linkComponent as a ref-forwarding adapter from href to your router link. The adapter receives anchor attributes, styles, handlers and ARIA state. Navigation here is handled by React Router without an onClick interception.',
+      },
+    },
+  },
+}
 
 export const Rest: Story = {
   render: () => (
@@ -89,7 +147,7 @@ function LocalNavigation({
   const [page, setPage] = useState('home')
   const [menu, setMenu] = useState<string | null>(null)
   return (
-    <Stack spacing={2}>
+    <Stack spacing={2} sx={{ pt: 2 }}>
       {menu && (
         <Box
           id={`menu-${menu}`}
