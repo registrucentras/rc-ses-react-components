@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import React from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 import HeaderNavItem from '.'
@@ -86,6 +87,21 @@ describe('HeaderNavItem', () => {
       const link = container.querySelector('a')
       expect(link).toHaveAttribute('target', '_blank')
       expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    })
+
+    it('uses custom linkComponent when provided', () => {
+      const CustomLink = React.forwardRef<
+        HTMLAnchorElement,
+        React.AnchorHTMLAttributes<HTMLAnchorElement>
+      >(({ children, ...props }, ref) => (
+        <a ref={ref} data-testid='custom-link' {...props}>
+          {children}
+        </a>
+      ))
+      CustomLink.displayName = 'CustomLink'
+
+      render(<HeaderNavItem label='Custom' href='/custom' linkComponent={CustomLink} />)
+      expect(screen.getByTestId('custom-link')).toBeInTheDocument()
     })
   })
 

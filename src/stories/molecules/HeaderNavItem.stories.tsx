@@ -105,7 +105,11 @@ export const Focus: Story = {
       ref.current?.focus()
     }, [])
 
-    return <HeaderNavItem {...args} ref={ref} />
+    return (
+      <Box sx={{ padding: spacingRoleBasedTokens['space-8'] }}>
+        <HeaderNavItem {...args} ref={ref} />
+      </Box>
+    )
   },
 }
 

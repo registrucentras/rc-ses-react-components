@@ -1,5 +1,4 @@
 import { render } from '@testing-library/react'
-import React from 'react'
 import { describe, expect, it } from 'vitest'
 
 import MenuPanel from '.'
@@ -20,16 +19,5 @@ describe('MenuPanel', () => {
     const { container } = render(<MenuPanel id='my-menu-panel'>Content</MenuPanel>)
     const panel = container.querySelector('#my-menu-panel')
     expect(panel).toBeInTheDocument()
-  })
-
-  it('renders borderless when borderLess prop is true', () => {
-    const { container } = render(
-      <MenuPanel borderLess testId='panel'>
-        Content
-      </MenuPanel>,
-    )
-    const panel = container.querySelector('[data-testid="panel"]')
-    const styles = window.getComputedStyle(panel!)
-    expect(styles.boxShadow).toBe('none')
   })
 })

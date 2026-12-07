@@ -19,6 +19,7 @@ export interface HeaderNavItemProps {
   sx?: SxProps<Theme>
   target?: string
   rel?: string
+  linkComponent?: React.ElementType
 }
 
 const StyledButton = styled(ButtonBase)({
@@ -39,13 +40,10 @@ const StyledButton = styled(ButtonBase)({
   '&:hover': {
     backgroundColor: colorTokens['surface-sunken'],
     color: colorTokens['text-link-hover'],
-    '& .caret-icon': {
-      color: colorTokens['text-link-hover'],
-    },
   },
   '&:focus-visible': {
     outline: `${borderTokens['stroke-2']} solid ${colorTokens['border-focus']}`,
-    outlineOffset: `-${borderTokens['stroke-2']}`,
+    outlineOffset: borderTokens['stroke-2'],
   },
 })
 
@@ -78,6 +76,7 @@ const StyledLabel = styled(Typography)({
   fontSize: typographyTokens['font-size-body-regular'],
   fontWeight: typographyTokens['font-weight-regular'],
   lineHeight: typographyTokens['line-height-body-regular'],
+  color: 'inherit',
 })
 
 const ActiveIndicator = styled(Box)({
@@ -90,6 +89,9 @@ const ActiveIndicator = styled(Box)({
   backgroundColor: colorTokens['control-selected'],
   transition: 'opacity 150ms ease-in-out',
   pointerEvents: 'none',
+  'button:focus-visible &': {
+    opacity: 0,
+  },
 })
 
 const HeaderNavItem = forwardRef<
@@ -109,11 +111,10 @@ const HeaderNavItem = forwardRef<
       target,
       rel,
       sx,
+      linkComponent,
     },
     ref,
   ) => {
-    const [isHovered, setIsHovered] = React.useState(false)
-    const [isFocused, setIsFocused] = React.useState(false)
     const isLink = !!href
     const state = getStateColor(current, expanded)
 
@@ -127,22 +128,19 @@ const HeaderNavItem = forwardRef<
 
     const buttonSx: SxProps<Theme> = {
       backgroundColor: expanded ? colorTokens['surface-sunken'] : 'transparent',
+      color: state.label,
       ...sx,
     }
 
-    const labelSx: SxProps<Theme> = {
-      color: isHovered ? colorTokens['text-link-hover'] : state.label,
-    }
-
     const indicatorSx: SxProps<Theme> = {
-      opacity: !isFocused && (current || expanded) ? 1 : 0,
+      opacity: current || expanded ? 1 : 0,
     }
 
     return (
       <StyledButton
-        {...({
-          as: isLink ? 'a' : 'button',
-        } as any)}
+        {...{
+          as: isLink ? linkComponent || 'a' : 'button',
+        }}
         {...(isLink &&
           current && {
             'aria-current': 'page',
@@ -156,31 +154,17 @@ const HeaderNavItem = forwardRef<
         ref={ref as any}
         title={label}
         onClick={onClick}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onFocus={() => setIsFocused(true)}
-        onBlur={() => setIsFocused(false)}
         sx={buttonSx}
         {...interactiveProps}
       >
-        <StyledLabel sx={labelSx}>{label}</StyledLabel>
+        <StyledLabel>{label}</StyledLabel>
 
         {showDropdown &&
           submenuId &&
           (expanded ? (
-            <CaretUpIcon
-              aria-hidden='true'
-              size={16}
-              fillColor={isHovered ? colorTokens['text-link-hover'] : state.caret}
-              className='caret-icon'
-            />
+            <CaretUpIcon aria-hidden='true' size={16} className='caret-icon' />
           ) : (
-            <CaretDownIcon
-              aria-hidden='true'
-              size={16}
-              fillColor={isHovered ? colorTokens['text-link-hover'] : state.caret}
-              className='caret-icon'
-            />
+            <CaretDownIcon aria-hidden='true' size={16} className='caret-icon' />
           ))}
 
         <ActiveIndicator sx={indicatorSx} />
