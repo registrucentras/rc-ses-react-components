@@ -13,39 +13,22 @@ export interface MenuPanelProps {
   role?: 'menu' | 'listbox'
   ariaLabel?: string
   onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>
-  borderLess?: boolean
   sx?: SxProps<Theme>
 }
 
-const StyledPanel = styled(Paper)<{ borderLess?: boolean }>(({ borderLess }) => ({
+const StyledPanel = styled(Paper)({
   display: 'flex',
   flexDirection: 'column',
   gap: spacingRoleBasedTokens['space-4'],
   padding: spacingRoleBasedTokens['space-8'],
-  ...(borderLess
-    ? { boxShadow: 'none' }
-    : {
-        backgroundColor: colorTokens['surface-base'],
-        border: `${borderTokens['stroke-1']} solid ${colorTokens['border-subtle']}`,
-        borderRadius: borderTokens['radius-8'],
-        boxShadow: effectTokens['elevation-md'],
-      }),
-}))
+  backgroundColor: colorTokens['surface-base'],
+  border: `${borderTokens['stroke-1']} solid ${colorTokens['border-subtle']}`,
+  borderRadius: borderTokens['radius-8'],
+  boxShadow: effectTokens['elevation-md'],
+})
 
 const MenuPanel = React.forwardRef<HTMLDivElement, MenuPanelProps>(
-  (
-    {
-      children,
-      id,
-      testId,
-      role = 'listbox',
-      ariaLabel,
-      onKeyDown,
-      borderLess = false,
-      sx,
-    },
-    ref,
-  ) => (
+  ({ children, id, testId, role = 'listbox', ariaLabel, onKeyDown, sx }, ref) => (
     <StyledPanel
       ref={ref}
       id={id}
@@ -53,7 +36,6 @@ const MenuPanel = React.forwardRef<HTMLDivElement, MenuPanelProps>(
       role={role}
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}
-      borderLess={borderLess}
       sx={sx}
     >
       {children}
