@@ -19,6 +19,10 @@ export interface HeaderNavItemProps {
   sx?: SxProps<Theme>
   target?: string
   rel?: string
+  /**
+   * Receives `href`, not `to`.
+   * `({ href, ...rest }) => <RouterLink to={href} {...rest} />`.
+   */
   linkComponent?: React.ElementType
 }
 
@@ -124,9 +128,10 @@ const HeaderNavItem = forwardRef<
 
     return (
       <StyledButton
-        {...{
-          as: isLink ? linkComponent || 'a' : 'button',
-        }}
+        {...({
+          component: isLink ? linkComponent || 'a' : 'button',
+        } as any)}
+        type={isLink ? undefined : 'button'}
         {...(isLink &&
           current && {
             'aria-current': 'page',
