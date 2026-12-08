@@ -16,7 +16,7 @@ export interface MenuPanelProps {
   sx?: SxProps<Theme>
 }
 
-const StyledPanel = styled(Paper)(() => ({
+const StyledPanel = styled(Paper)({
   display: 'flex',
   flexDirection: 'column',
   gap: spacingRoleBasedTokens['space-4'],
@@ -25,7 +25,7 @@ const StyledPanel = styled(Paper)(() => ({
   border: `${borderTokens['stroke-1']} solid ${colorTokens['border-subtle']}`,
   borderRadius: borderTokens['radius-8'],
   boxShadow: effectTokens['elevation-md'],
-}))
+})
 
 const MenuPanel = React.forwardRef<HTMLDivElement, MenuPanelProps>(
   ({ children, id, testId, role = 'listbox', ariaLabel, onKeyDown, sx }, ref) => (
