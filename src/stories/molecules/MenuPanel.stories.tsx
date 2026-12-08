@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 
 import RcSesMenuPanel from '@/components/common/MenuPanel'
+import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 
 const meta = {
   title: 'Molecules/MenuPanel',
@@ -18,6 +19,13 @@ const meta = {
     },
   },
   tags: ['autodocs'],
+  argTypes: {
+    role: {
+      control: 'radio',
+      options: ['menu', 'listbox'],
+      description: 'Semantic role for accessibility',
+    },
+  },
 } satisfies Meta<typeof RcSesMenuPanel>
 
 export default meta
@@ -36,7 +44,7 @@ export const Default: Story = {
         sx={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '4px',
+          gap: spacingRoleBasedTokens['space-4'],
           alignItems: 'flex-end',
         }}
       >

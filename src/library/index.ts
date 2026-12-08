@@ -11,6 +11,7 @@ import RcSesAdvancedListItemShell from '@/components/common/AdvancedList/compone
 import RcSesAlert from '@/components/common/Alert'
 import RcSesAvatar from '@/components/common/Avatar'
 import RcSesBadge from '@/components/common/Badge'
+import RcSesBottomNavItem from '@/components/common/BottomNavItem'
 import RcSesBreadcrumbs from '@/components/common/Breadcrumbs'
 import RcSesButton from '@/components/common/Button'
 import RcSesButtonWithPopover from '@/components/common/Button/ButtonWithPopover'
@@ -21,6 +22,7 @@ import DataPagination from '@/components/common/DataPagination'
 import RcSesDivider from '@/components/common/Divider'
 import RcSesEmptyState from '@/components/common/EmptyState'
 import RcSesFilterChip from '@/components/common/FilterChip'
+import RcSesHeaderNavItem from '@/components/common/HeaderNavItem'
 import RcSesIconWithCircularBackground from '@/components/common/IconWithCircularBackground'
 import RcSesIconWithSquareBackground from '@/components/common/IconWithSquareBackground'
 import RcSesImageCard from '@/components/common/ImageCard'
@@ -91,6 +93,8 @@ export { createRcSesTokenTheme } from '@/theme/tokenTheme'
 export { setRcSesLanguage } from '@/i18n/i18n'
 export type { RcSesTokenThemeOptions, RcSesNativeTheme } from '@/theme/tokenTheme'
 export { RcSesAccordion, useAccordionController }
+export { RcSesBottomNavItem }
+export type { BottomNavItemProps } from '@/components/common/BottomNavItem'
 export type { AccordionProps, AccordionMenuItem } from '@/components/common/Accordion'
 export { RcSesLinkTile }
 export type { LinkTileProps } from '@/components/common/LinkTile'
@@ -129,6 +133,7 @@ export {
   RcSesDrawer,
 }
 export { RcSesSegmentedControl }
+export { RcSesHeaderNavItem }
 export { RcSesSideNavLayout }
 export { RcSesCheckbox, RcSesCheckboxFormControl, RcSesSimpleCheckbox }
 export { default as RcSesCheckboxMark } from '@/components/common/CheckboxMark'
@@ -140,6 +145,7 @@ export type {
 export type { CheckboxMarkProps } from '@/components/common/CheckboxMark'
 export { default as RcSesRadioMark } from '@/components/common/RadioMark'
 export type { RadioMarkProps } from '@/components/common/RadioMark'
+export type { HeaderNavItemProps } from '@/components/common/HeaderNavItem'
 export { useSnackbar }
 export { RcSesDatepicker }
 export type {

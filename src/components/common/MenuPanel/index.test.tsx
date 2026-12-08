@@ -9,16 +9,15 @@ describe('MenuPanel', () => {
     expect(getByText('Test Content')).toBeInTheDocument()
   })
 
-  it('has role="listbox"', () => {
+  it('has role="listbox" by default', () => {
     const { container } = render(<MenuPanel>Content</MenuPanel>)
     const panel = container.querySelector('[role="listbox"]')
     expect(panel).toBeInTheDocument()
   })
 
-  it('accepts testId prop', () => {
-    const { getByTestId } = render(
-      <MenuPanel testId='menu-panel-test'>Content</MenuPanel>,
-    )
-    expect(getByTestId('menu-panel-test')).toBeInTheDocument()
+  it('accepts id prop', () => {
+    const { container } = render(<MenuPanel id='my-menu-panel'>Content</MenuPanel>)
+    const panel = container.querySelector('#my-menu-panel')
+    expect(panel).toBeInTheDocument()
   })
 })
