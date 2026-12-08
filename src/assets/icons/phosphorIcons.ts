@@ -87,10 +87,18 @@ export const CaretLeftBoldIcon = /* @__PURE__ */ createIcon(CaretLeft, {
   weight: 'bold',
 })
 export const CaretLeftIcon = /* @__PURE__ */ createIcon(CaretLeft, { size: 16 })
+export const CaretLeftFill = /* @__PURE__ */ createIcon(CaretLeft, {
+  weight: 'fill',
+  name: 'CaretLeftFill',
+})
 export const CaretRightIcon = /* @__PURE__ */ createIcon(CaretRight, { size: 16 })
 export const CaretRightBoldIcon = /* @__PURE__ */ createIcon(CaretRight, {
   size: 16,
   weight: 'bold',
+})
+export const CaretRightFill = /* @__PURE__ */ createIcon(CaretRight, {
+  weight: 'fill',
+  name: 'CaretRightFill',
 })
 export const CaretUpBoldIcon = /* @__PURE__ */ createIcon(CaretUp, {
   size: 16,
