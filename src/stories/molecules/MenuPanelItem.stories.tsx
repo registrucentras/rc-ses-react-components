@@ -27,6 +27,10 @@ const meta: Meta<typeof MenuPanelItem> = {
       control: 'text',
       description: 'Label text',
     },
+    description: {
+      control: 'text',
+      description: 'Optional description text',
+    },
     href: {
       control: 'text',
       description: 'URL for link rendering (button if omitted)',
@@ -76,7 +80,7 @@ export const WithCount: Story = {
 
 export const InsideMenuPanel: Story = {
   render: () => (
-    <MenuPanel>
+    <MenuPanel role='menu'>
       <MenuPanelItem
         label='Žinutės'
         leading={<EnvelopeSimpleIcon size={24} />}
@@ -133,5 +137,12 @@ export const Focus: Story = {
         <MenuPanelItem {...args} ref={ref} />
       </Box>
     )
+  },
+}
+
+export const WithDescription: Story = {
+  args: {
+    label: 'Savitarna',
+    description: 'Gyventojams, įmonėms ir organizacijoms',
   },
 }
