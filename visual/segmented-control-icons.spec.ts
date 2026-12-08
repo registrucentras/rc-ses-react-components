@@ -10,7 +10,7 @@ const sizes = [
 
 widths.forEach((width) => {
   sizes.forEach(({ story, icon }) => {
-    test(`${story}: equal widths, icon geometry and a11y at ${width}px`, async ({
+    test(`${story}: responsive layout, icon geometry and a11y at ${width}px`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 900 })
@@ -27,8 +27,6 @@ widths.forEach((width) => {
         }),
       )
       boxes.forEach((box) => {
-        const row = boxes.filter((other) => other.y === box.y)
-        expect(Math.abs(box.width - row[0].width)).toBeLessThan(1)
         expect(box.overflow).toBe(false)
       })
       const first = buttons.first()
@@ -79,6 +77,28 @@ test('disabled icon segments retain disabled and selected-disabled styling', asy
 
 const iconOnlyStories = ['icon-only', 'icon-only-small']
 
+const naturalLabelStories = [
+  'default',
+  'icons-left',
+  'regular-with-disabled',
+  'small-with-disabled',
+]
+naturalLabelStories.forEach((story) => {
+  test(`${story}: natural labels stay on one line when there is room`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/iframe.html?id=molecules-segmentedcontrol--${story}&viewMode=story`)
+    const buttons = page.getByRole('radio')
+    await expect(buttons.first()).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    const heights = await buttons.evaluateAll((elements) =>
+      elements.map((element) => element.lastElementChild!.getBoundingClientRect().height),
+    )
+    heights.forEach((height) => expect(height).toBe(20))
+  })
+})
+
 test('track hugs its segments when the consumer container grows', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/iframe.html?id=molecules-segmentedcontrol--icons-left&viewMode=story')
@@ -107,8 +127,10 @@ wrappingHeights.forEach(({ story, height }) => {
       Math.max(height, labelHeight + height - 20),
     )
     const disabled = page.getByRole('radio').nth(1)
-    expect((await disabled.boundingBox())!.height).toBeGreaterThan(
-      (await selected.boundingBox())!.height,
+    const disabledLabelHeight = (await disabled.locator('span').first().boundingBox())!
+      .height
+    expect((await disabled.boundingBox())!.height).toBe(
+      Math.max(height, disabledLabelHeight + height - 20),
     )
   })
 })

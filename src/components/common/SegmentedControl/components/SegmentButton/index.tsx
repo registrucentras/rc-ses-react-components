@@ -86,7 +86,7 @@ const RcSesSegmentButton = React.forwardRef<HTMLButtonElement, RcSesSegmentButto
 
     const buttonStyles = useMemo(
       () => ({
-        flex: '1 1 0',
+        flex: '1 1 auto',
         minWidth: 'auto',
         height: 'auto',
         wordBreak: 'normal',

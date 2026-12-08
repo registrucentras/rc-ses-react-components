@@ -53,10 +53,6 @@ test('Long segments wrap as whole segments without splitting words or overflowin
     }),
   )
   expect(new Set(boxes.map((box) => box.y)).size).toBeGreaterThan(1)
-  boxes.forEach((box) => {
-    const row = boxes.filter((other) => other.y === box.y)
-    expect(Math.abs(box.width - row[0].width)).toBeLessThan(1)
-  })
   await Promise.all(
     (await buttons.all()).map(async (button) => {
       expect(

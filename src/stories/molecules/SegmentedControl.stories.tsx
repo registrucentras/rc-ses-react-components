@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Options support leftIcon and rightIcon component slots. With label, icons are decorative. For an icon-only segment omit label, provide exactly one icon slot and the required aria-label. Existing text-only options remain valid. The track hugs its content; segments share each row equally and wrap as whole segments when needed. A wrapping label only increases its own segment height. Keyboard focus adds Focus-ring/default to both selected and unselected segments.',
+          'Options support leftIcon and rightIcon component slots. With label, icons are decorative. For an icon-only segment omit label, provide exactly one icon slot and the required aria-label. Existing text-only options remain valid. The track hugs its content; segments retain their natural content widths and wrap as whole segments when needed. A wrapping label only increases its own segment height. Keyboard focus adds Focus-ring/default to both selected and unselected segments.',
       },
     },
   },
