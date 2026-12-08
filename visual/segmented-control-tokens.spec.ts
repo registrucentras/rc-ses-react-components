@@ -21,11 +21,19 @@ lockedStories.forEach((story) => {
     await expect(selected).toHaveCSS('border-top-color', 'rgb(11, 22, 33)')
     await expect(selected).toHaveCSS('background-color', 'rgb(210, 220, 230)')
     await expect(selected).toHaveCSS('color', 'rgb(44, 55, 66)')
-    await expect(selected).toHaveCSS('height', story.endsWith('small') ? '36px' : '44px')
+    const baseHeight = story.endsWith('small') ? 36 : 44
+    const labelHeight = (await selected.locator('span').first().boundingBox())!.height
+    expect((await selected.boundingBox())!.height).toBe(
+      Math.max(baseHeight, labelHeight + baseHeight - 20),
+    )
+    await expect(page.getByRole('radio', { name: 'Unavailable' })).toHaveCSS(
+      'height',
+      `${baseHeight}px`,
+    )
   })
 })
 
-test('Wrapped long segments fill the background without horizontal overflow', async ({
+test('Long segments wrap as whole segments without splitting words or overflowing', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 900 })
@@ -37,10 +45,31 @@ test('Wrapped long segments fill the background without horizontal overflow', as
   const bounds = await group.boundingBox()
   expect(bounds).not.toBeNull()
   expect(bounds!.width).toBeLessThanOrEqual(295)
+  const buttons = group.getByRole('radio')
+  const boxes = await buttons.evaluateAll((elements) =>
+    elements.map((element) => {
+      const { width, y } = element.getBoundingClientRect()
+      return { width, y }
+    }),
+  )
+  expect(new Set(boxes.map((box) => box.y)).size).toBeGreaterThan(1)
   await Promise.all(
-    (await group.getByRole('radio').all()).map(async (button) => {
-      const box = await button.boundingBox()
-      expect(box!.width).toBeCloseTo(bounds!.width - 8, 0)
+    (await buttons.all()).map(async (button) => {
+      expect(
+        await button.evaluate((element) => {
+          const label = element.querySelector('span')!
+          const node = label.firstChild!
+          const value = node.textContent!
+          return (
+            [...value.matchAll(/\S+/g)].every((word) => {
+              const range = document.createRange()
+              range.setStart(node, word.index!)
+              range.setEnd(node, word.index! + word[0].length)
+              return range.getClientRects().length === 1
+            }) && element.scrollWidth <= element.clientWidth
+          )
+        }),
+      ).toBe(true)
     }),
   )
 })
@@ -57,6 +86,7 @@ widths.forEach((width) => {
     const selected = page.getByRole('radio', { name: 'Selected', exact: true })
     const available = page.getByRole('radio', { name: 'Available', exact: true })
     await expect(group).toHaveCSS('padding', '4px')
+    expect((await group.boundingBox())!.width).toBeLessThanOrEqual(width)
     await expect(group).toHaveCSS('gap', '8px 4px')
     await expect(group).toHaveCSS('border-radius', '12px')
     await expect(selected).toHaveCSS('padding', '10px 18px')

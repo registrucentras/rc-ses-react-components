@@ -1,9 +1,12 @@
-import { Button as MuiButton } from '@mui/material'
+import { Box, Button as MuiButton } from '@mui/material'
 import React, { useCallback, useMemo } from 'react'
 
+import IconProps from '@/assets/IconProps'
 import { borderTokens } from '@/theme/borderTokens'
 import { colorTokens } from '@/theme/colorTokens'
+import { effectTokens } from '@/theme/effectTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
+import { spacingTokens } from '@/theme/spacingTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
 
 const SIZE_STYLES: Record<'small' | 'regular', React.CSSProperties> = {
@@ -25,12 +28,35 @@ const SIZE_STYLES: Record<'small' | 'regular', React.CSSProperties> = {
   },
 }
 
-export interface RcSesSegmentOption {
+type SegmentIcon = React.JSXElementConstructor<IconProps>
+
+interface SegmentOptionBase {
   id: string
-  label: string
   disabled?: boolean
   panelId?: string
 }
+
+export type RcSesSegmentOption = SegmentOptionBase &
+  (
+    | {
+        label: string
+        leftIcon?: SegmentIcon
+        rightIcon?: SegmentIcon
+        'aria-label'?: never
+      }
+    | {
+        label?: never
+        'aria-label': string
+        leftIcon: SegmentIcon
+        rightIcon?: never
+      }
+    | {
+        label?: never
+        'aria-label': string
+        leftIcon?: never
+        rightIcon: SegmentIcon
+      }
+  )
 
 export interface RcSesSegmentButtonProps {
   option: RcSesSegmentOption
@@ -61,9 +87,10 @@ const RcSesSegmentButton = React.forwardRef<HTMLButtonElement, RcSesSegmentButto
     const buttonStyles = useMemo(
       () => ({
         flex: '1 1 auto',
-        minWidth: '0',
+        minWidth: 'auto',
         height: 'auto',
-        wordBreak: 'break-word',
+        wordBreak: 'normal',
+        overflowWrap: 'break-word',
         fontFamily: '"Public Sans", sans-serif',
         border: `${borderTokens['border-focus']} solid ${
           isSelected
@@ -88,6 +115,16 @@ const RcSesSegmentButton = React.forwardRef<HTMLButtonElement, RcSesSegmentButto
       onClick(option.id)
     }, [option.id, onClick])
 
+    const renderIcon = (Icon: SegmentIcon) => (
+      <Box component='span' aria-hidden='true' sx={{ display: 'flex', flexShrink: 0 }}>
+        <Icon
+          fillColor='currentColor'
+          focusable='false'
+          size={size === 'small' ? 16 : 20}
+        />
+      </Box>
+    )
+
     return (
       <MuiButton
         ref={ref}
@@ -101,21 +138,21 @@ const RcSesSegmentButton = React.forwardRef<HTMLButtonElement, RcSesSegmentButto
         aria-checked={ariaRole === 'radio' ? isSelected : undefined}
         aria-selected={ariaRole === 'tab' ? isSelected : undefined}
         aria-controls={option.panelId}
+        aria-label={option['aria-label']}
         tabIndex={isFocused && !isDisabled ? 0 : -1}
         sx={{
           '&&': {
             ...buttonStyles,
+            gap: spacingTokens['spacing-aliases-stack-tight'],
             '&:hover, &:active': {
               color: textColor,
               backgroundColor: isSelected
                 ? colorTokens['surface-brand-subtle']
                 : colorTokens['surface-base'],
             },
-            '&:focus-visible': {
-              borderColor: colorTokens['border-focus'],
-              color: isSelected
-                ? colorTokens['text-default']
-                : colorTokens['text-secondary'],
+            '&:focus-visible, &.Mui-focusVisible': {
+              boxShadow: effectTokens['focus-ring-default'],
+              color: textColor,
             },
             '&.Mui-disabled': {
               color: textColor,
@@ -126,7 +163,13 @@ const RcSesSegmentButton = React.forwardRef<HTMLButtonElement, RcSesSegmentButto
           },
         }}
       >
-        {option.label}
+        {option.leftIcon && renderIcon(option.leftIcon)}
+        {option.label !== undefined && (
+          <Box component='span' sx={{ flex: '1 1 auto' }}>
+            {option.label}
+          </Box>
+        )}
+        {option.rightIcon && renderIcon(option.rightIcon)}
       </MuiButton>
     )
   },

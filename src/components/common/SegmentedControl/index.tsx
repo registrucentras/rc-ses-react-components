@@ -151,10 +151,12 @@ const RcSesSegmentedControl = React.forwardRef<
       () => ({
         display: 'flex',
         flexWrap: 'wrap',
+        alignItems: 'flex-start',
         gap: `${spacingRoleBasedTokens['space-8']} ${spacingTokens['spacing-aliases-segmented-segment-gap']}`,
         padding: spacingTokens['spacing-aliases-segmented-track-padding'],
         backgroundColor: disableBg ? 'transparent' : colorTokens['surface-sunken'],
         width: 'max-content',
+        boxSizing: 'border-box',
         maxWidth: '100%',
         borderRadius: borderTokens['radius-12'],
       }),
