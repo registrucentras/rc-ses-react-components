@@ -215,7 +215,7 @@ const MuiAlert: Components['MuiAlert'] = {
         height: sizeTokens['icon-size-20'],
       },
       '.MuiAlert-icon': {
-        alignSelf: 'center',
+        alignSelf: 'flex-start',
         margin: 0,
         padding: 0,
         opacity: 1,

@@ -99,6 +99,22 @@ export const Outlined: Story = {
   args: { variant: 'outlined' },
 }
 
+export const Multiline: Story = {
+  render: () => (
+    <div style={{ width: 560, maxWidth: '100%' }}>
+      {severities.map((severity) => (
+        <RcSesAlert key={severity} severity={severity} sx={{ mb: 2 }}>
+          Pranešimo tekstas pirmoje eilutėje.
+          <br />
+          Papildomas paaiškinimas antroje eilutėje.
+          <br />
+          Trečia eilutė leidžia patikrinti viršutinį ikonos lygiavimą.
+        </RcSesAlert>
+      ))}
+    </div>
+  ),
+}
+
 export const Filled: Story = {
   render: renderVariants,
   args: { variant: 'filled' },
