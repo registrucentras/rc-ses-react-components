@@ -77,6 +77,9 @@ const RcSesDatepicker = React.forwardRef<HTMLInputElement, SingleDatepickerProps
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [value])
 
+    const consumerPopper = slotProps?.datepicker?.slotProps?.popper
+    const popperProps = typeof consumerPopper === 'function' ? undefined : consumerPopper
+
     return (
       <RcSesFormControlWrapper
         id={id}
@@ -97,16 +100,37 @@ const RcSesDatepicker = React.forwardRef<HTMLInputElement, SingleDatepickerProps
           views={['day']}
           openTo='day'
           showDaysOutsideCurrentMonth
+          {...(slotProps?.datepicker ?? {})}
           slots={{
             actionBar: RcSesDatepickerActionBar,
             calendarHeader: CalendarViewsHeader,
             openPickerIcon: CalendarBlankIcon,
+            ...slotProps?.datepicker?.slots,
           }}
-          {...(slotProps?.datepicker ?? {})}
           open={slotProps?.datepicker?.open ?? open}
           onOpen={handleOpen}
           onClose={handleClose}
           slotProps={{
+            ...slotProps?.datepicker?.slotProps,
+            popper: {
+              placement: 'bottom-start',
+              ...popperProps,
+              modifiers: [
+                {
+                  name: 'flip',
+                  options: {
+                    fallbackPlacements: ['top-start', 'right-start', 'left-start'],
+                    rootBoundary: 'viewport',
+                    padding: 8,
+                  },
+                },
+                {
+                  name: 'preventOverflow',
+                  options: { rootBoundary: 'viewport', padding: 8 },
+                },
+                ...(popperProps?.modifiers ?? []),
+              ],
+            },
             mobilePaper: {
               ...slotProps?.datepicker?.slotProps?.mobilePaper,
               sx: [
