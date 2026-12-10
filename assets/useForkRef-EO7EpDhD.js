@@ -1,0 +1,2 @@
+import{l as t}from"./iframe-C5R3U-8B.js";function i(...r){const e=t.useRef(void 0),o=t.useCallback(n=>{const f=r.map(u=>{if(u==null)return null;if(typeof u=="function"){const l=u,c=l(n);return typeof c=="function"?c:()=>{l(null)}}return u.current=n,()=>{u.current=null}});return()=>{f.forEach(u=>u?.())}},r);return t.useMemo(()=>r.every(n=>n==null)?null:n=>{e.current&&(e.current(),e.current=void 0),n!=null&&(e.current=o(n))},r)}export{i as u};
+//# sourceMappingURL=useForkRef-EO7EpDhD.js.map
