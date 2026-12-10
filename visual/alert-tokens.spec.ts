@@ -80,5 +80,6 @@ for (const width of [390, 768, 1280]) {
     await expect(alert).toHaveCSS('gap', '12px')
     await expect(alert).toHaveCSS('padding', '12px 16px')
     await expect(alert.locator('.MuiAlert-icon svg')).toHaveCSS('width', '20px')
+    await expect(alert.locator('.MuiAlert-icon')).toHaveCSS('height', '20px')
   })
 }

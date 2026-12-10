@@ -116,7 +116,11 @@ function RcSesAlert({
       }}
     >
       {showIcon && resolvedIcon !== false && resolvedIcon && (
-        <Box className='MuiAlert-icon' aria-hidden='true' sx={{ flexShrink: 0 }}>
+        <Box
+          className='MuiAlert-icon'
+          aria-hidden='true'
+          sx={{ display: 'flex', flexShrink: 0 }}
+        >
           {resolvedIcon}
         </Box>
       )}
