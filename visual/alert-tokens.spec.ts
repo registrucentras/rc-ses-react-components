@@ -43,6 +43,10 @@ for (const width of [390, 768, 1280]) {
         const action = (await alert.locator('.MuiAlert-message button').boundingBox())!
         expect(action.y + action.height / 2).toBeCloseTo(bounds.y + bounds.height / 2, 0)
         expect(action.height).toBeCloseTo(36, 0)
+      } else {
+        const action = (await alert.locator('.MuiAlert-message button').boundingBox())!
+        expect(action.x).toBeCloseTo(text.x, 0)
+        expect(action.y).toBeGreaterThan(text.y)
       }
     }
   })
@@ -65,6 +69,10 @@ for (const width of [390, 768, 1280]) {
       if (width === 1280) {
         const action = (await alert.locator('.MuiAlert-message button').boundingBox())!
         expect(action.y + action.height / 2).toBeCloseTo(bounds.y + bounds.height / 2, 0)
+      } else {
+        const action = (await alert.locator('.MuiAlert-message button').boundingBox())!
+        expect(action.x).toBeCloseTo(text.x, 0)
+        expect(action.y).toBeGreaterThan(text.y)
       }
     }
   })

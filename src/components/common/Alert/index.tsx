@@ -5,6 +5,7 @@ import {
   Alert as MuiAlert,
   AlertProps as MuiAlertProps,
   Theme,
+  useMediaQuery,
   useTheme,
 } from '@mui/material'
 import { useTranslation } from 'react-i18next'
@@ -106,6 +107,25 @@ function RcSesAlert({
     icon ??
     props.iconMapping?.[severity ?? 'success'] ??
     currentTheme.components?.MuiAlert?.defaultProps?.iconMapping?.[severity ?? 'success']
+  const desktop = useMediaQuery(currentTheme.breakpoints.up('md'))
+  const hasAction = showAction && Boolean(onActionClick) && Boolean(actionLabel)
+  const hasClose = showClose && Boolean(onClose)
+  const actionButton = (
+    <Button
+      variant='link'
+      size='small'
+      onClick={onActionClick}
+      sx={(theme) => ({
+        flexBasis: '100%',
+        padding: `${spacingTokens['spacing-aliases-button-padding-y-small']} ${spacingTokens['spacing-aliases-button-padding-x-link']}`,
+        [theme.breakpoints.up('md')]: {
+          flexBasis: 'auto',
+        },
+      })}
+    >
+      {actionLabel}
+    </Button>
+  )
   const message = outlined ? (
     <Box
       sx={{
@@ -124,14 +144,20 @@ function RcSesAlert({
           {resolvedIcon}
         </Box>
       )}
-      <Box sx={{ minWidth: 0 }}>{children}</Box>
+      <Box sx={{ minWidth: 0, flexGrow: 1 }}>
+        {hasAction && !desktop ? (
+          <Box sx={messageRowStyles}>
+            <Box sx={{ minWidth: 0 }}>{children}</Box>
+            {actionButton}
+          </Box>
+        ) : (
+          children
+        )}
+      </Box>
     </Box>
   ) : (
     children
   )
-
-  const hasAction = showAction && Boolean(onActionClick) && Boolean(actionLabel)
-  const hasClose = showClose && Boolean(onClose)
 
   const closeButton = hasClose ? (
     <Box
@@ -219,23 +245,10 @@ function RcSesAlert({
         ...normalizedSx,
       ]}
     >
-      {hasAction ? (
+      {hasAction && (!outlined || desktop) ? (
         <Box sx={messageRowStyles}>
           <Box sx={{ minWidth: 0 }}>{message}</Box>
-          <Button
-            variant='link'
-            size='small'
-            onClick={onActionClick}
-            sx={(theme) => ({
-              flexBasis: '100%',
-              padding: `${spacingTokens['spacing-aliases-button-padding-y-small']} ${spacingTokens['spacing-aliases-button-padding-x-link']}`,
-              [theme.breakpoints.up('md')]: {
-                flexBasis: 'auto',
-              },
-            })}
-          >
-            {actionLabel}
-          </Button>
+          {actionButton}
         </Box>
       ) : (
         message
