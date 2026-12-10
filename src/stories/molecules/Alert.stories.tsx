@@ -99,6 +99,29 @@ export const Outlined: Story = {
   args: { variant: 'outlined' },
 }
 
+export const Multiline: Story = {
+  render: () => (
+    <div style={{ width: 560, maxWidth: '100%' }}>
+      {severities.map((severity) => (
+        <RcSesAlert
+          key={severity}
+          severity={severity}
+          actionLabel='Veiksmas'
+          onActionClick={() => undefined}
+          onClose={() => undefined}
+          sx={{ mb: 2 }}
+        >
+          Pranešimo tekstas pirmoje eilutėje.
+          <br />
+          Papildomas paaiškinimas antroje eilutėje.
+          <br />
+          Trečia eilutė leidžia patikrinti viršutinį ikonos lygiavimą.
+        </RcSesAlert>
+      ))}
+    </div>
+  ),
+}
+
 export const Filled: Story = {
   render: renderVariants,
   args: { variant: 'filled' },
@@ -233,5 +256,23 @@ export const WithContainer: Story = {
         </RcSesAlert>
       ))}
     </>
+  ),
+}
+
+/** Semantic status tokens can be scoped by the consuming application. */
+export const TokenOverrides: Story = {
+  render: () => (
+    <div
+      style={
+        {
+          '--rc-color-status-info-bg': '#fff3d6',
+          '--rc-color-status-info-border': '#805500',
+          '--rc-color-status-info-icon': '#805500',
+          '--rc-color-status-info-text': '#463000',
+        } as React.CSSProperties
+      }
+    >
+      <RcSesAlert severity='info'>Scoped information alert</RcSesAlert>
+    </div>
   ),
 }

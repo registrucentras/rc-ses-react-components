@@ -1,4 +1,4 @@
-import { Box, IconButton, Stack, Typography, styled } from '@mui/material'
+import { Box, IconButton, Stack, Typography } from '@mui/material'
 import React, { useCallback, useMemo } from 'react'
 import type { DropzoneOptions } from 'react-dropzone'
 import { useDropzone } from 'react-dropzone'
@@ -8,21 +8,20 @@ import { v4 as uuidv4 } from 'uuid'
 
 import { UploadSimpleIcon, XCircleFillIcon } from '@/assets/icons/phosphorIcons'
 import IconWithCircularBackground from '@/components/common/IconWithCircularBackground'
-import palette from '@/theme/palette'
+import { borderTokens } from '@/theme/borderTokens'
+import { colorTokens } from '@/theme/colorTokens'
+import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
+import { typographyTokens } from '@/theme/typographyTokens'
 
 import RcSesFormControlWrapper, {
   RcSesFormControlWrapperProps,
 } from '../components/FormControlWrapper'
 
-const StyledCloseIcon = styled(XCircleFillIcon)({
-  'path fill': palette.grey[950],
-})
-
 type TControllerProps = UseControllerProps<any, any>
-type ImmediateControllerProps = 'control' | 'rules'
+type ImmediateControllerProps = 'control' | 'disabled' | 'rules'
 
 type TFieldProps = React.InputHTMLAttributes<HTMLInputElement>
-type ImmediateFieldProps = 'onChange' | 'onBlur' | 'disabled' | 'name'
+type ImmediateFieldProps = 'onChange' | 'onBlur' | 'name'
 
 type TWrapperProps = RcSesFormControlWrapperProps
 type ImmediateWrapperProps = 'label' | 'errors'
@@ -42,7 +41,7 @@ type Props = Pick<TControllerProps, ImmediateControllerProps> &
 function RcSesFileDropzone(props: Props) {
   const { t } = useTranslation('input', { keyPrefix: 'components.RcSesFileDropzone' })
 
-  const { control, errors, label, rules, slotProps, ...fieldProps } = props
+  const { control, disabled, errors, label, rules, slotProps, ...fieldProps } = props
   const { name } = fieldProps
   const { description, ...wrapperProps } = slotProps?.wrapper ?? {}
 
@@ -63,6 +62,7 @@ function RcSesFileDropzone(props: Props) {
   }, [])
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    disabled,
     onDrop,
     ...slotProps?.dropzone,
   })
@@ -88,44 +88,60 @@ function RcSesFileDropzone(props: Props) {
     >
       <Box
         {...getRootProps()}
+        aria-describedby={description ? `${id}-description` : undefined}
+        aria-invalid={!!errors}
+        aria-label={t('aria.dropzoneLabel')}
+        tabIndex={disabled ? -1 : 0}
         sx={{
           backgroundColor: () => {
-            if (fieldProps.disabled) return 'white'
-            return isDragActive ? palette.primary[50] : 'white'
+            if (disabled) return colorTokens['surface-sunken']
+            return isDragActive
+              ? colorTokens['surface-brand-subtle']
+              : colorTokens['surface-base']
           },
           borderColor: () => {
-            if (errors) return palette.error[600]
-            if (fieldProps.disabled) return palette.grey[300]
-            return isDragActive ? palette.primary[500] : palette.grey[500]
+            if (errors) return colorTokens['status-error-border']
+            if (disabled) return colorTokens['border-subtle']
+            return isDragActive
+              ? colorTokens['border-focus']
+              : colorTokens['border-default']
           },
-          borderRadius: '.5rem',
+          borderRadius: borderTokens['radius-input'],
           borderStyle: 'dashed',
-          borderWidth: 1,
-          px: 5.5,
-          py: 5,
+          borderWidth: borderTokens['stroke-1'],
+          px: `calc(${spacingRoleBasedTokens['space-40']} + ${spacingRoleBasedTokens['space-4']})`,
+          py: spacingRoleBasedTokens['space-40'],
 
           '&:hover': {
             borderColor: () => {
-              if (fieldProps.disabled) return palette.grey[300]
-              return palette.primary[300]
+              if (disabled) return colorTokens['border-subtle']
+              return colorTokens['border-focus']
             },
-            cursor: fieldProps.disabled ? 'default' : 'pointer',
+            cursor: disabled ? 'default' : 'pointer',
           },
         }}
       >
-        <input {...getInputProps()} id={id} name={fieldControlProps.name} />
+        <input
+          {...getInputProps()}
+          disabled={disabled}
+          id={id}
+          name={fieldControlProps.name}
+        />
 
-        <Stack direction='row' sx={{ alignItems: 'center', gap: 2 }}>
+        <Stack
+          direction='row'
+          sx={{ alignItems: 'center', gap: spacingRoleBasedTokens['space-16'] }}
+        >
           <IconWithCircularBackground
-            color={!fieldProps.disabled && isDragActive ? 'primary' : 'grey'}
-            bgShade={!fieldProps.disabled && isDragActive ? '100' : '50'}
-            iconShade={fieldProps.disabled ? '500' : '900'}
+            color={!disabled && isDragActive ? 'primary' : 'grey'}
+            bgShade={!disabled && isDragActive ? '100' : '50'}
+            iconShade={disabled ? '500' : '900'}
             Icon={UploadSimpleIcon}
           />
 
           <Stack
             sx={{
-              gap: 0.5,
+              gap: spacingRoleBasedTokens['space-4'],
               flexGrow: 1,
             }}
           >
@@ -136,20 +152,26 @@ function RcSesFileDropzone(props: Props) {
                     // eslint-disable-next-line react/no-array-index-key
                     key={index}
                     direction='row'
-                    sx={{ alignItems: 'center', gap: 1 }}
+                    sx={{ alignItems: 'center', gap: spacingRoleBasedTokens['space-8'] }}
                   >
                     <Typography
                       sx={{
-                        color: palette.grey[fieldProps.disabled ? 600 : 900],
-                        fontSize: '.875rem',
-                        fontWeight: 600,
-                        lineHeight: '1.125rem',
+                        color: disabled
+                          ? colorTokens['text-secondary']
+                          : colorTokens['text-default'],
+                        fontSize: typographyTokens['font-size-body-small'],
+                        fontWeight: typographyTokens['font-weight-semibold'],
+                        lineHeight: typographyTokens['line-height-body-small'],
                       }}
                     >
                       {file.name}
                       <Typography
                         component='span'
-                        sx={{ color: palette.grey[600], fontSize: '.75rem', ml: 1 }}
+                        sx={{
+                          color: colorTokens['text-secondary'],
+                          fontSize: typographyTokens['font-size-body-micro'],
+                          ml: spacingRoleBasedTokens['space-8'],
+                        }}
                       >
                         ({Math.round(file.size / 1024)} KB)
                       </Typography>
@@ -157,7 +179,7 @@ function RcSesFileDropzone(props: Props) {
 
                     <Box sx={{ ml: 'auto' }}>
                       <IconButton size='small' onClick={(e) => onRemoveFile(e, index)}>
-                        <StyledCloseIcon />
+                        <XCircleFillIcon fillColor={colorTokens['text-default']} />
                       </IconButton>
                     </Box>
                   </Stack>
@@ -169,8 +191,10 @@ function RcSesFileDropzone(props: Props) {
               <>
                 <Typography
                   sx={{
-                    color: palette.grey[fieldProps.disabled ? 500 : 900],
-                    fontWeight: 600,
+                    color: disabled
+                      ? colorTokens['text-disabled']
+                      : colorTokens['text-default'],
+                    fontWeight: typographyTokens['font-weight-semibold'],
                   }}
                 >
                   <Trans t={t} i18nKey='label'>
@@ -178,12 +202,12 @@ function RcSesFileDropzone(props: Props) {
                     <Typography
                       component='span'
                       sx={{
-                        color: fieldProps.disabled
-                          ? palette.grey[500]
-                          : palette.primary[600],
-                        fontSize: '.875rem',
-                        fontWeight: 600,
-                        lineHeight: '1.125rem',
+                        color: disabled
+                          ? colorTokens['text-disabled']
+                          : colorTokens['text-link'],
+                        fontSize: typographyTokens['font-size-body-small'],
+                        fontWeight: typographyTokens['font-weight-semibold'],
+                        lineHeight: typographyTokens['line-height-body-small'],
                         textDecoration: 'underline',
                       }}
                     >
@@ -195,11 +219,14 @@ function RcSesFileDropzone(props: Props) {
 
                 {!!description && (
                   <Typography
+                    id={`${id}-description`}
                     sx={{
-                      color: palette.grey[fieldProps.disabled ? 500 : 600],
-                      fontSize: '.75rem',
+                      color: disabled
+                        ? colorTokens['text-disabled']
+                        : colorTokens['text-secondary'],
+                      fontSize: typographyTokens['font-size-body-micro'],
                       fontStyle: 'italic',
-                      lineHeight: '1rem',
+                      lineHeight: typographyTokens['line-height-body-micro'],
                     }}
                   >
                     {description}

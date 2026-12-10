@@ -41,4 +41,19 @@ i18n.use(initReactI18next).init({
   supportedLngs: ['lt', 'en'],
 })
 
+const isSupportedLanguage = (language: string): language is SupportedLanguage =>
+  language === 'lt' || language === 'en'
+
+/**
+ * The library keeps its own i18next instance and takes its starting language from
+ * the language cookie. A host that resolves its language elsewhere (ses-ui uses the
+ * URL and writes the cookie only after render) calls this with its language after
+ * its own i18n init and on every change, so library texts follow the page.
+ * Unsupported languages are ignored.
+ */
+export function setRcSesLanguage(language: string) {
+  if (!isSupportedLanguage(language) || i18n.language === language) return
+  i18n.changeLanguage(language)
+}
+
 export default i18n
