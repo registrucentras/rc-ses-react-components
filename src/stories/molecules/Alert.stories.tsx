@@ -103,7 +103,14 @@ export const Multiline: Story = {
   render: () => (
     <div style={{ width: 560, maxWidth: '100%' }}>
       {severities.map((severity) => (
-        <RcSesAlert key={severity} severity={severity} sx={{ mb: 2 }}>
+        <RcSesAlert
+          key={severity}
+          severity={severity}
+          actionLabel='Veiksmas'
+          onActionClick={() => undefined}
+          onClose={() => undefined}
+          sx={{ mb: 2 }}
+        >
           Pranešimo tekstas pirmoje eilutėje.
           <br />
           Papildomas paaiškinimas antroje eilutėje.

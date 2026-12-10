@@ -5,6 +5,7 @@ import {
   Alert as MuiAlert,
   AlertProps as MuiAlertProps,
   Theme,
+  useTheme,
 } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 
@@ -51,17 +52,18 @@ const actionContainerStyles = {
 
 // Only the alert body and its CTA form a row; the message slot itself stays a plain
 // block container so rich or multi-node children keep flowing normally.
-const messageRowStyles = (theme: Theme) => ({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: spacingRoleBasedTokens['space-12'],
+const messageRowStyles = (theme: Theme) =>
+  ({
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacingRoleBasedTokens['space-12'],
 
-  [theme.breakpoints.up('md')]: {
-    flexWrap: 'nowrap',
-  },
-})
+    [theme.breakpoints.up('md')]: {
+      flexWrap: 'nowrap',
+    },
+  }) as const
 
 // The close button is a fixed-size control, so it keeps the action slot tight instead of
 // stacking onto its own row the way a consumer-supplied action does.
@@ -97,6 +99,32 @@ function RcSesAlert({
   ...props
 }: Props) {
   const { t } = useTranslation('input', { keyPrefix: 'components.RcSesAlert' })
+
+  const currentTheme = useTheme()
+  const outlined = (props.variant ?? defaultProps.variant) === 'outlined'
+  const resolvedIcon =
+    icon ??
+    props.iconMapping?.[severity ?? 'success'] ??
+    currentTheme.components?.MuiAlert?.defaultProps?.iconMapping?.[severity ?? 'success']
+  const message = outlined ? (
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: spacingRoleBasedTokens['space-12'],
+        minWidth: 0,
+      }}
+    >
+      {showIcon && resolvedIcon !== false && resolvedIcon && (
+        <Box className='MuiAlert-icon' aria-hidden='true' sx={{ flexShrink: 0 }}>
+          {resolvedIcon}
+        </Box>
+      )}
+      <Box sx={{ minWidth: 0 }}>{children}</Box>
+    </Box>
+  ) : (
+    children
+  )
 
   const hasAction = showAction && Boolean(onActionClick) && Boolean(actionLabel)
   const hasClose = showClose && Boolean(onClose)
@@ -146,7 +174,7 @@ function RcSesAlert({
       severity={severity}
       role={resolvedRole}
       aria-live={resolvedAriaLive}
-      icon={showIcon ? icon : false}
+      icon={showIcon && !outlined ? icon : false}
       action={resolvedAction}
       sx={[
         isContainer &&
@@ -189,7 +217,7 @@ function RcSesAlert({
     >
       {hasAction ? (
         <Box sx={messageRowStyles}>
-          <Box sx={{ minWidth: 0 }}>{children}</Box>
+          <Box sx={{ minWidth: 0 }}>{message}</Box>
           <Button
             variant='link'
             size='small'
@@ -206,7 +234,7 @@ function RcSesAlert({
           </Button>
         </Box>
       ) : (
-        children
+        message
       )}
     </MuiAlert>
   )
