@@ -5,6 +5,7 @@ import {
   ArrowsInLineVerticalIcon as ArrowsInLineVertical,
   ArrowsOutLineVerticalIcon as ArrowsOutLineVertical,
   BarcodeIcon as Barcode,
+  BookOpenTextIcon as BookOpenText,
   BriefcaseIcon as Briefcase,
   CalendarBlankIcon as CalendarBlank,
   CaretDoubleLeftIcon as CaretDoubleLeft,
@@ -32,6 +33,7 @@ import {
   MinusIcon as Minus,
   NotePencilIcon as NotePencil,
   PencilSimpleLineIcon as PencilSimpleLine,
+  PersonSimpleCircleIcon as PersonSimpleCircle,
   PhoneIcon as Phone,
   PhoneCallIcon as PhoneCall,
   PlusIcon as Plus,
@@ -43,6 +45,7 @@ import {
   SpinnerGapIcon as SpinnerGap,
   SquareIcon as Square,
   TagIcon as Tag,
+  TextAaIcon as TextAa,
   TrashIcon as Trash,
   UploadSimpleIcon as UploadSimple,
   UserIcon as User,
@@ -63,7 +66,10 @@ export const ArrowLeftIcon = /* @__PURE__ */ createIcon(ArrowLeft)
 export const ArrowRightIcon = /* @__PURE__ */ createIcon(ArrowRight)
 export const ArrowsClockwiseIcon = /* @__PURE__ */ createIcon(ArrowsClockwise)
 export const BarcodeIcon = /* @__PURE__ */ createIcon(Barcode)
+export const TextAaIcon = /* @__PURE__ */ createIcon(TextAa)
+export const BookOpenTextIcon = /* @__PURE__ */ createIcon(BookOpenText)
 export const BriefcaseIcon = /* @__PURE__ */ createIcon(Briefcase)
+export const PersonSimpleCircleIcon = /* @__PURE__ */ createIcon(PersonSimpleCircle)
 export const CalendarBlankIcon = /* @__PURE__ */ createIcon(CalendarBlank)
 export const CaretDoubleLeftBoldIcon = /* @__PURE__ */ createIcon(CaretDoubleLeft, {
   size: 16,
@@ -87,9 +93,18 @@ export const CaretLeftBoldIcon = /* @__PURE__ */ createIcon(CaretLeft, {
   weight: 'bold',
 })
 export const CaretLeftIcon = /* @__PURE__ */ createIcon(CaretLeft, { size: 16 })
+export const CaretLeftFill = /* @__PURE__ */ createIcon(CaretLeft, {
+  weight: 'fill',
+  name: 'CaretLeftFill',
+})
+export const CaretRightIcon = /* @__PURE__ */ createIcon(CaretRight, { size: 16 })
 export const CaretRightBoldIcon = /* @__PURE__ */ createIcon(CaretRight, {
   size: 16,
   weight: 'bold',
+})
+export const CaretRightFill = /* @__PURE__ */ createIcon(CaretRight, {
+  weight: 'fill',
+  name: 'CaretRightFill',
 })
 export const CaretUpBoldIcon = /* @__PURE__ */ createIcon(CaretUp, {
   size: 16,

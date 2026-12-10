@@ -15,14 +15,18 @@ import Autocomplete, {
 } from '@mui/material/Autocomplete'
 import countriesList from 'countries-phone-masks'
 import { Mask } from 'maska'
-import React, { useMemo } from 'react'
+import React, { useId, useMemo } from 'react'
 import { UseControllerProps, useController } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { CaretDownFill } from '@/assets/icons/phosphorIcons'
 import '@/i18n/i18n'
+import { borderTokens } from '@/theme/borderTokens'
+import { colorTokens } from '@/theme/colorTokens'
+import { effectTokens } from '@/theme/effectTokens'
 import theme from '@/theme/light'
-import palette from '@/theme/palette'
+import { sizeTokens } from '@/theme/sizeTokens'
+import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 
 import { RcSesFormControlWrapperProps } from '../../components/FormControlWrapper'
 import AutocompleteInput from './components/AutocompleteInput'
@@ -65,7 +69,7 @@ function RcSesPhoneInputFormControl(props: Props) {
     keyPrefix: 'components.RcSesPhoneInputFormControl',
   })
 
-  const { id, control, name, rules, slotProps } = props
+  const { id, control, name, rules, slotProps, disabled, errors } = props
 
   const [country, setCountry] = React.useState<Country>(DEFAULT_COUNTRY)
 
@@ -108,7 +112,7 @@ function RcSesPhoneInputFormControl(props: Props) {
   }
 
   const open = Boolean(anchorEl)
-  const popperId = open ? 'phoneNumberAutocomplete' : undefined
+  const popperId = useId()
 
   const countryOptions = React.useMemo(
     () =>
@@ -124,6 +128,8 @@ function RcSesPhoneInputFormControl(props: Props) {
       <TextField
         {...controllerProps}
         fullWidth
+        disabled={disabled}
+        error={!!errors}
         slotProps={{
           // Was inputProps: targets the native <input>.
           htmlInput: {
@@ -141,28 +147,32 @@ function RcSesPhoneInputFormControl(props: Props) {
               >
                 <InputAdornment position='start' sx={{ mr: 0 }}>
                   <Button
-                    aria-describedby={popperId}
+                    aria-controls={popperId}
+                    aria-expanded={open}
                     aria-label={t('aria.countrySelectorLabel')}
-                    aria-haspopup
                     color='inherit'
+                    disabled={disabled}
                     onClick={handleClick}
                     sx={{
-                      backgroundColor: 'white',
+                      backgroundColor: colorTokens['surface-base'],
                       minWidth: 'unset',
-                      px: 1.5,
+                      px: spacingRoleBasedTokens['space-12'],
                     }}
                   >
                     <Box
                       className={`flag-sprite-map flag-${country?.iso}`}
                       sx={{
                         backgroundSize: '2rem auto',
-                        borderRadius: '50%',
-                        height: '1.25rem',
-                        width: '1.25rem',
+                        borderRadius: borderTokens['radius-full'],
+                        height: sizeTokens['icon-size-20'],
+                        width: sizeTokens['icon-size-20'],
                       }}
                       title={country?.name}
                     />
-                    <Box component='span' sx={{ display: 'flex', ml: 1 }}>
+                    <Box
+                      component='span'
+                      sx={{ display: 'flex', ml: spacingRoleBasedTokens['space-8'] }}
+                    >
                       <CaretDownFill aria-hidden size={12} />
                     </Box>
                   </Button>
@@ -172,14 +182,17 @@ function RcSesPhoneInputFormControl(props: Props) {
                   <Divider
                     orientation='vertical'
                     sx={{
-                      borderColor: palette.grey[500],
-                      height: '1.25rem',
+                      borderColor: colorTokens['border-default'],
+                      height: sizeTokens['icon-size-20'],
                     }}
                   />
                 </InputAdornment>
 
                 <InputAdornment position='start'>
-                  <Typography sx={{ color: palette.grey[900] }} component='span'>
+                  <Typography
+                    sx={{ color: colorTokens['text-default'] }}
+                    component='span'
+                  >
                     {country.code}
                   </Typography>
                 </InputAdornment>
@@ -198,23 +211,28 @@ function RcSesPhoneInputFormControl(props: Props) {
       />
       <Popper
         anchorEl={anchorEl}
-        id={popperId}
         open={open}
         placement='bottom-start'
-        role='menu'
+        modifiers={[
+          {
+            name: 'offset',
+            options: {
+              offset: [0, 8],
+            },
+          },
+        ]}
         sx={{
-          backgroundColor: 'white',
-          border: '.0625rem solid #e1e4e8',
-          borderRadius: 1,
-          boxShadow: `0 .25rem 1rem 0 rgba(9, 30, 66, .24), 0 .5rem 1rem 0 rgba(9, 30, 66, .1)`,
-
-          color: '#24292e',
+          backgroundColor: colorTokens['surface-base'],
+          border: `${borderTokens['stroke-1']} solid ${colorTokens['border-subtle']}`,
+          borderRadius: borderTokens['radius-8'],
+          boxShadow: effectTokens['elevation-md'],
+          color: colorTokens['text-default'],
           width: '18.75rem',
           zIndex: theme.zIndex.modal,
         }}
       >
         <ClickAwayListener onClickAway={handleClose}>
-          <Box>
+          <Box id={popperId} role='dialog' aria-label={t('aria.countrySelectorLabel')}>
             <Autocomplete
               disableClearable
               disableListWrap
@@ -229,6 +247,12 @@ function RcSesPhoneInputFormControl(props: Props) {
                 setAnchorEl(null)
                 setCountry(selection)
                 controllerProps.onChange('')
+              }}
+              onKeyDown={(e) => {
+                // ESC closes the popup
+                if (e.key === 'Escape') {
+                  handleClose()
+                }
               }}
               open
               options={countryOptions}
