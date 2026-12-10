@@ -1,5 +1,7 @@
+import { Popper, type PopperProps } from '@mui/material'
 import { ThemeProvider } from '@mui/material/styles'
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns'
+import type { DatePickerProps } from '@mui/x-date-pickers/DatePicker'
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
@@ -23,9 +25,10 @@ interface HarnessProps {
   value?: string | null
   /** Bounds the calendar, so later days render as disabled. */
   maxDate?: Date
+  datepicker?: DatePickerProps
 }
 
-function Harness({ value = null, maxDate }: HarnessProps) {
+function Harness({ value = null, maxDate, datepicker }: HarnessProps) {
   const {
     control,
     formState: { errors },
@@ -41,13 +44,67 @@ function Harness({ value = null, maxDate }: HarnessProps) {
           label='Data'
           errors={errors?.date}
           slotProps={{
-            datepicker: { open: true, referenceDate: REFERENCE, maxDate },
+            datepicker: { open: true, referenceDate: REFERENCE, maxDate, ...datepicker },
           }}
         />
       </LocalizationProvider>
     </ThemeProvider>
   )
 }
+
+describe('RcSesDatepicker slot overrides', () => {
+  test('forwards popper props while retaining the default calendar header', () => {
+    render(
+      <Harness
+        datepicker={{
+          desktopModeMediaQuery: '@media (min-width: 0px)',
+          slotProps: {
+            popper: { placement: 'right-start', className: 'consumer-popper' },
+          },
+        }}
+      />,
+    )
+
+    expect(document.querySelector('.consumer-popper')).toBeInTheDocument()
+    expect(screen.getByRole('grid')).toBeInTheDocument()
+  })
+
+  test('custom popper receives modifiers without removing the default picker icon', () => {
+    const modifiers = [{ name: 'flip', options: { fallbackPlacements: ['right-start'] } }]
+    function ConsumerPopper({ modifiers: popperModifiers, ...props }: PopperProps) {
+      return (
+        <Popper
+          {...props}
+          modifiers={popperModifiers}
+          data-testid='consumer-popper'
+          data-modifiers={JSON.stringify(popperModifiers)}
+        />
+      )
+    }
+
+    render(
+      <Harness
+        datepicker={{
+          desktopModeMediaQuery: '@media (min-width: 0px)',
+          slots: { popper: ConsumerPopper },
+          slotProps: { popper: { modifiers } },
+        }}
+      />,
+    )
+
+    const received = JSON.parse(
+      screen.getByTestId('consumer-popper').getAttribute('data-modifiers')!,
+    )
+    expect(received[0]).toMatchObject({
+      name: 'flip',
+      options: { fallbackPlacements: ['top-start', 'right-start', 'left-start'] },
+    })
+    expect(received[1]).toMatchObject({ name: 'preventOverflow' })
+    expect(received.at(-1)).toEqual(modifiers[0])
+    expect(screen.getByRole('grid')).toBeInTheDocument()
+    expect(document.querySelector('.MuiPickersInputBase-root svg')).toBeInTheDocument()
+  })
+})
 
 // JSDOM preserves var() references; resolved colours and live updates are tested in Playwright.
 const dayColour = (label: string) =>
