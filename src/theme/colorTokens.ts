@@ -71,6 +71,7 @@ const colorTokens = {
   'surface-base': 'var(--rc-color-surface-base)',
   'surface-brand-subtle': 'var(--rc-color-surface-brand-subtle)',
   'surface-inverse': 'var(--rc-color-surface-inverse)',
+  'surface-inverse-subtle': 'var(--rc-color-surface-inverse-subtle)',
   'surface-muted': 'var(--rc-color-surface-muted)',
   'surface-raised': 'var(--rc-color-surface-raised)',
   'surface-sunken': 'var(--rc-color-surface-sunken)',

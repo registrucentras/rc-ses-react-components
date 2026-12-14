@@ -61,7 +61,7 @@ const popperProps: Partial<PopperProps> = {
  */
 function RcSesTooltip({
   title,
-  placement = 'top-start',
+  placement = 'top',
   slotProps,
   children,
 }: RcSesTooltipProps) {
@@ -113,6 +113,23 @@ function RcSesTooltip({
     return () => document.removeEventListener('pointerdown', onPointerDown)
   }, [open, hide])
 
+  // close tooltip on Esc key
+  React.useEffect(() => {
+    if (!open) {
+      return undefined
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        hide()
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open, hide])
+
   React.useEffect(
     () => () => {
       if (closeCurrent === hide) {
@@ -160,8 +177,8 @@ function RcSesTooltip({
           sx: {
             display: 'flex',
             alignItems: 'flex-start',
-            backgroundColor: colorTokens['surface-base'],
-            color: colorTokens['text-default'],
+            backgroundColor: colorTokens['surface-inverse-subtle'],
+            color: colorTokens['text-inverse'],
             boxShadow: effectTokens['elevation-md'],
             borderRadius: borderTokens['radius-8'],
             padding: spacingTokens['spacing-aliases-tooltip-padding'],
@@ -174,7 +191,7 @@ function RcSesTooltip({
         arrow: {
           sx: {
             '&::before': {
-              backgroundColor: colorTokens['surface-base'],
+              backgroundColor: colorTokens['surface-inverse-subtle'],
             },
           },
         },
@@ -187,7 +204,21 @@ function RcSesTooltip({
         ref: handleTriggerRef,
         onClick: (event: React.MouseEvent) => {
           trigger.props.onClick?.(event)
-          show()
+          // Mobile: toggle (second click closes). Desktop: show on click (close via Esc/outside)
+          const isMobile =
+            typeof window !== 'undefined' &&
+            window.matchMedia &&
+            window.matchMedia('(hover: none)').matches
+          if (isMobile) {
+            if (open) {
+              hide()
+            } else {
+              show()
+            }
+          } else {
+            // Desktop: show tooltip on click
+            show()
+          }
         },
       })}
     </Tooltip>
