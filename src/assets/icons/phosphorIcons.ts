@@ -30,6 +30,7 @@ import {
   FilesIcon as Files,
   FolderSimpleUserIcon as FolderSimpleUser,
   FunnelIcon as Funnel,
+  GearIcon as Gear,
   HouseIcon as House,
   HouseLineIcon as HouseLine,
   InfoIcon as Info,
@@ -50,6 +51,7 @@ import {
   ScalesIcon as Scales,
   ScrollIcon as Scroll,
   ShoppingCartIcon as ShoppingCart,
+  SignOutIcon as SignOut,
   SignatureIcon as Signature,
   SpinnerGapIcon as SpinnerGap,
   SquareIcon as Square,
@@ -205,3 +207,5 @@ export const WarningDiamondFillIcon = /* @__PURE__ */ createIcon(WarningDiamond,
 })
 export const WarningFillIcon = /* @__PURE__ */ createIcon(Warning, { weight: 'fill' })
 export const XCircleFillIcon = /* @__PURE__ */ createIcon(XCircle, { weight: 'fill' })
+export const GearIcon = /* @__PURE__ */ createIcon(Gear)
+export const SignOutIcon = /* @__PURE__ */ createIcon(SignOut)
