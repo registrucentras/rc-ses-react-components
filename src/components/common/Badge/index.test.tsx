@@ -153,7 +153,6 @@ describe('RcSesBadge', () => {
     expect(container.firstChild).toHaveStyle({
       width: '1.625rem',
       height: '1.625rem',
-      borderRadius: '50%',
     })
   })
 })

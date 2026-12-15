@@ -12,16 +12,18 @@ export type RcSesBadgeProps = {
   label: string
   showIcon?: boolean
   icon?: React.ReactNode
-  showClose?: boolean
-  onClose?: () => void
 } & (
   | {
       variant: 'error-count'
       size: 'small'
+      showClose?: never
+      onClose?: never
     }
   | {
       variant: 'neutral' | 'success' | 'warning' | 'error' | 'info' | 'brand'
       size: 'small' | 'regular'
+      showClose?: boolean
+      onClose?: () => void
     }
 )
 
@@ -120,7 +122,7 @@ function RcSesBadge(props: RcSesBadgeProps) {
     verticalAlign: 'baseline',
     gap: isCountVariant ? 0 : spacingTokens['spacing-aliases-badge-icon-text-gap'],
     maxWidth: '100%',
-    borderRadius: isCountVariant ? '50%' : borderTokens['radius-pill'],
+    borderRadius: borderTokens['radius-pill'],
     border: `${borderTokens['border-default']} solid ${variantStyle.border}`,
     background: variantStyle.background,
     color: variantStyle.color,
