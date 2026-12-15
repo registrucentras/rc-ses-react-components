@@ -16,8 +16,6 @@ const MuiTooltip: Components['MuiTooltip'] = {
       lineHeight: 1.5,
       borderRadius: '8px',
       boxShadow: 'none',
-      filter: 'drop-shadow(0 6px 24px rgba(0, 0, 0, 0.16))',
-
       '@keyframes rcses-tooltip': {
         from: { transform: 'translate3d(0, var(--rcses-tooltip-shift, 6px), 0)' },
         to: { transform: 'none' },

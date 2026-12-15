@@ -1,10 +1,13 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createRef } from 'react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import RcSesTooltip from '.'
 
 describe('RcSesTooltip', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
   test('renders default trigger button', () => {
     render(<RcSesTooltip title='Help text' />)
 
@@ -97,9 +100,12 @@ describe('RcSesTooltip', () => {
 
   test('mobile: second tap closes tooltip', async () => {
     // Mock no-hover device (mobile)
-    window.matchMedia = vi.fn(() => ({
-      matches: true,
-    })) as unknown as typeof window.matchMedia
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({
+        matches: true,
+      })),
+    )
 
     render(<RcSesTooltip title='Text' />)
     fireEvent.click(screen.getByRole('button'))

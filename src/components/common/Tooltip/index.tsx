@@ -113,23 +113,6 @@ function RcSesTooltip({
     return () => document.removeEventListener('pointerdown', onPointerDown)
   }, [open, hide])
 
-  // close tooltip on Esc key
-  React.useEffect(() => {
-    if (!open) {
-      return undefined
-    }
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        hide()
-      }
-    }
-
-    document.addEventListener('keydown', onKeyDown)
-
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [open, hide])
-
   React.useEffect(
     () => () => {
       if (closeCurrent === hide) {
@@ -179,7 +162,6 @@ function RcSesTooltip({
             alignItems: 'flex-start',
             backgroundColor: colorTokens['surface-inverse-subtle'],
             color: colorTokens['text-inverse'],
-            boxShadow: effectTokens['elevation-md'],
             borderRadius: borderTokens['radius-8'],
             padding: spacingTokens['spacing-aliases-tooltip-padding'],
             maxWidth: spacingTokens['spacing-aliases-tooltip-max-width'],
