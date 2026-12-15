@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next'
 import { QuestionIcon } from '@/assets/icons/phosphorIcons'
 import { borderTokens } from '@/theme/borderTokens'
 import { colorTokens } from '@/theme/colorTokens'
-import { effectTokens } from '@/theme/effectTokens'
 import { spacingTokens } from '@/theme/spacingTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
 
