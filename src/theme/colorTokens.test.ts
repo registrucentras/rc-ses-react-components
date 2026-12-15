@@ -18,11 +18,11 @@ const semantics = new Map(
 )
 
 describe('Figma Light color foundations', () => {
-  test('all 60 primitives and 64 semantic aliases exist and aliases resolve without cycles', () => {
+  test('all 60 primitives and 65 semantic aliases exist and aliases resolve without cycles', () => {
     expect(primitives.size).toBe(60)
-    expect(semantics.size).toBe(64)
+    expect(semantics.size).toBe(65)
     const references = Object.values(colorTokens).map((value) => value.slice(4, -1))
-    expect(references).toHaveLength(64)
+    expect(references).toHaveLength(65)
     references.forEach((reference) => {
       expect(semantics.has(reference)).toBe(true)
     })

@@ -142,4 +142,17 @@ describe('RcSesBadge', () => {
       fireEvent.click(screen.getByRole('button', { name: getCloseAriaLabel('Label') })),
     ).not.toThrow()
   })
+
+  it('renders error-count variant with label and no icon', () => {
+    const { container } = renderBadge(
+      <RcSesBadge label='1' variant='error-count' size='small' />,
+    )
+
+    expect(screen.getByText('1')).toBeInTheDocument()
+    expect(container.querySelector('svg')).not.toBeInTheDocument()
+    expect(container.firstChild).toHaveStyle({
+      width: '1.625rem',
+      height: '1.625rem',
+    })
+  })
 })

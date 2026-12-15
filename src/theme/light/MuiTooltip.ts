@@ -1,13 +1,14 @@
 import { Components } from '@mui/material'
 
-import palette, { common } from '../palette'
+import { colorTokens } from '@/theme/colorTokens'
+
 import { typographyTokens } from '../typographyTokens'
 
 const MuiTooltip: Components['MuiTooltip'] = {
   styleOverrides: {
     tooltip: {
-      backgroundColor: common.white,
-      color: palette.grey['900'],
+      backgroundColor: colorTokens['surface-inverse-subtle'],
+      color: colorTokens['text-inverse'],
       maxWidth: 480,
       padding: '12px 16px',
       fontSize: '.875rem',
@@ -15,8 +16,6 @@ const MuiTooltip: Components['MuiTooltip'] = {
       lineHeight: 1.5,
       borderRadius: '8px',
       boxShadow: 'none',
-      filter: 'drop-shadow(0 6px 24px rgba(0, 0, 0, 0.16))',
-
       '@keyframes rcses-tooltip': {
         from: { transform: 'translate3d(0, var(--rcses-tooltip-shift, 6px), 0)' },
         to: { transform: 'none' },
@@ -32,7 +31,7 @@ const MuiTooltip: Components['MuiTooltip'] = {
     },
 
     arrow: {
-      color: common.white,
+      color: colorTokens['surface-inverse-subtle'],
       fontSize: '1rem',
     },
   },

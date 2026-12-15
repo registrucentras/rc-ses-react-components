@@ -10,7 +10,7 @@ import Fields from '@/components/storybook/Fields'
 import PreviewTitle from '@/components/storybook/PreviewTitle'
 import { typographyTokens } from '@/theme/typographyTokens'
 
-const variants: RcSesBadgeProps['variant'][] = [
+const variants: ('neutral' | 'success' | 'warning' | 'error' | 'info' | 'brand')[] = [
   'neutral',
   'success',
   'warning',
@@ -176,6 +176,23 @@ export const WithCustomIcon: Story = {
           ))}
         </Box>
       </FieldPreview>
+    </Fields>
+  ),
+}
+
+// ---------------------------------------------------------------------------
+// Error Count Variant (26×26px round)
+// ---------------------------------------------------------------------------
+
+export const ErrorCount: Story = {
+  render: () => (
+    <Fields>
+      <FieldView>
+        <PreviewTitle>error-count: 26×26px Round with Label</PreviewTitle>
+        <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
+          <RcSesBadge label='9+' variant='error-count' size='small' />
+        </Box>
+      </FieldView>
     </Fields>
   ),
 }
