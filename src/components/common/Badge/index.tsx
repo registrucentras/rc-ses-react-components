@@ -8,21 +8,35 @@ import { sizeTokens } from '@/theme/sizeTokens'
 import { spacingTokens } from '@/theme/spacingTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
 
-export interface RcSesBadgeProps {
+export type RcSesBadgeProps = {
   label: string
-  variant: 'neutral' | 'success' | 'warning' | 'error' | 'info' | 'brand'
-  size: 'small' | 'regular'
   showIcon?: boolean
   icon?: React.ReactNode
   showClose?: boolean
   onClose?: () => void
-}
+} & (
+  | {
+      variant: 'error-count'
+      size: 'small'
+    }
+  | {
+      variant: 'neutral' | 'success' | 'warning' | 'error' | 'info' | 'brand'
+      size: 'small' | 'regular'
+    }
+)
 
 interface VariantStyle {
   border: string
   background: string
   iconColor: string
   color: string
+}
+
+const errorStyle: VariantStyle = {
+  border: colorTokens['status-error-border'],
+  background: colorTokens['status-error-bg'],
+  iconColor: colorTokens['status-error-icon'],
+  color: colorTokens['status-error-text'],
 }
 
 const variantStyles: Record<RcSesBadgeProps['variant'], VariantStyle> = {
@@ -44,12 +58,8 @@ const variantStyles: Record<RcSesBadgeProps['variant'], VariantStyle> = {
     iconColor: colorTokens['status-warning-icon'],
     color: colorTokens['status-warning-text'],
   },
-  error: {
-    border: colorTokens['status-error-border'],
-    background: colorTokens['status-error-bg'],
-    iconColor: colorTokens['status-error-icon'],
-    color: colorTokens['status-error-text'],
-  },
+  error: errorStyle,
+  'error-count': errorStyle,
   info: {
     border: colorTokens['status-info-border'],
     background: colorTokens['status-info-bg'],
@@ -101,23 +111,32 @@ function RcSesBadge(props: RcSesBadgeProps) {
   const variantStyle = variantStyles[variant]
   const sizeStyle = sizeStyles[size]
 
+  const isCountVariant = variant.endsWith('-count')
+
   const baseStyle = {
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
     verticalAlign: 'baseline',
-    gap: spacingTokens['spacing-aliases-badge-icon-text-gap'],
+    gap: isCountVariant ? 0 : spacingTokens['spacing-aliases-badge-icon-text-gap'],
     maxWidth: '100%',
-    borderRadius: borderTokens['radius-pill'],
+    borderRadius: isCountVariant ? '50%' : borderTokens['radius-pill'],
     border: `${borderTokens['border-default']} solid ${variantStyle.border}`,
     background: variantStyle.background,
     color: variantStyle.color,
     ...sizeStyle,
+    ...(isCountVariant && {
+      width: '1.625rem',
+      height: '1.625rem',
+      padding: 0,
+      flexDirection: 'column',
+    }),
   }
 
   return (
     <Box sx={baseStyle}>
       {showIcon &&
+        !isCountVariant &&
         (icon ? (
           <Box
             aria-hidden
@@ -147,7 +166,8 @@ function RcSesBadge(props: RcSesBadgeProps) {
         ))}
       <Box
         component='span'
-        title={label}
+        {...(!isCountVariant && { title: label })}
+        {...(isCountVariant && { 'aria-hidden': true })}
         sx={{
           overflow: 'hidden',
           textOverflow: 'ellipsis',
