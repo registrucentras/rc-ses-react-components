@@ -7,6 +7,7 @@ import {
   BarcodeIcon as Barcode,
   BookOpenTextIcon as BookOpenText,
   BriefcaseIcon as Briefcase,
+  BuildingOfficeIcon as BuildingOffice,
   CalendarBlankIcon as CalendarBlank,
   CaretDoubleLeftIcon as CaretDoubleLeft,
   CaretDoubleRightIcon as CaretDoubleRight,
@@ -20,13 +21,21 @@ import {
   CircleIcon as Circle,
   ClockIcon as Clock,
   CopyIcon as Copy,
+  DatabaseIcon as Database,
+  DotsThreeIcon as DotsThree,
   EnvelopeSimpleIcon as EnvelopeSimple,
   EyeIcon as Eye,
   FileIcon as File,
   FilePdfIcon as FilePdf,
+  FilesIcon as Files,
+  FolderSimpleUserIcon as FolderSimpleUser,
   FunnelIcon as Funnel,
+  HouseIcon as House,
+  HouseLineIcon as HouseLine,
   InfoIcon as Info,
+  InvoiceIcon as Invoice,
   ListIcon as List,
+  ListDashesIcon as ListDashes,
   MagnifyingGlassIcon as MagnifyingGlass,
   MapPinIcon as MapPin,
   MapPinAreaIcon as MapPinArea,
@@ -69,6 +78,7 @@ export const BarcodeIcon = /* @__PURE__ */ createIcon(Barcode)
 export const TextAaIcon = /* @__PURE__ */ createIcon(TextAa)
 export const BookOpenTextIcon = /* @__PURE__ */ createIcon(BookOpenText)
 export const BriefcaseIcon = /* @__PURE__ */ createIcon(Briefcase)
+export const BuildingOfficeIcon = /* @__PURE__ */ createIcon(BuildingOffice)
 export const PersonSimpleCircleIcon = /* @__PURE__ */ createIcon(PersonSimpleCircle)
 export const CalendarBlankIcon = /* @__PURE__ */ createIcon(CalendarBlank)
 export const CaretDoubleLeftBoldIcon = /* @__PURE__ */ createIcon(CaretDoubleLeft, {
@@ -134,6 +144,8 @@ export const CollapseChevronsIcon = /* @__PURE__ */ createIcon(ArrowsInLineVerti
   name: 'CollapseChevronsIcon',
 })
 export const CopyIcon = /* @__PURE__ */ createIcon(Copy)
+export const DatabaseIcon = /* @__PURE__ */ createIcon(Database)
+export const DotsThreeIcon = /* @__PURE__ */ createIcon(DotsThree)
 export const EnvelopeSimpleIcon = /* @__PURE__ */ createIcon(EnvelopeSimple)
 export const ExpandChevronsIcon = /* @__PURE__ */ createIcon(ArrowsOutLineVertical, {
   size: 16,
@@ -143,9 +155,15 @@ export const ExpandChevronsIcon = /* @__PURE__ */ createIcon(ArrowsOutLineVertic
 export const EyeIcon = /* @__PURE__ */ createIcon(Eye)
 export const FileIcon = /* @__PURE__ */ createIcon(File)
 export const FilePdfIcon = /* @__PURE__ */ createIcon(FilePdf)
+export const FilesIcon = /* @__PURE__ */ createIcon(Files)
+export const FolderSimpleUserIcon = /* @__PURE__ */ createIcon(FolderSimpleUser)
 export const FunnelIcon = /* @__PURE__ */ createIcon(Funnel)
+export const HouseIcon = /* @__PURE__ */ createIcon(House)
+export const HouseLineIcon = /* @__PURE__ */ createIcon(HouseLine)
 export const InfoFillIcon = /* @__PURE__ */ createIcon(Info, { weight: 'fill' })
 export const InfoIcon = /* @__PURE__ */ createIcon(Info)
+export const InvoiceIcon = /* @__PURE__ */ createIcon(Invoice)
+export const ListDashesIcon = /* @__PURE__ */ createIcon(ListDashes)
 export const ListIcon = /* @__PURE__ */ createIcon(List)
 export const MagnifyingGlassIcon = /* @__PURE__ */ createIcon(MagnifyingGlass)
 export const MapPinAreaIcon = /* @__PURE__ */ createIcon(MapPinArea)
