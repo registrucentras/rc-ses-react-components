@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next'
 import { QuestionIcon } from '@/assets/icons/phosphorIcons'
 import { borderTokens } from '@/theme/borderTokens'
 import { colorTokens } from '@/theme/colorTokens'
-import { effectTokens } from '@/theme/effectTokens'
 import { spacingTokens } from '@/theme/spacingTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
 
@@ -61,7 +60,7 @@ const popperProps: Partial<PopperProps> = {
  */
 function RcSesTooltip({
   title,
-  placement = 'top-start',
+  placement = 'top',
   slotProps,
   children,
 }: RcSesTooltipProps) {
@@ -160,9 +159,8 @@ function RcSesTooltip({
           sx: {
             display: 'flex',
             alignItems: 'flex-start',
-            backgroundColor: colorTokens['surface-base'],
-            color: colorTokens['text-default'],
-            boxShadow: effectTokens['elevation-md'],
+            backgroundColor: colorTokens['surface-inverse-subtle'],
+            color: colorTokens['text-inverse'],
             borderRadius: borderTokens['radius-8'],
             padding: spacingTokens['spacing-aliases-tooltip-padding'],
             maxWidth: spacingTokens['spacing-aliases-tooltip-max-width'],
@@ -174,7 +172,7 @@ function RcSesTooltip({
         arrow: {
           sx: {
             '&::before': {
-              backgroundColor: colorTokens['surface-base'],
+              backgroundColor: colorTokens['surface-inverse-subtle'],
             },
           },
         },
@@ -187,7 +185,21 @@ function RcSesTooltip({
         ref: handleTriggerRef,
         onClick: (event: React.MouseEvent) => {
           trigger.props.onClick?.(event)
-          show()
+          // Mobile: toggle (second click closes). Desktop: show on click (close via Esc/outside)
+          const isMobile =
+            typeof window !== 'undefined' &&
+            window.matchMedia &&
+            window.matchMedia('(hover: none)').matches
+          if (isMobile) {
+            if (open) {
+              hide()
+            } else {
+              show()
+            }
+          } else {
+            // Desktop: show tooltip on click
+            show()
+          }
         },
       })}
     </Tooltip>

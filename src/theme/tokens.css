@@ -118,6 +118,7 @@
   --rc-color-surface-base: var(--rc-color-white);
   --rc-color-surface-brand-subtle: var(--rc-color-cyans-50);
   --rc-color-surface-inverse: var(--rc-color-neutrals-900);
+  --rc-color-surface-inverse-subtle: var(--rc-color-neutrals-700);
   --rc-color-surface-muted: var(--rc-color-neutrals-100);
   --rc-color-surface-raised: var(--rc-color-white);
   --rc-color-surface-sunken: var(--rc-color-neutrals-50);

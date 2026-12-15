@@ -1,10 +1,13 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createRef } from 'react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import RcSesTooltip from '.'
 
 describe('RcSesTooltip', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
   test('renders default trigger button', () => {
     render(<RcSesTooltip title='Help text' />)
 
@@ -81,5 +84,37 @@ describe('RcSesTooltip', () => {
 
     expect(onClick).toHaveBeenCalledTimes(1)
     expect(await screen.findByRole('tooltip')).toHaveTextContent('Text')
+  })
+
+  test('closes on Esc key', async () => {
+    render(<RcSesTooltip title='Text' />)
+    fireEvent.click(screen.getByRole('button'))
+    await screen.findByRole('tooltip')
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+
+    await waitFor(() => {
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+    })
+  })
+
+  test('mobile: second tap closes tooltip', async () => {
+    // Mock no-hover device (mobile)
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({
+        matches: true,
+      })),
+    )
+
+    render(<RcSesTooltip title='Text' />)
+    fireEvent.click(screen.getByRole('button'))
+    await screen.findByRole('tooltip')
+
+    fireEvent.click(screen.getByRole('button'))
+
+    await waitFor(() => {
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+    })
   })
 })
