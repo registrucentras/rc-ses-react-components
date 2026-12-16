@@ -98,7 +98,7 @@ const MenuPanelItem = forwardRef<
       onClick,
       href,
       ariaLabel,
-      role = 'menuitem',
+      role,
       leading,
       trailing,
       description,
