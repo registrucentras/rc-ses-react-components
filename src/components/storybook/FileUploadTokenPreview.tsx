@@ -2,14 +2,11 @@ import { Box, Stack } from '@mui/material'
 import type { CSSProperties } from 'react'
 import { useForm } from 'react-hook-form'
 
-import FileDropzone from '@/components/form/inputs/FileDropzone'
 import FileUpload from '@/components/form/inputs/FileUpload'
 
 export default function FileUploadTokenPreview({
-  dropzone = false,
   overrides = false,
 }: {
-  dropzone?: boolean
   overrides?: boolean
 }) {
   const { control } = useForm({
@@ -17,12 +14,8 @@ export default function FileUploadTokenPreview({
       empty: null,
       disabled: null,
       error: null,
-      selected: [
-        new File(['Example document'], 'document.pdf', { type: 'application/pdf' }),
-      ],
     },
   })
-  const Component = dropzone ? FileDropzone : FileUpload
   return (
     <Stack
       spacing={2}
@@ -39,16 +32,9 @@ export default function FileUploadTokenPreview({
           : undefined
       }
     >
-      {(
-        [
-          'empty',
-          'disabled',
-          'error',
-          ...(dropzone ? (['selected'] as const) : []),
-        ] as const
-      ).map((name) => (
+      {(['empty', 'disabled', 'error'] as const).map((name) => (
         <Box key={name}>
-          <Component
+          <FileUpload
             id={`file-token-${name}`}
             name={name}
             control={control}
