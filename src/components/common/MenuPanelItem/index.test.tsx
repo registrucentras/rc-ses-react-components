@@ -40,11 +40,11 @@ describe('MenuPanelItem', () => {
     expect(button).toHaveAttribute('aria-label', 'Mano profilis nustatymai')
   })
 
-  it('should have default role="menuitem"', () => {
+  it('should not have a role attribute by default', () => {
     const { container } = render(<MenuPanelItem label='Nustatymai' />)
     const button = container.querySelector('button')
 
-    expect(button).toHaveAttribute('role', 'menuitem')
+    expect(button).not.toHaveAttribute('role')
   })
 
   it('should allow overriding role attribute', () => {
