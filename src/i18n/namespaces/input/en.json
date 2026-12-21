@@ -63,15 +63,46 @@
       }
     },
 
-    "RcSesFileDropzone": {
-      "label": "Drag and drop file over this area or <1>click here</1> to browse",
-      "aria": {
-        "dropzoneLabel": "File upload area"
-      }
-    },
-
     "RcSesFileUpload": {
       "label": "Upload file"
+    },
+
+    "RcSesFileDropzone": {
+      "aria": {
+        "removeFile": "Remove {{fileName}}",
+        "filesList": "Uploaded files",
+        "removedMessage": "File {{fileName}} removed.",
+        "addedFiles_one": "File {{fileName}} uploaded.",
+        "addedFiles_other": "{{count}} files uploaded.",
+        "rejectedFiles_one": "File {{fileName}} was not added.",
+        "rejectedFiles_other": "{{count}} files were not added."
+      },
+      "errors": {
+        "fieldRequired": "Upload at least one document"
+      },
+      "hint": {
+        "singular": "Drag a file here or <1>upload</1> from your computer",
+        "plural": "Drag files here or <1>upload</1> from your computer"
+      },
+      "dragOverHint": {
+        "singular": "Drop the file here",
+        "plural": "Drop the files here"
+      },
+      "delete": "Remove",
+      "counterEmpty_one": "You can upload up to {{count}} file.",
+      "counterEmpty_other": "You can upload up to {{count}} files.",
+      "counterProgress_one": "Uploaded {{fileCount}} of {{count}} file.",
+      "counterProgress_other": "Uploaded {{fileCount}} of {{count}} files.",
+      "counterLimitReached": "Maximum number of files reached ({{maxFiles}}). To upload another file, remove one of the existing files.",
+      "duplicateFile": "File “{{fileName}}” has already been uploaded, so it was not added again.",
+      "rejection": {
+        "fileTooLarge": "File is too large ({{size}}). Max. {{maxSize}}.",
+        "fileTooSmall": "File is too small ({{size}}). Min. {{minSize}}.",
+        "fileInvalidType": "Unsupported format. Allowed: {{types}}.",
+        "fileInvalidTypeGeneric": "Unsupported file format.",
+        "tooManyFiles": "Not added: maximum number of files reached ({{maxFiles}}).",
+        "tooManyFilesGeneric": "Not added: too many files."
+      }
     },
 
     "RcSesFormControlWrapper": {
