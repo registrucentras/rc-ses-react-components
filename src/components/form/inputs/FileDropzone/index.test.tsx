@@ -14,10 +14,16 @@ interface FormModel {
 type WrapperProps = Partial<React.ComponentProps<typeof RcSesFileDropzone>> & {
   defaultFiles?: File[]
   onValue?: (files: File[]) => void
+  withReset?: boolean
 }
 
-const TestWrapper = ({ defaultFiles = [], onValue, ...props }: WrapperProps) => {
-  const { control } = useForm<FormModel>({
+const TestWrapper = ({
+  defaultFiles = [],
+  onValue,
+  withReset = false,
+  ...props
+}: WrapperProps) => {
+  const { control, reset } = useForm<FormModel>({
     mode: 'all',
     defaultValues: { fileDropzone: defaultFiles },
   })
@@ -33,6 +39,11 @@ const TestWrapper = ({ defaultFiles = [], onValue, ...props }: WrapperProps) => 
         label='Dokumentas'
         {...props}
       />
+      {withReset && (
+        <button type='button' onClick={() => reset()}>
+          Reset
+        </button>
+      )}
     </ThemeProvider>
   )
 }
@@ -125,6 +136,28 @@ describe('RcSesFileDropzone', () => {
       await waitFor(() => expect(onDrop).toHaveBeenCalledTimes(1))
       expect(screen.getByText('a.pdf')).toBeInTheDocument()
       expect(screen.getByText('b.pdf')).toBeInTheDocument()
+    })
+
+    test("passes only the added files to the consumer's onDrop", async () => {
+      const onDrop = vi.fn()
+      const { container } = render(
+        <TestWrapper
+          defaultFiles={[pdf('a.pdf')]}
+          slotProps={{ dropzone: { maxFiles: 2, onDrop } }}
+        />,
+      )
+
+      selectFiles(container, [pdf('a.pdf'), pdf('b.pdf', 'bb'), pdf('c.pdf', 'ccc')])
+
+      await waitFor(() => expect(onDrop).toHaveBeenCalledTimes(1))
+      const [added, rejections] = onDrop.mock.calls[0]
+      expect(added.map((file: File) => file.name)).toEqual(['b.pdf'])
+      expect(rejections).toEqual([
+        expect.objectContaining({
+          file: expect.objectContaining({ name: 'c.pdf' }),
+          errors: [expect.objectContaining({ code: 'too-many-files' })],
+        }),
+      ])
     })
 
     test('announces added files to screen readers', async () => {
@@ -333,6 +366,58 @@ describe('RcSesFileDropzone', () => {
       await waitFor(() => expect(getUploadArea()).toHaveFocus())
       expect(screen.getByRole('status')).toHaveTextContent('Failas a.pdf pašalintas.')
     })
+
+    test('moves focus to the last file when the last rejected row is removed at the limit', async () => {
+      const { container } = render(
+        <TestWrapper slotProps={{ dropzone: { maxFiles: 2 } }} />,
+      )
+      selectFiles(container, [pdf('a.pdf'), pdf('b.pdf', 'bb'), pdf('c.pdf', 'ccc')])
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Pašalinti c.pdf' }))
+
+      await waitFor(() => expect(document.activeElement).toHaveTextContent('b.pdf'))
+    })
+
+    test('moves focus to the file when the upload area is hidden (maxFiles = 1)', async () => {
+      const { container } = render(
+        <TestWrapper slotProps={{ dropzone: { maxFiles: 1 } }} />,
+      )
+      selectFiles(container, [pdf('a.pdf'), pdf('b.pdf', 'bb')])
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Pašalinti b.pdf' }))
+
+      await waitFor(() => expect(document.activeElement).toHaveTextContent('a.pdf'))
+    })
+  })
+
+  describe('Reset', () => {
+    test('clears rejected rows and duplicate messages', async () => {
+      const { container } = render(
+        <TestWrapper withReset slotProps={{ dropzone: { maxFiles: 2 } }} />,
+      )
+      selectFiles(container, [
+        pdf('a.pdf'),
+        pdf('a.pdf'),
+        pdf('b.pdf', 'bb'),
+        pdf('c.pdf', 'ccc'),
+      ])
+      await screen.findByRole('button', { name: 'Pašalinti c.pdf' })
+      const duplicateMessage = 'Failas „a.pdf“ jau įkeltas, todėl antrą kartą nepridėtas.'
+      const visibleMessages = () =>
+        screen
+          .queryAllByText(duplicateMessage)
+          .filter((element) => !element.closest('[role="status"]'))
+      expect(visibleMessages()).toHaveLength(1)
+
+      fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
+
+      await waitFor(() =>
+        expect(
+          screen.queryByRole('list', { name: 'Įkelti failai' }),
+        ).not.toBeInTheDocument(),
+      )
+      expect(visibleMessages()).toHaveLength(0)
+    })
   })
 
   describe('Field validation', () => {
@@ -341,9 +426,17 @@ describe('RcSesFileDropzone', () => {
       expect(screen.getByRole('alert')).toHaveTextContent('Įkelkite dokumentą')
     })
 
+    test('marks the upload area invalid only when there is an error', () => {
+      const { rerender } = render(<TestWrapper />)
+      expect(getUploadArea()).not.toHaveAttribute('aria-invalid')
+
+      rerender(<TestWrapper errors={{ type: 'required' }} />)
+      expect(getUploadArea()).toHaveAttribute('aria-invalid', 'true')
+    })
+
     test('shows the default required message', () => {
       render(<TestWrapper errors={{ type: 'required' }} />)
-      expect(screen.getByRole('alert')).toHaveTextContent('Šis laukas yra privalomas')
+      expect(screen.getByRole('alert')).toHaveTextContent('Įkelkite bent vieną dokumentą')
     })
 
     test('marks required fields', () => {

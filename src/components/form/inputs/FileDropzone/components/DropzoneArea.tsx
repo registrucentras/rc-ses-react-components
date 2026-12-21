@@ -3,6 +3,7 @@ import React from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 
 import { UploadSimpleIcon } from '@/assets/icons/phosphorIcons'
+import { borderTokens } from '@/theme/borderTokens'
 import { colorTokens } from '@/theme/colorTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
@@ -75,7 +76,7 @@ function DropzoneArea({
             justifyContent: 'center',
             width: 44,
             height: 44,
-            borderRadius: 'var(--rc-radius-10, 10px)',
+            borderRadius: borderTokens['radius-10'],
             backgroundColor:
               isDragOver || isDisabled ? 'transparent' : colorTokens['surface-sunken'],
             flexShrink: 0,

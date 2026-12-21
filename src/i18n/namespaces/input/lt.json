@@ -82,7 +82,7 @@
         "rejectedFiles_other": "Nepridėta failų: {{count}}."
       },
       "errors": {
-        "fieldRequired": "Šis laukas yra privalomas"
+        "fieldRequired": "Įkelkite bent vieną dokumentą"
       },
       "hint": {
         "singular": "Nutempkite failą čia arba <1>įkelkite</1> iš kompiuterio",

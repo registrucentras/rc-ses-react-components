@@ -6,6 +6,28 @@ const storyUrl = (story: string) =>
 const widths = [375, 768, 1024, 1440]
 
 widths.forEach((width) => {
+  test(`File upload preserves selection at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 })
+    await page.goto('/iframe.html?id=organisms-fileupload--token-bindings&viewMode=story')
+    const upload = page.locator('#file-token-empty')
+    await upload.setInputFiles({
+      name: 'example.pdf',
+      mimeType: 'application/pdf',
+      buffer: Buffer.from('Document'),
+    })
+    await expect(upload.locator('..')).toContainText('example.pdf')
+    await expect(page.locator('#file-token-disabled')).toBeDisabled()
+  })
+})
+
+test('File upload reads live DS tokens', async ({ page }) => {
+  await page.goto('/iframe.html?id=organisms-fileupload--token-overrides&viewMode=story')
+  const upload = page.locator('#file-token-empty').locator('..')
+  await expect(upload).toHaveCSS('background-color', 'rgb(255, 250, 240)')
+  await expect(upload).toHaveCSS('border-radius', '12px')
+})
+
+widths.forEach((width) => {
   test(`FileDropzone appends and removes files at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto(storyUrl('dropzone-with-files'))

@@ -6,6 +6,7 @@ import {
   ErrorCode,
   type FileError,
   type FileRejection,
+  type FileWithPath,
   useDropzone,
 } from 'react-dropzone'
 import { type UseControllerProps, useController } from 'react-hook-form'
@@ -52,7 +53,9 @@ type Props = Pick<TControllerProps, ImmediateControllerProps> &
       controller?: Partial<Omit<TControllerProps, ImmediateControllerProps>>
       /**
        * Passed to react-dropzone. `maxFiles` is counted across every upload, not per
-       * selection. `onDrop` is called after the component has updated the value.
+       * selection. `onDrop` is called after the component has updated the value, with
+       * the files it added; files over the limit come in the rejections, duplicates
+       * are left out.
        */
       dropzone?: Partial<DropzoneOptions>
       field?: Partial<Omit<TFieldProps, ImmediateFieldProps>>
@@ -138,6 +141,29 @@ function RcSesFileDropzone(props: Props) {
   const rejectedRowRefs = useRef(new Map<string, HTMLDivElement>())
   const pendingFocus = useRef<PendingFocus | null>(null)
 
+  const [lastValue, setLastValue] = useState<unknown>(field.value)
+  const [isOwnChange, setIsOwnChange] = useState(false)
+
+  const { onChange: onFieldChange } = field
+  const setFiles = useCallback(
+    (next: File[]) => {
+      setIsOwnChange(true)
+      onFieldChange(next)
+    },
+    [onFieldChange],
+  )
+
+  // The value was cleared from outside (`reset()`, `setValue`): drop the rejected
+  // rows and duplicate messages too.
+  if (field.value !== lastValue) {
+    setLastValue(field.value)
+    setIsOwnChange(false)
+    if (!isOwnChange && fileCount === 0) {
+      setRejected([])
+      setDuplicateNames([])
+    }
+  }
+
   const handleDrop = useCallback(
     (accepted: File[], rejections: FileRejection[], event: DropEvent) => {
       const { toAdd, duplicates, overflow } = splitIncomingFiles({
@@ -146,18 +172,20 @@ function RcSesFileDropzone(props: Props) {
         maxFiles,
       })
 
-      const newRejected: RejectedEntry[] = [
+      const allRejections: FileRejection[] = [
         ...rejections,
         ...overflow.map((file) => ({
-          file,
+          // react-dropzone hands over FileWithPath objects; `onDrop` types them as File.
+          file: file as FileWithPath,
           errors: [{ code: ErrorCode.TooManyFiles, message: 'Too many files' }],
         })),
-      ].map((rejection) => {
+      ]
+      const newRejected: RejectedEntry[] = allRejections.map((rejection) => {
         rejectionSeq.current += 1
         return { ...rejection, id: `rejected-${rejectionSeq.current}` }
       })
 
-      if (toAdd.length > 0) field.onChange([...files, ...toAdd])
+      if (toAdd.length > 0) setFiles([...files, ...toAdd])
       if (newRejected.length > 0) setRejected((prev) => [...prev, ...newRejected])
       setDuplicateNames(duplicates.map((file) => file.name))
 
@@ -176,9 +204,9 @@ function RcSesFileDropzone(props: Props) {
           .join(' '),
       )
 
-      consumerOnDrop?.(accepted, rejections, event)
+      consumerOnDrop?.(toAdd, allRejections, event)
     },
-    [files, maxFiles, field, t, consumerOnDrop],
+    [files, maxFiles, setFiles, t, consumerOnDrop],
   )
 
   const {
@@ -205,7 +233,7 @@ function RcSesFileDropzone(props: Props) {
 
   const removeFile = (index: number) => {
     const removed = files[index]
-    field.onChange(files.filter((_, i) => i !== index))
+    setFiles(files.filter((_, i) => i !== index))
     pendingFocus.current = { list: 'files', index }
     setAnnouncement(t('aria.removedMessage', { fileName: removed.name }))
   }
@@ -218,25 +246,28 @@ function RcSesFileDropzone(props: Props) {
   }
 
   // After a removal: focus the next row of the same list, else the previous one,
-  // else the upload area (shown again when maxFiles = 1).
+  // else the upload area when it can take focus, else the last uploaded file.
   useEffect(() => {
     const target = pendingFocus.current
     if (!target) return
     pendingFocus.current = null
 
+    const fileKeys = files.map(getFileKey)
     const [keys, refs] =
       target.list === 'files'
-        ? [files.map(getFileKey), fileRowRefs.current]
+        ? [fileKeys, fileRowRefs.current]
         : [rejected.map((entry) => entry.id), rejectedRowRefs.current]
     const key = keys[target.index] ?? keys[target.index - 1]
     const row = key ? refs.get(key) : undefined
 
     if (row) {
       row.focus()
+    } else if (!isInactive && uploadAreaRef.current) {
+      uploadAreaRef.current.focus()
     } else {
-      uploadAreaRef.current?.focus()
+      fileRowRefs.current.get(fileKeys[fileKeys.length - 1])?.focus()
     }
-  }, [files, rejected, uploadAreaRef])
+  }, [files, rejected, isInactive, uploadAreaRef])
 
   const describedBy =
     [
@@ -253,6 +284,7 @@ function RcSesFileDropzone(props: Props) {
     'aria-labelledby': label ? `${ids.label} ${ids.hint}` : ids.hint,
     'aria-describedby': describedBy,
     'aria-disabled': isInactive || undefined,
+    'aria-invalid': !!errors || undefined,
     onBlur: field.onBlur,
   })
 

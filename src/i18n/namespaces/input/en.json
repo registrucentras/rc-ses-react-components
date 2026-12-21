@@ -78,7 +78,7 @@
         "rejectedFiles_other": "{{count}} files were not added."
       },
       "errors": {
-        "fieldRequired": "This field is required"
+        "fieldRequired": "Upload at least one document"
       },
       "hint": {
         "singular": "Drag a file here or <1>upload</1> from your computer",
