@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next'
 
 import { CalendarBlankIcon, XCircleFillIcon } from '@/assets/icons/phosphorIcons'
 import { borderTokens } from '@/theme/borderTokens'
-import { colorTokens } from '@/theme/colorTokens'
+import { colorPrimitiveVars, colorTokens } from '@/theme/colorTokens'
 import { effectTokens } from '@/theme/effectTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
@@ -106,7 +106,7 @@ function RangeDay(props: PickerDayProps) {
           backgroundColor: inside ? colorTokens['surface-brand-subtle'] : 'transparent',
           '&.MuiPickerDay-dayOutsideMonth': { color: colorTokens['text-muted'] },
           '&.MuiPickerDay-today': {
-            outline: `${borderTokens['stroke-1']} solid var(--rc-color-cyans-500)`,
+            outline: `${borderTokens['stroke-1']} solid ${colorPrimitiveVars.cyans[500]}`,
             outlineOffset: `calc(-1 * ${borderTokens['stroke-1']})`,
           },
           '&:hover': { backgroundColor: colorTokens['surface-muted'] },

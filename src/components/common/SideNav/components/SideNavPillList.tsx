@@ -2,7 +2,7 @@ import { Box } from '@mui/material'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { borderTokens } from '@/theme/borderTokens'
-import { colorTokens } from '@/theme/colorTokens'
+import { colorPrimitiveVars, colorTokens } from '@/theme/colorTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 
 import { RcSesSideNavItem } from '../SideNav.types'
@@ -11,8 +11,8 @@ import SideNavPill from './SideNavPill'
 
 const FADE_WIDTH = spacingRoleBasedTokens['space-32']
 // The mobile scroll indicator is not in Figma; no semantic role matches these.
-const SCROLL_TRACK_BG = 'var(--rc-color-neutrals-200)'
-const SCROLL_THUMB_BG = 'var(--rc-color-neutrals-400)'
+const SCROLL_TRACK_BG = colorPrimitiveVars.neutrals[200]
+const SCROLL_THUMB_BG = colorPrimitiveVars.neutrals[400]
 const SCROLL_EPSILON = 1
 
 interface Props {
