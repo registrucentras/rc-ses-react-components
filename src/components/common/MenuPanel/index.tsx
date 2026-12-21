@@ -28,7 +28,7 @@ const StyledPanel = styled(Paper)({
 })
 
 const MenuPanel = React.forwardRef<HTMLDivElement, MenuPanelProps>(
-  ({ children, id, testId, role = 'listbox', ariaLabel, onKeyDown, sx }, ref) => (
+  ({ children, id, testId, role, ariaLabel, onKeyDown, sx }, ref) => (
     <StyledPanel
       ref={ref}
       id={id}
