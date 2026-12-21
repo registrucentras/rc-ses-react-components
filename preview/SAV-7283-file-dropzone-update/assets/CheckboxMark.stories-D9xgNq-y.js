@@ -1,0 +1,38 @@
+import{R as t,j as e}from"./iframe-CUH4-vPc.js";import{S as i}from"./Stack-DNyeGmI8.js";import{T as m}from"./Typography-crAqGmWf.js";import{F as r}from"./FormControlLabel-BVUjK-tS.js";import{C as o}from"./Checkbox-Dcj3ahb2.js";import{B as x}from"./Box-BcG2932j.js";import"./preload-helper-PPVm8Dsz.js";import"./styled-MQeVjdhV.js";import"./useThemeProps-tRdDchnY.js";import"./getThemeProps-Dghs2kSw.js";import"./memoTheme-Bg3EzcWI.js";import"./generateUtilityClasses-DGi4yQgU.js";import"./createSimplePaletteValueFilter-bm0fmN_7.js";import"./useFormControl-DMc1CrfD.js";import"./useSlot-5X2pUg1v.js";import"./mergeSlotProps-B-r2pQns.js";import"./useForkRef-XPczw0Vf.js";import"./SwitchBase-BCLYn5N8.js";import"./useControlled-Bh641gIe.js";import"./ButtonBase-Cc90dGkI.js";import"./useTheme-KGzLz_j5.js";import"./useTimeout-CVlIIPhp.js";import"./useReducedMotion-DYYR4bbv.js";import"./createSvgIcon-Dnt3192c.js";import"./utils-CDc0CroC.js";import"./mergeSlotProps-CyH3kn4S.js";const p=["unchecked","checked","indeterminate"],q={title:"Atoms/CheckboxMark",component:t,tags:["autodocs"],parameters:{docs:{description:{component:"Decorative 24px Checkbox-mark. Add an accessible native input, label and interaction states in the consuming control. The mark itself is hidden from assistive technology."}}},argTypes:{type:{control:"select",options:p}}},c={args:{type:"unchecked",disabled:!1}},a={render:()=>e.jsx(i,{spacing:3,children:[!1,!0].map(l=>e.jsx(i,{direction:"row",spacing:4,children:p.map(d=>e.jsxs(i,{spacing:1,sx:{alignItems:"center"},children:[e.jsx(t,{type:d,disabled:l}),e.jsxs(m,{variant:"caption",children:[d,l?" / disabled":""]})]},d))},String(l)))})},s={render:()=>e.jsxs(x,{sx:{"--rc-color-control-selected":"#654321","--rc-color-control-border":"#654321","--rc-icon-size-control":"22px"},children:[e.jsx(t,{})," ",e.jsx(t,{type:"checked"})," ",e.jsx(t,{type:"indeterminate"})]})},n={render:()=>e.jsxs(i,{children:[e.jsx(r,{control:e.jsx(o,{}),label:"Checkbox"}),e.jsx(r,{control:e.jsx(o,{defaultChecked:!0}),label:"Checked checkbox"}),e.jsx(r,{control:e.jsx(o,{indeterminate:!0}),label:"Mixed checkbox"}),e.jsx(r,{disabled:!0,control:e.jsx(o,{}),label:"Inherited disabled checkbox"}),e.jsx(r,{disabled:!0,control:e.jsx(o,{defaultChecked:!0}),label:"Inherited disabled checked checkbox"})]})};c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  args: {
+    type: 'unchecked',
+    disabled: false
+  }
+}`,...c.parameters?.docs?.source}}};a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
+  render: () => <Stack spacing={3}>
+      {[false, true].map(disabled => <Stack key={String(disabled)} direction='row' spacing={4}>
+          {types.map(type => <Stack key={type} spacing={1} sx={{
+        alignItems: 'center'
+      }}>
+              <RcSesCheckboxMark type={type} disabled={disabled} />
+              <Typography variant='caption'>
+                {type}
+                {disabled ? ' / disabled' : ''}
+              </Typography>
+            </Stack>)}
+        </Stack>)}
+    </Stack>
+}`,...a.parameters?.docs?.source}}};s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  render: () => <Box sx={{
+    '--rc-color-control-selected': '#654321',
+    '--rc-color-control-border': '#654321',
+    '--rc-icon-size-control': '22px'
+  }}>
+      <RcSesCheckboxMark /> <RcSesCheckboxMark type='checked' />{' '}
+      <RcSesCheckboxMark type='indeterminate' />
+    </Box>
+}`,...s.parameters?.docs?.source}}};n.parameters={...n.parameters,docs:{...n.parameters?.docs,source:{originalSource:`{
+  render: () => <Stack>
+      <FormControlLabel control={<Checkbox />} label='Checkbox' />
+      <FormControlLabel control={<Checkbox defaultChecked />} label='Checked checkbox' />
+      <FormControlLabel control={<Checkbox indeterminate />} label='Mixed checkbox' />
+      <FormControlLabel disabled control={<Checkbox />} label='Inherited disabled checkbox' />
+      <FormControlLabel disabled control={<Checkbox defaultChecked />} label='Inherited disabled checked checkbox' />
+    </Stack>
+}`,...n.parameters?.docs?.source}}};const G=["Main","AllStates","TokenOverrides","NativeControls"];export{a as AllStates,c as Main,n as NativeControls,s as TokenOverrides,G as __namedExportsOrder,q as default};
+//# sourceMappingURL=CheckboxMark.stories-D9xgNq-y.js.map

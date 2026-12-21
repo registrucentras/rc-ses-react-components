@@ -1,0 +1,2 @@
+import{L as o}from"./Logo-DaJ-E6FC.js";import"./iframe-CUH4-vPc.js";import"./preload-helper-PPVm8Dsz.js";const s={title:"Atoms/Logo",component:o,parameters:{layout:"centered"}},e={};e.parameters={...e.parameters,docs:{...e.parameters?.docs,source:{originalSource:"{}",...e.parameters?.docs?.source}}};const m=["Default"];export{e as Default,m as __namedExportsOrder,s as default};
+//# sourceMappingURL=Logo.stories-B5K0NIp9.js.map
