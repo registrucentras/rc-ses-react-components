@@ -2,11 +2,11 @@ import { Components } from '@mui/material'
 
 import { typographyTokens } from '@/theme/typographyTokens'
 
-import { colorTokens } from '../colorTokens'
+import { colorPrimitiveVars, colorTokens } from '../colorTokens'
 import { spacingRoleBasedTokens } from '../spacingRoleBasedTokens'
 
 // No semantic role covers the pressed radio fill, so the primitive stays local.
-const radioPressedFill = 'var(--rc-color-cyans-100)'
+const radioPressedFill = colorPrimitiveVars.cyans[100]
 
 const MuiFormControlLabel: Components['MuiFormControlLabel'] = {
   defaultProps: {},

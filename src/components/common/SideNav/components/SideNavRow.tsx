@@ -1,12 +1,12 @@
 import { Box, Typography } from '@mui/material'
 
 import { borderTokens } from '@/theme/borderTokens'
-import { colorTokens } from '@/theme/colorTokens'
+import { colorPrimitiveVars, colorTokens } from '@/theme/colorTokens'
 import { spacingTokens } from '@/theme/spacingTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
 
 // Figma's .Side-nav-row has no hover state; no semantic role matches the tint.
-const ROW_HOVER_BG = 'var(--rc-color-neutrals-50)'
+const ROW_HOVER_BG = colorPrimitiveVars.neutrals[50]
 
 interface Props {
   itemId: string

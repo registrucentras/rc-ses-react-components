@@ -6,7 +6,7 @@ import { v4 as uuidv4 } from 'uuid'
 
 import { MinusBoldIcon, PlusBoldIcon } from '@/assets/icons/phosphorIcons'
 import { borderTokens } from '@/theme/borderTokens'
-import { colorTokens } from '@/theme/colorTokens'
+import { colorPrimitiveVars, colorTokens } from '@/theme/colorTokens'
 import { sizeTokens } from '@/theme/sizeTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 
@@ -16,7 +16,7 @@ import RcSesFormControlWrapper, {
 
 // Figma has no segment hover state and no role matches the existing tint,
 // so the primitive stays local.
-const stepperHoverBackground = 'var(--rc-color-neutrals-200)'
+const stepperHoverBackground = colorPrimitiveVars.neutrals[200]
 
 const NumberInput = styled(OutlinedInput)({
   paddingRight: `${spacingRoleBasedTokens['space-0']} !important`,

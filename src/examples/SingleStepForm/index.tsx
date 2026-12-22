@@ -42,7 +42,6 @@ function SingleStepForm() {
     control,
     handleSubmit,
     formState: { errors },
-    setValue,
     register,
   } = useForm<SingleStepFormModel>({
     mode: 'all',
@@ -235,12 +234,15 @@ function SingleStepForm() {
               control={control}
               rules={{ required: true }}
               label='Failo įkėlimas'
-              errors={errors?.fileUpload}
+              errors={errors?.fileUpload3}
               slotProps={{
+                wrapper: {
+                  constraints: 'Maks. 5 MB. Tinkami formatai: .doc, .xdoc, .pdf, .pages',
+                },
                 dropzone: {
+                  maxSize: 5 * 1024 * 1024,
+                  // Runs after the component has added the files to the form value.
                   onDrop: (files: File[]) => {
-                    setValue('fileUpload3', files)
-
                     files.forEach((file: Blob) => {
                       const reader = new FileReader()
 
@@ -254,13 +256,6 @@ function SingleStepForm() {
                       reader.readAsArrayBuffer(file)
                     })
                   },
-                },
-                wrapper: {
-                  description: 'Maksimalus failo dydis: 5MB',
-                  fieldSuffix: (
-                    <RcSesButtonWithPopover popoverContent='Tinkami formatai: .doc, .xdoc, .pdf, .pages' />
-                  ),
-                  labelSubtitle: 'Tinkami formatai: .doc, .xdoc, .pdf, .pages',
                 },
               }}
             />

@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next'
 
 import { CloseIcon } from '@/assets/icons/phosphorIcons'
 import { borderTokens } from '@/theme/borderTokens'
-import { colorTokens } from '@/theme/colorTokens'
+import { colorPrimitiveVars, colorTokens } from '@/theme/colorTokens'
 import { effectTokens } from '@/theme/effectTokens'
 import { sizeTokens } from '@/theme/sizeTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
@@ -28,7 +28,7 @@ import { type SnackbarSize, type SnackbarState } from './types'
 
 // Figma sets the message in Neutrals/50 on the inverse surface;
 // text-inverse is white, so no semantic role matches.
-const SNACKBAR_TEXT = 'var(--rc-color-neutrals-50)'
+const SNACKBAR_TEXT = colorPrimitiveVars.neutrals[50]
 
 export interface RcSesSnackbarProps {
   state: SnackbarState

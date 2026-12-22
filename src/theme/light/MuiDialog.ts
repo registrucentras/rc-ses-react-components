@@ -2,14 +2,13 @@ import { Components } from '@mui/material'
 
 import { backdropTokens } from '../backdropTokens'
 import { borderTokens } from '../borderTokens'
-import { colorTokens } from '../colorTokens'
+import { colorPrimitiveVars, colorTokens } from '../colorTokens'
 import { spacingRoleBasedTokens } from '../spacingRoleBasedTokens'
 import { spacingTokens } from '../spacingTokens'
 import { typographyTokens } from '../typographyTokens'
 
 // Figma defines these effects locally, without matching foundation effect roles.
-const modalShadow =
-  '0 8px 24px color-mix(in srgb, var(--rc-color-neutrals-950) 12%, transparent)'
+const modalShadow = `0 8px 24px color-mix(in srgb, ${colorPrimitiveVars.neutrals[950]} 12%, transparent)`
 
 const MuiDialog: Components['MuiDialog'] = {
   defaultProps: {},

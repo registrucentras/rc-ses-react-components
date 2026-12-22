@@ -7,6 +7,7 @@ import {
   WarningFillIcon,
   XCircleFillIcon,
 } from '@/library/icons'
+import { colorPrimitiveVars } from '@/theme/colorTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 import { spacingTokens } from '@/theme/spacingTokens'
 
@@ -19,10 +20,10 @@ export const SNACKBAR_ICON_SIZE = { width: 18, height: 20 }
 // Figma binds the state icons to the 400 primitives, which read on the dark
 // surface; the status-*-icon roles are meant for light backgrounds.
 const STATE_ICON_COLORS = {
-  success: 'var(--rc-color-greens-400)',
-  error: 'var(--rc-color-red-400)',
-  warning: 'var(--rc-color-yellows-400)',
-  info: 'var(--rc-color-cyans-400)',
+  success: colorPrimitiveVars.greens[400],
+  error: colorPrimitiveVars.red[400],
+  warning: colorPrimitiveVars.yellows[400],
+  info: colorPrimitiveVars.cyans[400],
 }
 
 // Figma uses the same padding for both sizes: the Snackbar aliases on the

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { CircleFilledIcon, CloseIcon } from '@/assets/icons/phosphorIcons'
 import { borderTokens } from '@/theme/borderTokens'
-import { colorTokens } from '@/theme/colorTokens'
+import { colorPrimitiveVars, colorTokens } from '@/theme/colorTokens'
 import { sizeTokens } from '@/theme/sizeTokens'
 import { spacingTokens } from '@/theme/spacingTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
@@ -69,7 +69,7 @@ const variantStyles: Record<RcSesBadgeProps['variant'], VariantStyle> = {
     color: colorTokens['status-info-text'],
   },
   brand: {
-    border: 'var(--rc-color-cyans-500)',
+    border: colorPrimitiveVars.cyans[500],
     background: colorTokens['action-primary-bg'],
     iconColor: colorTokens['action-primary-text'],
     color: colorTokens['action-primary-text'],

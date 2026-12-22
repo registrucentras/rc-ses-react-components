@@ -63,15 +63,54 @@
       }
     },
 
-    "RcSesFileDropzone": {
-      "label": "Nutempkite failą čia arba <1>įkelkite</1> iš kompiuterio",
-      "aria": {
-        "dropzoneLabel": "Failų įkėlimo sritis"
-      }
-    },
-
     "RcSesFileUpload": {
       "label": "Įkelti failą"
+    },
+
+    "RcSesFileDropzone": {
+      "aria": {
+        "removeFile": "Pašalinti {{fileName}}",
+        "filesList": "Įkelti failai",
+        "removedMessage": "Failas {{fileName}} pašalintas.",
+        "addedFiles_one": "Įkeltas failas {{fileName}}.",
+        "addedFiles_few": "Įkelta failų: {{count}}.",
+        "addedFiles_many": "Įkelta failų: {{count}}.",
+        "addedFiles_other": "Įkelta failų: {{count}}.",
+        "rejectedFiles_one": "Failas {{fileName}} nepridėtas.",
+        "rejectedFiles_few": "Nepridėta failų: {{count}}.",
+        "rejectedFiles_many": "Nepridėta failų: {{count}}.",
+        "rejectedFiles_other": "Nepridėta failų: {{count}}."
+      },
+      "errors": {
+        "fieldRequired": "Įkelkite bent vieną dokumentą"
+      },
+      "hint": {
+        "singular": "Nutempkite failą čia arba <1>įkelkite</1> iš kompiuterio",
+        "plural": "Nutempkite failus čia arba <1>įkelkite</1> iš kompiuterio"
+      },
+      "dragOverHint": {
+        "singular": "Paleiskite failą čia",
+        "plural": "Paleiskite failus čia"
+      },
+      "delete": "Pašalinti",
+      "counterEmpty_one": "Galite įkelti iki {{count}} failo.",
+      "counterEmpty_few": "Galite įkelti iki {{count}} failų.",
+      "counterEmpty_many": "Galite įkelti iki {{count}} failų.",
+      "counterEmpty_other": "Galite įkelti iki {{count}} failų.",
+      "counterProgress_one": "Įkelta {{fileCount}} iš {{count}} failo.",
+      "counterProgress_few": "Įkelta {{fileCount}} iš {{count}} failų.",
+      "counterProgress_many": "Įkelta {{fileCount}} iš {{count}} failų.",
+      "counterProgress_other": "Įkelta {{fileCount}} iš {{count}} failų.",
+      "counterLimitReached": "Pasiektas didžiausias failų skaičius ({{maxFiles}}). Norėdami įkelti kitą, pašalinkite vieną iš failų.",
+      "duplicateFile": "Failas „{{fileName}}“ jau įkeltas, todėl antrą kartą nepridėtas.",
+      "rejection": {
+        "fileTooLarge": "Failas per didelis ({{size}}). Maks. {{maxSize}}.",
+        "fileTooSmall": "Failas per mažas ({{size}}). Min. {{minSize}}.",
+        "fileInvalidType": "Netinkamas formatas. Leidžiami: {{types}}.",
+        "fileInvalidTypeGeneric": "Netinkamas failo formatas.",
+        "tooManyFiles": "Nepridėtas: pasiektas didžiausias failų skaičius ({{maxFiles}}).",
+        "tooManyFilesGeneric": "Nepridėtas: per daug failų."
+      }
     },
 
     "RcSesFormControlWrapper": {

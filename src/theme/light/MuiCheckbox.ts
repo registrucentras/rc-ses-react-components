@@ -4,12 +4,11 @@ import { createElement } from 'react'
 import RcSesCheckboxMark from '@/components/common/CheckboxMark'
 
 import { borderTokens } from '../borderTokens'
-import { colorTokens } from '../colorTokens'
+import { colorPrimitiveVars, colorTokens } from '../colorTokens'
 import { spacingRoleBasedTokens } from '../spacingRoleBasedTokens'
 
 // Figma's hover halo has no variable; it is a 20% tint of cyans-400.
-const hoverHalo =
-  '0 0 0 4px color-mix(in srgb, var(--rc-color-cyans-400) 20%, transparent)'
+const hoverHalo = `0 0 0 4px color-mix(in srgb, ${colorPrimitiveVars.cyans[400]} 20%, transparent)`
 
 const MuiCheckbox: Components['MuiCheckbox'] = {
   defaultProps: {

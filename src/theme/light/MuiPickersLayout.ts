@@ -1,15 +1,15 @@
 import type { PickerComponents } from '@mui/x-date-pickers/themeAugmentation'
 
 import { borderTokens } from '../borderTokens'
-import { colorTokens } from '../colorTokens'
+import { colorPrimitiveVars, colorTokens } from '../colorTokens'
 import { effectTokens } from '../effectTokens'
 import { spacingRoleBasedTokens } from '../spacingRoleBasedTokens'
 import { typographyTokens } from '../typographyTokens'
 
-const weekendColor = 'var(--rc-color-red-600)'
-const outsideWeekendColor = 'var(--rc-color-red-200)'
+const weekendColor = colorPrimitiveVars.red[600]
+const outsideWeekendColor = colorPrimitiveVars.red[200]
 // Figma binds the Cyans/500 primitive for the today ring; no semantic role maps to it.
-const todayRingColor = 'var(--rc-color-cyans-500)'
+const todayRingColor = colorPrimitiveVars.cyans[500]
 
 const MuiPickersLayout: PickerComponents['MuiPickersLayout'] = {
   defaultProps: {},

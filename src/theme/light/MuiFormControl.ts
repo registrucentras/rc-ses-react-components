@@ -1,11 +1,10 @@
 import { Components } from '@mui/material'
 
 import { borderTokens } from '../borderTokens'
-import { colorTokens } from '../colorTokens'
+import { colorPrimitiveVars, colorTokens } from '../colorTokens'
 
 // Figma's error hover halo has no variable; it is a 20% tint of red-600.
-const errorHoverHalo =
-  '0 0 0 4px color-mix(in srgb, var(--rc-color-red-600) 20%, transparent)'
+const errorHoverHalo = `0 0 0 4px color-mix(in srgb, ${colorPrimitiveVars.red[600]} 20%, transparent)`
 
 const MuiFormControl: Components['MuiFormControl'] = {
   defaultProps: {},

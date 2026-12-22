@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, expectTypeOf, test } from 'vitest'
 
-import { colorPrimitives, colorTokens } from './colorTokens'
+import { colorPrimitiveVars, colorPrimitives, colorTokens } from './colorTokens'
 
 const css = readFileSync('src/theme/tokens.css', 'utf8')
 const primitives = new Map(
@@ -18,6 +18,33 @@ const semantics = new Map(
 )
 
 describe('Figma Light color foundations', () => {
+  test('typed primitive variables match all primitive declarations in tokens.css', () => {
+    const { white, overlays, ...families } = colorPrimitiveVars
+    expect(white).toBe('var(--rc-color-white)')
+
+    const references = [
+      white,
+      ...Object.entries({
+        ...families,
+        'overlays-black': overlays.black,
+        'overlays-white': overlays.white,
+      }).flatMap(([family, shades]) =>
+        Object.entries(shades).map(([shade, reference]) => {
+          expect(reference).toBe(`var(--rc-color-${family}-${shade})`)
+          return reference
+        }),
+      ),
+    ]
+
+    expect(references.sort()).toEqual(
+      [...primitives.keys()].map((name) => `var(${name})`).sort(),
+    )
+    expectTypeOf(
+      colorPrimitiveVars.cyans[400],
+    ).toEqualTypeOf<'var(--rc-color-cyans-400)'>()
+    expectTypeOf<'450'>().not.toExtend<keyof typeof colorPrimitiveVars.cyans>()
+  })
+
   test('all 60 primitives and 65 semantic aliases exist and aliases resolve without cycles', () => {
     expect(primitives.size).toBe(60)
     expect(semantics.size).toBe(65)

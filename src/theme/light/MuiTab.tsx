@@ -1,13 +1,13 @@
 import { Components } from '@mui/material'
 
 import { borderTokens } from '../borderTokens'
-import { colorTokens } from '../colorTokens'
+import { colorPrimitiveVars, colorTokens } from '../colorTokens'
 import { spacingRoleBasedTokens } from '../spacingRoleBasedTokens'
 import { typographyTokens } from '../typographyTokens'
 
 // The folder tab states step through neutrals with no matching semantic role.
-const tabHoverBackground = 'var(--rc-color-neutrals-200)'
-const tabPressedBackground = 'var(--rc-color-neutrals-300)'
+const tabHoverBackground = colorPrimitiveVars.neutrals[200]
+const tabPressedBackground = colorPrimitiveVars.neutrals[300]
 
 const MuiTab: Components['MuiTab'] = {
   defaultProps: {
