@@ -16,6 +16,30 @@ export const colorPrimitives = {
   overlays: { black: overlays.black, white: overlays.white },
 } as const
 
+function primitiveVars<Family extends string, Shades extends Record<string, string>>(
+  family: Family,
+  shades: Shades,
+) {
+  return Object.fromEntries(
+    Object.keys(shades).map((shade) => [shade, `var(--rc-color-${family}-${shade})`]),
+  ) as {
+    readonly [Shade in keyof Shades & string]: `var(--rc-color-${Family}-${Shade})`
+  }
+}
+
+export const colorPrimitiveVars = {
+  cyans: primitiveVars('cyans', colorPrimitives.cyans),
+  greens: primitiveVars('greens', colorPrimitives.greens),
+  neutrals: primitiveVars('neutrals', colorPrimitives.neutrals),
+  yellows: primitiveVars('yellows', colorPrimitives.yellows),
+  red: primitiveVars('red', colorPrimitives.red),
+  white: 'var(--rc-color-white)',
+  overlays: {
+    black: primitiveVars('overlays-black', colorPrimitives.overlays.black),
+    white: primitiveVars('overlays-white', colorPrimitives.overlays.white),
+  },
+} as const
+
 const colorTokens = {
   'action-destructive-bg': 'var(--rc-color-action-destructive-bg)',
   'action-destructive-bg-hover': 'var(--rc-color-action-destructive-bg-hover)',

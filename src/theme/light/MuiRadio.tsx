@@ -3,12 +3,11 @@ import { Components } from '@mui/material'
 import RcSesRadioMark from '@/components/common/RadioMark'
 
 import { borderTokens } from '../borderTokens'
-import { colorTokens } from '../colorTokens'
+import { colorPrimitiveVars, colorTokens } from '../colorTokens'
 import { spacingRoleBasedTokens } from '../spacingRoleBasedTokens'
 
 // Figma's unbound hover effect is shared by selected and unselected radio marks.
-const hoverHalo =
-  '0 0 0 4px color-mix(in srgb, var(--rc-color-cyans-400) 20%, transparent)'
+const hoverHalo = `0 0 0 4px color-mix(in srgb, ${colorPrimitiveVars.cyans[400]} 20%, transparent)`
 
 const MuiRadio: Components['MuiRadio'] = {
   defaultProps: {

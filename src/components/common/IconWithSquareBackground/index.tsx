@@ -3,7 +3,7 @@ import React, { memo, useMemo } from 'react'
 
 import IconProps from '@/assets/IconProps'
 import { borderTokens } from '@/theme/borderTokens'
-import { colorTokens } from '@/theme/colorTokens'
+import { colorPrimitiveVars, colorTokens } from '@/theme/colorTokens'
 import { sizeTokens } from '@/theme/sizeTokens'
 
 type SquareTileSize = 16 | 20 | 24 | 32 | 40 | 44 | 48 | 56 | 64
@@ -16,9 +16,9 @@ interface Props {
 }
 
 // Figma Icon-tile backgrounds bind color primitives directly; no semantic
-const SOLID_TILE_BG = 'var(--rc-color-cyans-500)'
-const GREEN_TILE_BG = 'var(--rc-color-greens-50)'
-const CYAN_TILE_BG = 'var(--rc-color-cyans-50)'
+const SOLID_TILE_BG = colorPrimitiveVars.cyans[500]
+const GREEN_TILE_BG = colorPrimitiveVars.greens[50]
+const CYAN_TILE_BG = colorPrimitiveVars.cyans[50]
 
 // Tile size / icon size / radius. Figma leaves the tile sizes and the 40px
 // tile's 22px icon unbound.

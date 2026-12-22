@@ -2,7 +2,7 @@ import { Box, Button, ButtonProps } from '@mui/material'
 
 import normalizeSx from '@/components/utils/normalizeSx'
 import { borderTokens } from '@/theme/borderTokens'
-import { colorTokens } from '@/theme/colorTokens'
+import { colorPrimitiveVars, colorTokens } from '@/theme/colorTokens'
 import { sizeTokens } from '@/theme/sizeTokens'
 import { spacingRoleBasedTokens } from '@/theme/spacingRoleBasedTokens'
 import { typographyTokens } from '@/theme/typographyTokens'
@@ -25,7 +25,7 @@ const baseButtonSx = {
     fontWeight: typographyTokens['font-weight-body-small'],
     textTransform: 'none',
     backgroundColor: 'transparent',
-    color: 'var(--rc-color-neutrals-800)',
+    color: colorPrimitiveVars.neutrals[800],
     display: 'flex',
     alignItems: 'center',
     gap: spacingRoleBasedTokens['space-8'],
@@ -35,21 +35,21 @@ const baseButtonSx = {
       flexShrink: 0,
     },
     '&:hover': {
-      backgroundColor: 'var(--rc-color-neutrals-200)',
+      backgroundColor: colorPrimitiveVars.neutrals[200],
       color: colorTokens['text-default'],
     },
     '&:active, &.Mui-selected': {
-      backgroundColor: 'var(--rc-color-neutrals-300)',
+      backgroundColor: colorPrimitiveVars.neutrals[300],
       color: colorTokens['text-default'],
     },
     '&.Mui-focusVisible': {
-      backgroundColor: 'var(--rc-color-neutrals-50)',
-      border: `${borderTokens['border-focus']} solid var(--rc-color-neutrals-950)`,
+      backgroundColor: colorPrimitiveVars.neutrals[50],
+      border: `${borderTokens['border-focus']} solid ${colorPrimitiveVars.neutrals[950]}`,
       boxShadow: 'none',
       color: colorTokens['text-default'],
     },
     '&.Mui-disabled': {
-      backgroundColor: 'var(--rc-color-neutrals-100)',
+      backgroundColor: colorPrimitiveVars.neutrals[100],
       color: colorTokens['text-disabled'],
     },
   },
