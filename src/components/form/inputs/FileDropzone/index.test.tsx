@@ -418,6 +418,69 @@ describe('RcSesFileDropzone', () => {
       )
       expect(visibleMessages()).toHaveLength(0)
     })
+
+    describe('with an empty string as the default value', () => {
+      // `reset()` sets '' over '', so the value alone does not show the reset.
+      const StringDefaultWrapper = ({
+        onSubmitted,
+        resetOnSubmit = true,
+      }: {
+        onSubmitted?: () => void
+        resetOnSubmit?: boolean
+      }) => {
+        const { control, handleSubmit, reset } = useForm<{ file: File[] | '' }>({
+          defaultValues: { file: '' },
+        })
+
+        return (
+          <ThemeProvider theme={theme}>
+            <form
+              onSubmit={handleSubmit(() => {
+                if (resetOnSubmit) reset()
+                onSubmitted?.()
+              })}
+            >
+              <RcSesFileDropzone
+                id='dropzone'
+                name='file'
+                control={control}
+                label='Dokumentas'
+                slotProps={{ dropzone: { maxSize: 1 } }}
+              />
+              <button type='submit'>Submit</button>
+            </form>
+          </ThemeProvider>
+        )
+      }
+
+      const rejectionMessage = /Failas per didelis/
+
+      test('clears a rejected row when the form is reset after a submit', async () => {
+        const { container } = render(<StringDefaultWrapper />)
+        selectFiles(container, [pdf('didelis.pdf')])
+        await screen.findByText(rejectionMessage)
+
+        fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+
+        await waitFor(() =>
+          expect(screen.queryByText(rejectionMessage)).not.toBeInTheDocument(),
+        )
+      })
+
+      test('keeps a rejected row after a submit without a reset', async () => {
+        const onSubmitted = vi.fn()
+        const { container } = render(
+          <StringDefaultWrapper onSubmitted={onSubmitted} resetOnSubmit={false} />,
+        )
+        selectFiles(container, [pdf('didelis.pdf')])
+        await screen.findByText(rejectionMessage)
+
+        fireEvent.click(screen.getByRole('button', { name: 'Submit' }))
+
+        await waitFor(() => expect(onSubmitted).toHaveBeenCalled())
+        expect(screen.getByText(rejectionMessage)).toBeInTheDocument()
+      })
+    })
   })
 
   describe('Field validation', () => {
