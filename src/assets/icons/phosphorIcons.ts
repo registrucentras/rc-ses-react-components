@@ -48,6 +48,7 @@ import {
   PhoneCallIcon as PhoneCall,
   PlusIcon as Plus,
   QuestionIcon as Question,
+  ReceiptIcon as Receipt,
   ScalesIcon as Scales,
   ScrollIcon as Scroll,
   ShoppingCartIcon as ShoppingCart,
@@ -186,6 +187,7 @@ export const QuestionFillIcon = /* @__PURE__ */ createIcon(Question, {
   weight: 'fill',
 })
 export const QuestionIcon = /* @__PURE__ */ createIcon(Question, { size: 16 })
+export const ReceiptIcon = /* @__PURE__ */ createIcon(Receipt)
 export const ScalesIcon = /* @__PURE__ */ createIcon(Scales)
 export const ScrollIcon = /* @__PURE__ */ createIcon(Scroll)
 export const ShoppingCartIcon = /* @__PURE__ */ createIcon(ShoppingCart)
