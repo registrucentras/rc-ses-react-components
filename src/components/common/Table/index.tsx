@@ -9,7 +9,7 @@ import {
   TableRow,
 } from '@mui/material'
 import { CaretUpDownIcon } from '@phosphor-icons/react'
-import type { Key, ReactNode } from 'react'
+import { type Key, type ReactNode, useMemo, useState } from 'react'
 
 import {
   CaretDownBoldIcon,
@@ -27,6 +27,7 @@ import '@/theme/tokens.css'
 import { typographyTokens as typography } from '@/theme/typographyTokens'
 
 export type RcSesTableDensity = 'regular' | 'compact'
+export type RcSesTableSortDirection = 'asc' | 'desc' | null
 export type RcSesTableCellType =
   | 'text'
   | 'number'
@@ -78,7 +79,10 @@ export type RcSesTableColumn<T> = CellContent<T> & {
   /** Pin the first column during horizontal scrolling. */
   fixedEdge?: boolean
   sortable?: boolean
-  sortDirection?: 'asc' | 'desc' | null
+  /** Field or value accessor used for internal sorting. */
+  sortKey?: keyof T | ((item: T) => string | number)
+  /** Set to asc, desc or null when the caller controls the order of data. */
+  sortDirection?: RcSesTableSortDirection
   onSortClick?: (key: string) => void
 }
 
@@ -111,13 +115,38 @@ const sortIcons = {
 
 const headerCornerRadius = `calc(${borderTokens['radius-8']} - ${borderTokens['border-default']})`
 
-function HeaderCell<T>({ column }: { column: RcSesTableColumn<T> }) {
-  const {
-    align = defaultAlignment[column.type ?? 'text'],
-    label,
-    sortable,
-    sortDirection,
-  } = column
+interface SortState {
+  key: string
+  direction: 'asc' | 'desc'
+}
+
+function sortRows<T>(
+  data: readonly T[],
+  sortKey: RcSesTableColumn<T>['sortKey'],
+  direction: RcSesTableSortDirection,
+) {
+  if (sortKey === undefined || !direction) return data
+
+  const getValue = typeof sortKey === 'function' ? sortKey : (item: T) => item[sortKey]
+  return [...data].sort((a, b) => {
+    const left = getValue(a)
+    const right = getValue(b)
+    if (left === right) return 0
+    const result = left < right ? -1 : 1
+    return direction === 'asc' ? result : -result
+  })
+}
+
+function HeaderCell<T>({
+  column,
+  sortDirection,
+  onSort,
+}: {
+  column: RcSesTableColumn<T>
+  sortDirection: RcSesTableSortDirection
+  onSort: () => void
+}) {
+  const { align = defaultAlignment[column.type ?? 'text'], label, sortable } = column
   const content = column.renderHeader ? column.renderHeader() : label
   const direction = sortable && sortDirection ? sortDirection : false
   const SortIcon = sortIcons[sortDirection ?? 'sortable']
@@ -141,7 +170,7 @@ function HeaderCell<T>({ column }: { column: RcSesTableColumn<T> }) {
       {sortable ? (
         <ButtonBase
           type='button'
-          onClick={() => column.onSortClick?.(column.key)}
+          onClick={onSort}
           aria-label={label}
           sx={{
             width: '100%',
@@ -232,6 +261,30 @@ export default function RcSesTable<T>({
   density = 'regular',
   className,
 }: RcSesTableProps<T>) {
+  const [sort, setSort] = useState<SortState | null>(null)
+  const activeColumn = columns.find((column) => column.key === sort?.key)
+  const internalSort = activeColumn?.sortable && activeColumn.sortDirection === undefined
+  const sortKey = internalSort ? activeColumn.sortKey : undefined
+  const direction = internalSort ? (sort?.direction ?? null) : null
+  const rows = useMemo(
+    () => sortRows(data, sortKey, direction),
+    [data, sortKey, direction],
+  )
+
+  function handleSort(column: RcSesTableColumn<T>) {
+    column.onSortClick?.(column.key)
+    if (column.sortDirection !== undefined) {
+      setSort(null)
+      return
+    }
+
+    setSort((current) => {
+      if (current?.key !== column.key) return { key: column.key, direction: 'asc' }
+      if (current.direction === 'asc') return { key: column.key, direction: 'desc' }
+      return null
+    })
+  }
+
   const compact = density === 'compact'
   const border = `${borderTokens['border-default']} solid ${colorTokens['border-subtle']}`
 
@@ -320,12 +373,21 @@ export default function RcSesTable<T>({
         <TableHead>
           <TableRow>
             {columns.map((column) => (
-              <HeaderCell key={column.key} column={column} />
+              <HeaderCell
+                key={column.key}
+                column={column}
+                sortDirection={
+                  column === activeColumn && internalSort
+                    ? direction
+                    : (column.sortDirection ?? null)
+                }
+                onSort={() => handleSort(column)}
+              />
             ))}
           </TableRow>
         </TableHead>
         <TableBody>
-          {data.map((item, index) => (
+          {rows.map((item, index) => (
             <TableRow key={getItemId(item)}>
               {columns.map((column) => (
                 <TableCell

@@ -172,6 +172,7 @@ export type {
   RcSesTableColumn,
   RcSesTableDensity,
   RcSesTableProps,
+  RcSesTableSortDirection,
 } from '@/components/common/Table'
 export type { DataPaginationProps } from '@/components/common/DataPagination'
 export { default as ExpandButton } from '@/components/common/DataPagination/components/ExpandButton'

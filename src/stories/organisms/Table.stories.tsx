@@ -7,6 +7,7 @@ import RcSesButton from '@/components/common/Button'
 import RcSesTable, {
   type RcSesTableColumn,
   type RcSesTableProps,
+  type RcSesTableSortDirection,
 } from '@/components/common/Table'
 import RcSesSimpleCheckbox from '@/components/form/inputs/SimpleCheckbox'
 
@@ -15,7 +16,7 @@ interface RecordItem {
   status: string
   variant: 'success' | 'warning' | 'error'
   expires: string
-  amount: string
+  amount: number
 }
 
 const data: RecordItem[] = [
@@ -24,35 +25,35 @@ const data: RecordItem[] = [
     status: 'Aktyvus',
     variant: 'success',
     expires: '2027-03-15',
-    amount: '€ 0,00',
+    amount: 0,
   },
   {
     id: 'IG-2026-0098',
     status: 'Aktyvus',
     variant: 'success',
     expires: '2026-12-31',
-    amount: '€ 0,00',
+    amount: 0,
   },
   {
     id: 'IG-2026-0075',
     status: 'Laukia',
     variant: 'warning',
     expires: '2026-09-01',
-    amount: '€ 18,50',
+    amount: 18.5,
   },
   {
     id: 'IG-2026-0033',
     status: 'Aktyvus',
     variant: 'success',
     expires: '2026-07-22',
-    amount: '€ 0,00',
+    amount: 0,
   },
   {
     id: 'IG-2025-0876',
     status: 'Negaliojantis',
     variant: 'error',
     expires: '2025-12-31',
-    amount: '€ 18,50',
+    amount: 18.5,
   },
 ]
 
@@ -62,6 +63,7 @@ const columns: RcSesTableColumn<RecordItem>[] = [
     label: 'Pavadinimas',
     isRowHeader: true,
     sortable: true,
+    sortKey: 'id',
     renderCell: (item) => item.id,
   },
   {
@@ -74,6 +76,7 @@ const columns: RcSesTableColumn<RecordItem>[] = [
     key: 'expires',
     label: 'Galiojimas',
     sortable: true,
+    sortKey: 'expires',
     renderCell: (item) => item.expires,
   },
   {
@@ -81,12 +84,12 @@ const columns: RcSesTableColumn<RecordItem>[] = [
     label: 'Suma',
     type: 'number',
     sortable: true,
-    renderCell: (item) => item.amount,
+    sortKey: (item) => item.amount,
+    renderCell: (item) => `€ ${item.amount.toFixed(2).replace('.', ',')}`,
   },
 ]
 
 function TableDemo({ columns: demoColumns, ...args }: RcSesTableProps<RecordItem>) {
-  const [sort, setSort] = useState<{ key: string; direction: 'asc' | 'desc' }>()
   const selection: RcSesTableColumn<RecordItem> = {
     key: 'selection',
     label: 'Pasirinkimas',
@@ -97,21 +100,32 @@ function TableDemo({ columns: demoColumns, ...args }: RcSesTableProps<RecordItem
     ),
   }
 
+  return <RcSesTable {...args} columns={[selection, ...demoColumns]} />
+}
+
+function ControlledSortingDemo({
+  data: items,
+  columns: demoColumns,
+  ...args
+}: RcSesTableProps<RecordItem>) {
+  const [direction, setDirection] = useState<RcSesTableSortDirection>(null)
+  const nextDirection = { asc: 'desc', desc: null } as const
+  const orderedItems = direction
+    ? [...items].sort((a, b) =>
+        direction === 'asc' ? a.amount - b.amount : b.amount - a.amount,
+      )
+    : items
+
   return (
     <RcSesTable
       {...args}
-      columns={[
-        selection,
-        ...demoColumns.map((column) => ({
-          ...column,
-          sortDirection: sort?.key === column.key ? sort.direction : null,
-          onSortClick: (key: string) => {
-            if (sort?.key !== key) setSort({ key, direction: 'asc' })
-            else if (sort.direction === 'asc') setSort({ key, direction: 'desc' })
-            else setSort(undefined)
-          },
-        })),
-      ]}
+      data={orderedItems}
+      columns={demoColumns.map((column) => ({
+        ...column,
+        sortable: column.key === 'amount',
+        sortDirection: column.key === 'amount' ? direction : null,
+        onSortClick: () => setDirection(direction ? nextDirection[direction] : 'asc'),
+      }))}
     />
   )
 }
@@ -124,7 +138,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Hovering over a row takes precedence over its selected background. A row is selected only while it contains a checked checkbox. The caller controls sort indicators. Use regular density for controls and compact density for read-only data.',
+          'Use sortable and sortKey for internal sorting. Click a header to cycle through ascending, descending and the original order. For controlled sorting, supply sortDirection (including null), onSortClick and ordered data. Use regular density for controls and compact density for read-only data.',
       },
     },
   },
@@ -154,6 +168,10 @@ type Story = StoryObj<typeof meta>
 
 export const Regular: Story = {
   render: (args) => <TableDemo {...args} />,
+}
+
+export const ControlledSorting: Story = {
+  render: (args) => <ControlledSortingDemo {...args} />,
 }
 
 export const Compact: Story = {
