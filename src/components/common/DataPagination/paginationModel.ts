@@ -1,9 +1,20 @@
+import { useMediaQuery, useTheme } from '@mui/material'
+
 export type PaginationItem = number | 'start-ellipsis' | 'end-ellipsis'
 
-export const positivePageSize = (value: number | undefined, fallback: number) =>
+const positivePageSize = (value: number | undefined, fallback: number) =>
   value !== undefined && Number.isFinite(value) && value >= 1
     ? Math.floor(value)
     : fallback
+
+export function usePaginationLayout(desktopPageSize?: number, mobilePageSize?: number) {
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
+  const pageSize = isMobile
+    ? positivePageSize(mobilePageSize, 5)
+    : positivePageSize(desktopPageSize, 10)
+  return { isMobile, pageSize }
+}
 
 export const clampPage = (page: number, count: number) =>
   Math.max(1, Math.min(Number.isFinite(page) ? Math.floor(page) : 1, Math.max(1, count)))

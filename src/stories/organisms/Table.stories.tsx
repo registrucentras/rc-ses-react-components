@@ -1,9 +1,10 @@
 import { Box } from '@mui/material'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
+import { type Key, useState } from 'react'
 
 import { PlusIcon } from '@/assets/icons/phosphorIcons'
 import RcSesButton from '@/components/common/Button'
+import { usePaginationLayout } from '@/components/common/DataPagination/paginationModel'
 import RcSesTable, {
   type RcSesTableColumn,
   type RcSesTableProps,
@@ -57,6 +58,11 @@ const data: RecordItem[] = [
   },
 ]
 
+const records = Array.from({ length: 97 }, (_, index) => ({
+  ...data[index % data.length],
+  id: `IG-2026-${String(142 - index).padStart(4, '0')}`,
+}))
+
 const columns: RcSesTableColumn<RecordItem>[] = [
   {
     key: 'id',
@@ -90,14 +96,29 @@ const columns: RcSesTableColumn<RecordItem>[] = [
 ]
 
 function TableDemo({ columns: demoColumns, ...args }: RcSesTableProps<RecordItem>) {
+  const [selectedIds, setSelectedIds] = useState<Set<Key>>(() => new Set())
   const selection: RcSesTableColumn<RecordItem> = {
     key: 'selection',
     label: 'Pasirinkimas',
     type: 'checkbox',
     renderHeader: () => null,
-    renderCell: ({ id }) => (
-      <RcSesSimpleCheckbox slotProps={{ input: { 'aria-label': `Pasirinkti ${id}` } }} />
-    ),
+    renderCell: (item) => {
+      const id = args.getItemId(item)
+      return (
+        <RcSesSimpleCheckbox
+          checked={selectedIds.has(id)}
+          slotProps={{ input: { 'aria-label': `Pasirinkti ${item.id}` } }}
+          onChange={(_, checked) => {
+            setSelectedIds((previous) => {
+              const next = new Set(previous)
+              if (checked) next.add(id)
+              else next.delete(id)
+              return next
+            })
+          }}
+        />
+      )
+    },
   }
 
   return <RcSesTable {...args} columns={[selection, ...demoColumns]} />
@@ -130,15 +151,43 @@ function ControlledSortingDemo({
   )
 }
 
+function ControlledPaginationDemo({
+  data: items,
+  columns: demoColumns,
+  ...args
+}: RcSesTableProps<RecordItem>) {
+  const { pageSize } = usePaginationLayout()
+  const [page, setPage] = useState(1)
+  const start = (page - 1) * pageSize
+
+  return (
+    <RcSesTable
+      {...args}
+      data={items.slice(start, start + pageSize)}
+      columns={demoColumns.map((column) => ({ ...column, sortable: false }))}
+      pagination={{
+        page,
+        totalItems: items.length,
+        onChange: setPage,
+      }}
+    />
+  )
+}
+
 const meta = {
   title: 'Organisms/Table',
   component: RcSesTable<RecordItem>,
   tags: ['autodocs'],
   parameters: {
+    viewport: {
+      options: {
+        mobile390: { name: 'Mobile 390', styles: { height: '844px', width: '390px' } },
+      },
+    },
     docs: {
       description: {
         component:
-          'Use sortable and sortKey for internal sorting. Click a header to cycle through ascending, descending and the original order. For controlled sorting, supply sortDirection (including null), onSortClick and ordered data. Use regular density for controls and compact density for read-only data.',
+          'The table sorts the full dataset before paging. By default it shows 10 rows on desktop and 5 on mobile. Set pagination to false to show all rows. For controlled pagination, supply the current page of rows and pagination with page, totalItems and onChange. Use sortable and sortKey for internal sorting or sortDirection and onSortClick for controlled sorting.',
       },
     },
   },
@@ -153,6 +202,7 @@ const meta = {
     density: { control: 'radio', options: ['regular', 'compact'] },
     columns: { control: false },
     getItemId: { control: false },
+    pagination: { control: 'object' },
   },
   decorators: [
     (Story) => (
@@ -176,6 +226,46 @@ export const ControlledSorting: Story = {
 
 export const Compact: Story = {
   args: { density: 'compact' },
+}
+
+export const UncontrolledPagination: Story = {
+  args: { data: records },
+  render: (args) => <TableDemo {...args} />,
+}
+
+export const ControlledPagination: Story = {
+  args: { data: records },
+  render: (args) => <ControlledPaginationDemo {...args} />,
+}
+
+export const CustomPageSize: Story = {
+  args: {
+    data: records.slice(0, 23),
+    density: 'compact',
+    pagination: { defaultPage: 2, desktopPageSize: 5, mobilePageSize: 3 },
+  },
+}
+
+export const WithoutPagination: Story = {
+  args: { data: records.slice(0, 12), pagination: false },
+}
+
+export const MobilePagination: Story = {
+  tags: ['viewport-390', '!autodocs'],
+  globals: { viewport: { value: 'mobile390' } },
+  args: {
+    data: records.slice(0, 47),
+    columns: columns.map((column, index) => ({
+      ...column,
+      fixedEdge: index === 0,
+      width: index === 0 ? 136 : 160,
+    })),
+  },
+  render: (args) => (
+    <Box sx={{ maxWidth: 358 }}>
+      <RcSesTable {...args} />
+    </Box>
+  ),
 }
 
 export const RowStates: Story = {

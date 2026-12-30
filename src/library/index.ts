@@ -171,6 +171,7 @@ export type {
   RcSesTableCellType,
   RcSesTableColumn,
   RcSesTableDensity,
+  RcSesTablePagination,
   RcSesTableProps,
   RcSesTableSortDirection,
 } from '@/components/common/Table'

@@ -1,4 +1,4 @@
-import { Box, PaginationItem, useMediaQuery, useTheme } from '@mui/material'
+import { Box, PaginationItem } from '@mui/material'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -8,7 +8,7 @@ import { spacingTokens } from '@/theme/spacingTokens'
 
 import DataPaginationSkeleton from './components/DataPaginationSkeleton'
 import PaginationButton from './components/PaginationButton'
-import { clampPage, getPaginationItems, positivePageSize } from './paginationModel'
+import { clampPage, getPaginationItems, usePaginationLayout } from './paginationModel'
 
 interface PaginationOptions {
   page?: number
@@ -40,12 +40,8 @@ const DataPagination = ({
   isLoading = false,
   ariaLabel,
 }: DataPaginationProps) => {
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
+  const { isMobile, pageSize } = usePaginationLayout(desktopPageSize, mobilePageSize)
   const { t } = useTranslation('input', { keyPrefix: 'components.DataPagination' })
-  const pageSize = isMobile
-    ? positivePageSize(mobilePageSize, 5)
-    : positivePageSize(desktopPageSize, 10)
   const rawCount = totalItems !== undefined ? Math.ceil(totalItems / pageSize) : count
   const pageCount = Number.isFinite(rawCount) ? Math.max(0, Math.floor(rawCount)) : 0
   const [state, setState] = useState({

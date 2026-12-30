@@ -9,7 +9,7 @@ import {
   TableRow,
 } from '@mui/material'
 import { CaretUpDownIcon } from '@phosphor-icons/react'
-import { type Key, type ReactNode, useMemo, useState } from 'react'
+import { type Key, type ReactNode, useCallback, useMemo, useState } from 'react'
 
 import {
   CaretDownBoldIcon,
@@ -20,6 +20,13 @@ import {
 import RcSesAvatar from '@/components/common/Avatar'
 import RcSesBadge, { type RcSesBadgeProps } from '@/components/common/Badge'
 import RcSesButton from '@/components/common/Button'
+import DataPagination, {
+  type DataPaginationProps,
+} from '@/components/common/DataPagination'
+import {
+  clampPage,
+  usePaginationLayout,
+} from '@/components/common/DataPagination/paginationModel'
 import { borderTokens } from '@/theme/borderTokens'
 import { colorTokens } from '@/theme/colorTokens'
 import { spacingRoleBasedTokens as space } from '@/theme/spacingRoleBasedTokens'
@@ -86,12 +93,35 @@ export type RcSesTableColumn<T> = CellContent<T> & {
   onSortClick?: (key: string) => void
 }
 
+export type RcSesTablePagination = Pick<
+  DataPaginationProps,
+  'desktopPageSize' | 'mobilePageSize' | 'onPageSizeChange' | 'isLoading'
+> &
+  (
+    | {
+        /** The table slices the complete data array. */
+        defaultPage?: number
+        page?: never
+        totalItems?: never
+        onChange?: (page: number) => void
+      }
+    | {
+        /** Supply only the rows for the current page. */
+        page: number
+        totalItems: number
+        onChange: (page: number) => void
+        defaultPage?: never
+      }
+  )
+
 export interface RcSesTableProps<T> {
   data: readonly T[]
   columns: readonly RcSesTableColumn<T>[]
   getItemId: (item: T) => Key
   ariaLabel: string
   density?: RcSesTableDensity
+  /** Enabled by default. Pass false to display all rows. */
+  pagination?: boolean | RcSesTablePagination
   className?: string
 }
 
@@ -259,9 +289,19 @@ export default function RcSesTable<T>({
   getItemId,
   ariaLabel,
   density = 'regular',
+  pagination = true,
   className,
 }: RcSesTableProps<T>) {
   const [sort, setSort] = useState<SortState | null>(null)
+  const options = typeof pagination === 'object' ? pagination : undefined
+  const [page, setPage] = useState(options?.defaultPage ?? 1)
+  const { pageSize } = usePaginationLayout(
+    options?.desktopPageSize,
+    options?.mobilePageSize,
+  )
+  const controlled = options?.page !== undefined
+  const totalItems = options?.totalItems ?? data.length
+  const currentPage = options?.page ?? clampPage(page, Math.ceil(totalItems / pageSize))
   const activeColumn = columns.find((column) => column.key === sort?.key)
   const internalSort = activeColumn?.sortable && activeColumn.sortDirection === undefined
   const sortKey = internalSort ? activeColumn.sortKey : undefined
@@ -270,9 +310,22 @@ export default function RcSesTable<T>({
     () => sortRows(data, sortKey, direction),
     [data, sortKey, direction],
   )
+  const start = (currentPage - 1) * pageSize
+  const visibleRows =
+    pagination && !controlled ? rows.slice(start, start + pageSize) : rows
+
+  const onChange = options?.onChange
+  const handlePageChange = useCallback(
+    (nextPage: number) => {
+      if (!controlled) setPage(nextPage)
+      onChange?.(nextPage)
+    },
+    [controlled, onChange],
+  )
 
   function handleSort(column: RcSesTableColumn<T>) {
     column.onSortClick?.(column.key)
+    if (pagination && !controlled && currentPage !== 1) handlePageChange(1)
     if (column.sortDirection !== undefined) {
       setSort(null)
       return
@@ -289,130 +342,159 @@ export default function RcSesTable<T>({
   const border = `${borderTokens['border-default']} solid ${colorTokens['border-subtle']}`
 
   return (
-    <TableContainer
+    <Box
       className={className}
       sx={{
         border,
         borderRadius: borderTokens['radius-8'],
         backgroundColor: colorTokens['surface-base'],
+        overflow: 'hidden',
       }}
     >
-      <Table
-        aria-label={ariaLabel}
-        sx={{
-          '--rc-table-padding': `${compact ? space['space-8'] : space['space-12']} ${space['space-12']}`,
-          tableLayout: 'fixed',
-          borderCollapse: 'separate',
-          borderSpacing: 0,
-          '& > .MuiTableHead-root > tr': {
-            border: 0,
-            backgroundColor: colorTokens['surface-base'],
-          },
-          '& .MuiTableCell-root': {
-            border: 0,
-            backgroundColor: 'inherit',
-            fontFamily: typography['font-family'],
-            fontWeight: typography['font-weight-regular'],
-            letterSpacing: 0,
-            overflowWrap: 'anywhere',
-            verticalAlign: 'middle',
-          },
-          '& .MuiTableCell-head': {
-            height: compact ? '2.25rem' : '2.75rem',
-            color: colorTokens['text-secondary'],
-            fontSize: typography['font-size-body-small'],
-            lineHeight: typography['line-height-body-small'],
-            boxShadow: `inset 0 -1px ${colorTokens['border-default']}`,
-          },
-          '& .MuiTableCell-body': {
-            color: colorTokens['text-default'],
-            fontSize: typography['font-size-body-regular'],
-            lineHeight: typography['line-height-body-regular'],
-          },
-          '& > .MuiTableBody-root > tr': {
-            height: compact ? '2.375rem' : '3.75rem',
-            backgroundColor: colorTokens['surface-base'],
-            '&:hover': {
-              backgroundColor: colorTokens['surface-sunken'],
+      <TableContainer>
+        <Table
+          aria-label={ariaLabel}
+          sx={{
+            '--rc-table-padding': `${compact ? space['space-8'] : space['space-12']} ${space['space-12']}`,
+            tableLayout: 'fixed',
+            borderCollapse: 'separate',
+            borderSpacing: 0,
+            '& > .MuiTableHead-root > tr': {
+              border: 0,
+              backgroundColor: colorTokens['surface-base'],
             },
-            '&:not(:hover):has(input[type="checkbox"]:checked)': {
-              backgroundColor: colorTokens['surface-brand-subtle'],
+            '& .MuiTableCell-root': {
+              border: 0,
+              backgroundColor: 'inherit',
+              fontFamily: typography['font-family'],
+              fontWeight: typography['font-weight-regular'],
+              letterSpacing: 0,
+              overflowWrap: 'anywhere',
+              verticalAlign: 'middle',
             },
-            '&:not(:last-child) > *': {
-              boxShadow: `inset 0 -1px ${colorTokens['border-subtle']}`,
+            '& .MuiTableCell-head': {
+              height: compact ? '2.25rem' : '2.75rem',
+              color: colorTokens['text-secondary'],
+              fontSize: typography['font-size-body-small'],
+              lineHeight: typography['line-height-body-small'],
+              boxShadow: `inset 0 -1px ${colorTokens['border-default']}`,
             },
-          },
-          '& [data-fixed-edge="true"]:first-child': {
-            position: 'sticky',
-            left: 0,
-            zIndex: 1,
-            '&::after': {
-              content: '""',
-              position: 'absolute',
-              inset: '0 0 0 auto',
-              width: borderTokens['border-default'],
-              backgroundColor: colorTokens['border-default'],
+            '& .MuiTableCell-body': {
+              color: colorTokens['text-default'],
+              fontSize: typography['font-size-body-regular'],
+              lineHeight: typography['line-height-body-regular'],
             },
-          },
-        }}
-      >
-        <colgroup>
-          {columns.map(({ key, width, type }) => (
-            <col
-              key={key}
-              style={{
-                width:
-                  width ??
-                  (type === 'checkbox' || type === 'expand' || type === 'expanded'
-                    ? space['space-48']
-                    : undefined),
-              }}
-            />
-          ))}
-        </colgroup>
-        <TableHead>
-          <TableRow>
-            {columns.map((column) => (
-              <HeaderCell
-                key={column.key}
-                column={column}
-                sortDirection={
-                  column === activeColumn && internalSort
-                    ? direction
-                    : (column.sortDirection ?? null)
-                }
-                onSort={() => handleSort(column)}
+            '& > .MuiTableBody-root > tr': {
+              height: compact ? '2.375rem' : '3.75rem',
+              backgroundColor: colorTokens['surface-base'],
+              '&:hover': {
+                backgroundColor: colorTokens['surface-sunken'],
+              },
+              '&:not(:hover):has(input[type="checkbox"]:checked)': {
+                backgroundColor: colorTokens['surface-brand-subtle'],
+              },
+              '&:not(:last-child) > *': {
+                boxShadow: `inset 0 -1px ${colorTokens['border-subtle']}`,
+              },
+            },
+            '& [data-fixed-edge="true"]:first-child': {
+              position: 'sticky',
+              left: 0,
+              zIndex: 1,
+              '&::after': {
+                content: '""',
+                position: 'absolute',
+                inset: '0 0 0 auto',
+                width: borderTokens['border-default'],
+                backgroundColor: colorTokens['border-default'],
+              },
+            },
+          }}
+        >
+          <colgroup>
+            {columns.map(({ key, width, type }) => (
+              <col
+                key={key}
+                style={{
+                  width:
+                    width ??
+                    (type === 'checkbox' || type === 'expand' || type === 'expanded'
+                      ? space['space-48']
+                      : undefined),
+                }}
               />
             ))}
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {rows.map((item, index) => (
-            <TableRow key={getItemId(item)}>
+          </colgroup>
+          <TableHead>
+            <TableRow>
               {columns.map((column) => (
-                <TableCell
+                <HeaderCell
                   key={column.key}
-                  component={column.isRowHeader ? 'th' : 'td'}
-                  scope={column.isRowHeader ? 'row' : undefined}
-                  align={column.align ?? defaultAlignment[column.type ?? 'text']}
-                  data-fixed-edge={column.fixedEdge}
-                  sx={{
-                    padding: 'var(--rc-table-padding)',
-                    ...(column.type === 'checkbox' && {
-                      '& > .MuiCheckbox-root': { padding: 0 },
-                    }),
-                    ...(column.type === 'expand' || column.type === 'expanded'
-                      ? { paddingRight: 0 }
-                      : {}),
-                  }}
-                >
-                  {renderContent(column, item, index)}
-                </TableCell>
+                  column={column}
+                  sortDirection={
+                    column === activeColumn && internalSort
+                      ? direction
+                      : (column.sortDirection ?? null)
+                  }
+                  onSort={() => handleSort(column)}
+                />
               ))}
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+          </TableHead>
+          <TableBody>
+            {visibleRows.map((item, index) => (
+              <TableRow key={getItemId(item)}>
+                {columns.map((column) => (
+                  <TableCell
+                    key={column.key}
+                    component={column.isRowHeader ? 'th' : 'td'}
+                    scope={column.isRowHeader ? 'row' : undefined}
+                    align={column.align ?? defaultAlignment[column.type ?? 'text']}
+                    data-fixed-edge={column.fixedEdge}
+                    sx={{
+                      padding: 'var(--rc-table-padding)',
+                      ...(column.type === 'checkbox' && {
+                        '& > .MuiCheckbox-root': { padding: 0 },
+                      }),
+                      ...(column.type === 'expand' || column.type === 'expanded'
+                        ? { paddingRight: 0 }
+                        : {}),
+                    }}
+                  >
+                    {renderContent(
+                      column,
+                      item,
+                      pagination && !controlled ? start + index : index,
+                    )}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+      {pagination && (
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'center',
+            borderTop: border,
+            px: space['space-16'],
+            py: space['space-12'],
+            '&:empty': { display: 'none' },
+          }}
+        >
+          <DataPagination
+            totalItems={totalItems}
+            page={currentPage}
+            onChange={handlePageChange}
+            desktopPageSize={options?.desktopPageSize}
+            mobilePageSize={options?.mobilePageSize}
+            onPageSizeChange={options?.onPageSizeChange}
+            isLoading={options?.isLoading}
+          />
+        </Box>
+      )}
+    </Box>
   )
 }
