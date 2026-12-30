@@ -164,6 +164,16 @@ function RcSesFileDropzone(props: Props) {
     }
   }
 
+  // A reset to a primitive default ('' over '') leaves the value as it was, so the
+  // check above misses it. react-hook-form hands out a new `field.ref` after every
+  // `reset()` (so refs get attached again): treat that as a reset too.
+  const [lastFieldRef, setLastFieldRef] = useState(() => field.ref)
+  if (field.ref !== lastFieldRef) {
+    setLastFieldRef(() => field.ref)
+    setRejected([])
+    setDuplicateNames([])
+  }
+
   const handleDrop = useCallback(
     (accepted: File[], rejections: FileRejection[], event: DropEvent) => {
       const { toAdd, duplicates, overflow } = splitIncomingFiles({
