@@ -166,6 +166,13 @@ export { RcSesTooltip }
 export { RcSesTextField }
 export type { TextFieldProps, TextFieldPreset } from '@/components/form/inputs/TextField'
 export { DataPagination }
+export { default as RcSesTable } from '@/components/common/Table'
+export type {
+  RcSesTableCellType,
+  RcSesTableColumn,
+  RcSesTableDensity,
+  RcSesTableProps,
+} from '@/components/common/Table'
 export type { DataPaginationProps } from '@/components/common/DataPagination'
 export { default as ExpandButton } from '@/components/common/DataPagination/components/ExpandButton'
 export type { ExpandButtonProps } from '@/components/common/DataPagination/components/ExpandButton'
