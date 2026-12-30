@@ -1,0 +1,13 @@
+import{j as e,l as d}from"./iframe-_zdj_G51.js";import{R as s}from"./index-DfxhfupO.js";import{B as i}from"./Box-w-FLkyl7.js";import"./preload-helper-PPVm8Dsz.js";import"./Popover-BH2PKXAh.js";import"./generateUtilityClasses-DGi4yQgU.js";import"./useSlot-CvQNISCl.js";import"./mergeSlotProps-DZRlRWGf.js";import"./useForkRef-DawLmdLp.js";import"./mergeSlotProps-BXxzyT64.js";import"./ownerDocument-DW-IO8s5.js";import"./ownerWindow-HkKU3E4x.js";import"./debounce-Be36O1Ab.js";import"./Grow-CUqs8PeY.js";import"./Transition-c26qJf5d.js";import"./utils-CDc0CroC.js";import"./useReducedMotion-BMhv7OM-.js";import"./useTheme-CQyW5r5t.js";import"./getReactElementRef-Cln1huGu.js";import"./memoTheme-hJysrlXo.js";import"./Modal-CoU7qsC9.js";import"./getScrollbarSize-CaCM53D3.js";import"./createChainedFunction-BO_9K8Jh.js";import"./Portal-DSx9ikBd.js";import"./index-DkpVKTn4.js";import"./index-Bz3exV1M.js";import"./setRef-CQn2LYBI.js";import"./getActiveElement-BQgAPKnO.js";import"./contains-DSD8CO72.js";import"./Fade-CZQTK1Ad.js";import"./Paper-DpUtmZXd.js";const G={title:"Molecules/Popover",component:s,tags:["autodocs"],argTypes:{header:{control:"text"}},parameters:{docs:{description:{component:"`RcSesButtonWithPopover` owns the popover's open state internally and starts\nclosed, so `MuiPopover` never reached a visual baseline.\nThese stories render the popover itself, already open against a fixed anchor."}}}};function p({children:r,header:a}){const[n,c]=d.useState(null);return e.jsxs(i,{sx:{pb:"12rem"},children:[e.jsx(i,{ref:c,sx:{border:"1px dashed",borderColor:"divider",borderRadius:1,display:"inline-block",px:1.5,py:1},children:"Anchor"}),e.jsx(s,{anchorEl:n,header:a,open:!!n,children:r})]})}const o={args:{header:"Information",children:"Hover or click the question icon to see this popover content"},render:r=>e.jsx(p,{header:r.header,children:r.children})},t={args:{children:"Tinkami formatai: .doc, .xdoc, .pdf, .pages"},render:r=>e.jsx(p,{children:r.children})};o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  args: {
+    header: 'Information',
+    children: 'Hover or click the question icon to see this popover content'
+  },
+  render: args => <OpenPopover header={args.header}>{args.children}</OpenPopover>
+}`,...o.parameters?.docs?.source}}};t.parameters={...t.parameters,docs:{...t.parameters?.docs,source:{originalSource:`{
+  args: {
+    children: 'Tinkami formatai: .doc, .xdoc, .pdf, .pages'
+  },
+  render: args => <OpenPopover>{args.children}</OpenPopover>
+}`,...t.parameters?.docs?.source}}};const J=["Default","WithoutHeader"];export{o as Default,t as WithoutHeader,J as __namedExportsOrder,G as default};
+//# sourceMappingURL=Popover.stories-eg734iNB.js.map
