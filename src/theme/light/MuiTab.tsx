@@ -1,59 +1,70 @@
 import { Components } from '@mui/material'
 
 import { borderTokens } from '../borderTokens'
-import { colorPrimitiveVars, colorTokens } from '../colorTokens'
-import { spacingRoleBasedTokens } from '../spacingRoleBasedTokens'
-import { typographyTokens } from '../typographyTokens'
-
-// The folder tab states step through neutrals with no matching semantic role.
-const tabHoverBackground = colorPrimitiveVars.neutrals[200]
-const tabPressedBackground = colorPrimitiveVars.neutrals[300]
+import { colorTokens } from '../colorTokens'
+import { spacingRoleBasedTokens as space } from '../spacingRoleBasedTokens'
+import { typographyTokens as type } from '../typographyTokens'
 
 const MuiTab: Components['MuiTab'] = {
-  defaultProps: {
-    sx: {
-      columnGap: spacingRoleBasedTokens['space-6'],
-      px: spacingRoleBasedTokens['space-16'],
-      // Legacy 11px padding has no matching spacing token.
-      py: 1.375,
-    },
-  },
+  defaultProps: { disableRipple: true },
   styleOverrides: {
     root: {
-      backgroundColor: colorTokens['surface-muted'],
-      borderColor: colorTokens['border-subtle'],
-      borderStyle: 'solid solid none solid',
-      borderWidth: borderTokens['stroke-1'],
-      // Legacy folder corner radius has no 3px DS primitive.
-      borderTopLeftRadius: '.1875rem',
-      borderTopRightRadius: '.1875rem',
-      color: colorTokens['text-default'],
-      fontSize: typographyTokens['font-size-body-regular'],
-      fontWeight: typographyTokens['font-weight-body-regular'],
-      lineHeight: typographyTokens['line-height-body-regular'],
-      minHeight: '2.625rem',
+      minWidth: 0,
+      maxWidth: 'none',
+      minHeight: '3.25rem',
+      padding: `0 ${space['space-2']} ${borderTokens['stroke-2']}`,
+      '& .RcSesTab-label': {
+        display: 'inline-flex',
+        alignItems: 'center',
+        columnGap: space['space-4'],
+      },
+      '& .RcSesTab-count': {
+        display: 'inline-flex',
+        flexShrink: 0,
+        '& > *': {
+          boxSizing: 'border-box',
+          minWidth: '1.625rem',
+        },
+      },
+      '&:not(.MuiTab-wrapped):not(.MuiTab-fullWidth)': { whiteSpace: 'nowrap' },
       textTransform: 'none',
-
-      '&.Mui-selected': {
-        backgroundColor: `${colorTokens['surface-base']} !important`,
-        borderColor: colorTokens['border-default'],
-        borderBottomWidth: 0,
-        color: colorTokens['text-default'],
-        marginBottom: '-1px',
+      color: colorTokens['text-secondary'],
+      fontSize: type['font-size-body-large'],
+      fontWeight: type['font-weight-body-large'],
+      lineHeight: type['line-height-body-large'],
+      '[data-rc-tabs-size="compact"] &': {
+        minHeight: '2.75rem',
+        fontSize: type['font-size-body-regular'],
+        fontWeight: type['font-weight-body-regular'],
+        lineHeight: type['line-height-body-regular'],
       },
-
+      '&::after': {
+        content: '""',
+        position: 'absolute',
+        insetInline: space['space-2'],
+        bottom: 0,
+        height: borderTokens['stroke-2'],
+      },
       '&:hover': {
-        backgroundColor: tabHoverBackground,
+        color: colorTokens['text-default'],
+        '&::after': { backgroundColor: colorTokens['border-default'] },
       },
-
-      '&:active, &.Mui-focusVisible': {
-        backgroundColor: tabPressedBackground,
+      '&.Mui-selected': {
+        color: colorTokens['text-default'],
+        '&::after': { backgroundColor: colorTokens['border-focus'] },
       },
-
+      '&.Mui-focusVisible': {
+        borderRadius: borderTokens['radius-4'],
+        outline: `${borderTokens['stroke-2']} solid ${colorTokens['border-focus']}`,
+        outlineOffset: 0,
+      },
       '&.Mui-disabled': {
-        backgroundColor: colorTokens['surface-muted'],
-        borderColor: colorTokens['border-default'],
         color: colorTokens['text-disabled'],
+        '& .RcSesTab-count > *': {
+          color: 'inherit',
+          borderColor: colorTokens['border-subtle'],
+        },
+        '&.Mui-selected::after': { backgroundColor: colorTokens['border-subtle'] },
       },
     },
   },

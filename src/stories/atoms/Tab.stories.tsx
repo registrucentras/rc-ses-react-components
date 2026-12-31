@@ -1,43 +1,40 @@
 import { Meta, StoryObj } from '@storybook/react-vite'
+import { useId } from 'react'
 
 import RcSesTab from '@/components/common/Tabs/Tab'
+import RcSesTabPanel from '@/components/common/Tabs/TabPanel'
 import RcSesTabs from '@/components/common/Tabs/Tabs'
 
 const meta: Meta<typeof RcSesTab> = {
   title: 'Atoms/Tab',
   component: RcSesTab,
   tags: ['autodocs'],
-  // From MUI 9 a Tab must sit inside a Tabs provider: Tabs supplies the
-  // RovingTabIndexContext, and a standalone Tab throws without it. These stories
-  // used to render the Tab bare, which worked up to MUI 7.
-  decorators: [
-    (Story) => (
-      <RcSesTabs value={0} onChange={() => {}}>
-        <Story />
-      </RcSesTabs>
-    ),
-  ],
+  render: function Example(args) {
+    const idPrefix = useId()
+    return (
+      <>
+        <RcSesTabs value={0}>
+          <RcSesTab {...args} idPrefix={idPrefix} value={0} />
+        </RcSesTabs>
+        <RcSesTabPanel idPrefix={idPrefix} index={0} activeTab={0}>
+          {args.label}
+        </RcSesTabPanel>
+      </>
+    )
+  },
   argTypes: {
+    count: { control: 'number' },
     disabled: { control: 'boolean' },
     label: { control: 'text' },
-    icon: { control: 'text' },
-    iconPosition: {
-      control: { type: 'select', options: ['top', 'bottom', 'start', 'end'] },
-    },
   },
 }
 
 export default meta
 type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
-  args: { label: 'Tab Label' },
-}
+export const Default: Story = { args: { label: 'Visi' } }
+export const WithCount: Story = { args: { label: 'Vykdomi', count: 10 } }
+export const Disabled: Story = { args: { label: 'Archyvas', count: 3, disabled: true } }
 
 export const WithIcon: Story = {
-  args: { label: 'Home', icon: '⭐', iconPosition: 'start' },
-}
-
-export const Disabled: Story = {
-  args: { label: 'Disabled Tab', disabled: true },
+  args: { label: 'Home', icon: <span aria-hidden>★</span>, iconPosition: 'start' },
 }
