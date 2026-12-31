@@ -5,17 +5,25 @@ import { borderTokens } from '@/theme/borderTokens'
 import { colorTokens } from '@/theme/colorTokens'
 
 interface Props {
-  activeTab: number
+  idPrefix?: string
+  activeTab: number | string
   children?: React.ReactNode
-  index: number
+  index: number | string
 }
-function RcSesTabPanel({ activeTab, children, index, ...rest }: Props) {
+function RcSesTabPanel({
+  activeTab,
+  children,
+  index,
+  idPrefix = 'rc-ses-tab',
+  ...rest
+}: Props) {
   return (
     <Box
       role='tabpanel'
       hidden={activeTab !== index}
-      id={`rc-ses-tab-panel-${index}`}
-      aria-labelledby={`rc-ses-tab--${index}`}
+      id={`${idPrefix}-panel-${index}`}
+      tabIndex={0}
+      aria-labelledby={`${idPrefix}--${index}`}
       sx={{
         backgroundColor: colorTokens['surface-base'],
         borderBottomLeftRadius: borderTokens['radius-6'],

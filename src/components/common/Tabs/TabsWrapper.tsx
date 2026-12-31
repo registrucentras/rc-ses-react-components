@@ -9,6 +9,7 @@ interface Props {
   children?: React.ReactNode
   heading?: React.ReactNode
 }
+/** @deprecated Use Card with CardHeader instead. */
 function RcSesTabsWrapper({ children, heading }: Props) {
   return (
     <Box

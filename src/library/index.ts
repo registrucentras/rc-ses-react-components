@@ -161,6 +161,9 @@ export { RcSesRadioButtonGroup }
 export { RcSesSearchInput }
 export { RcSesSearchableField }
 export { RcSesSelect }
+
+export type { RcSesTabProps } from '@/components/common/Tabs/Tab'
+export type { RcSesTabsProps } from '@/components/common/Tabs/Tabs'
 export { RcSesTab, RcSesTabPanel, RcSesTabs, RcSesTabsWrapper }
 export { RcSesTooltip }
 export { RcSesTextField }
