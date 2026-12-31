@@ -18,6 +18,11 @@
       "showMore": "Rodyti daugiau",
       "showLess": "Rodyti mažiau"
     },
+    "RcSesTable": {
+      "selection": "Pasirinkimas",
+      "selectAll": "Pasirinkti visus įrašus",
+      "selectRow": "Pasirinkti {{id}}"
+    },
     "RcSesAlert": {
       "close": "Uždaryti"
     },

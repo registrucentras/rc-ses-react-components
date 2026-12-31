@@ -173,6 +173,7 @@ export type {
   RcSesTableDensity,
   RcSesTablePagination,
   RcSesTableProps,
+  RcSesTableSelectionMode,
   RcSesTableSortDirection,
 } from '@/components/common/Table'
 export type { DataPaginationProps } from '@/components/common/DataPagination'

@@ -10,6 +10,7 @@ import {
 } from '@mui/material'
 import { CaretUpDownIcon } from '@phosphor-icons/react'
 import { type Key, type ReactNode, useCallback, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import {
   CaretDownBoldIcon,
@@ -27,6 +28,7 @@ import {
   clampPage,
   usePaginationLayout,
 } from '@/components/common/DataPagination/paginationModel'
+import RcSesSimpleCheckbox from '@/components/form/inputs/SimpleCheckbox'
 import { borderTokens } from '@/theme/borderTokens'
 import { colorTokens } from '@/theme/colorTokens'
 import { spacingRoleBasedTokens as space } from '@/theme/spacingRoleBasedTokens'
@@ -34,6 +36,7 @@ import '@/theme/tokens.css'
 import { typographyTokens as typography } from '@/theme/typographyTokens'
 
 export type RcSesTableDensity = 'regular' | 'compact'
+export type RcSesTableSelectionMode = 'none' | 'single' | 'multiple'
 export type RcSesTableSortDirection = 'asc' | 'desc' | null
 export type RcSesTableCellType =
   | 'text'
@@ -120,6 +123,11 @@ export interface RcSesTableProps<T> {
   getItemId: (item: T) => Key
   ariaLabel: string
   density?: RcSesTableDensity
+  /** Adds a selection column. Defaults to none. */
+  selectionMode?: RcSesTableSelectionMode
+  /** Pass a set to control selection externally. IDs are stringified getItemId values. */
+  selectedKeys?: ReadonlySet<string>
+  onSelectionChange?: (selectedIds: Set<string>) => void
   /** Enabled by default. Pass false to display all rows. */
   pagination?: boolean | RcSesTablePagination
   className?: string
@@ -289,10 +297,53 @@ export default function RcSesTable<T>({
   getItemId,
   ariaLabel,
   density = 'regular',
+  selectionMode = 'none',
+  selectedKeys,
+  onSelectionChange,
   pagination = true,
   className,
 }: RcSesTableProps<T>) {
   const [sort, setSort] = useState<SortState | null>(null)
+  const { t } = useTranslation('input', { keyPrefix: 'components.RcSesTable' })
+  const [selection, setSelection] = useState(() => ({
+    mode: selectionMode,
+    keys: new Set<string>(),
+  }))
+  if (selection.mode !== selectionMode) {
+    setSelection({ mode: selectionMode, keys: new Set() })
+  }
+  const selected = selectedKeys ?? selection.keys
+  const hasSelection = selectionMode !== 'none'
+  const selectableIds = useMemo(
+    () =>
+      selectionMode === 'multiple' ? data.map((item) => String(getItemId(item))) : [],
+    [data, getItemId, selectionMode],
+  )
+  const allSelected =
+    selectableIds.length > 0 && selectableIds.every((id) => selected.has(id))
+  const partiallySelected = !allSelected && selectableIds.some((id) => selected.has(id))
+
+  function updateSelection(keys: Set<string>) {
+    if (selectedKeys === undefined) setSelection({ mode: selectionMode, keys })
+    onSelectionChange?.(new Set(keys))
+  }
+
+  function toggleSelection(id: string, checked: boolean) {
+    const next = selectionMode === 'single' ? new Set<string>() : new Set(selected)
+    if (checked) next.add(id)
+    else next.delete(id)
+    updateSelection(next)
+  }
+
+  function toggleAll(checked: boolean) {
+    const next = new Set(selected)
+    selectableIds.forEach((id) => {
+      if (checked) next.add(id)
+      else next.delete(id)
+    })
+    updateSelection(next)
+  }
+
   const options = typeof pagination === 'object' ? pagination : undefined
   const [page, setPage] = useState(options?.defaultPage ?? 1)
   const { pageSize } = usePaginationLayout(
@@ -412,6 +463,7 @@ export default function RcSesTable<T>({
           }}
         >
           <colgroup>
+            {hasSelection && <col style={{ width: space['space-48'] }} />}
             {columns.map(({ key, width, type }) => (
               <col
                 key={key}
@@ -427,6 +479,25 @@ export default function RcSesTable<T>({
           </colgroup>
           <TableHead>
             <TableRow>
+              {hasSelection && (
+                <TableCell
+                  scope='col'
+                  align='center'
+                  aria-label={t('selection')}
+                  sx={{ padding: 0 }}
+                >
+                  {selectionMode === 'multiple' && (
+                    <RcSesSimpleCheckbox
+                      checked={allSelected}
+                      indeterminate={partiallySelected}
+                      disabled={selectableIds.length === 0}
+                      slotProps={{ input: { 'aria-label': t('selectAll') } }}
+                      onChange={(_, checked) => toggleAll(checked)}
+                      sx={{ padding: 0 }}
+                    />
+                  )}
+                </TableCell>
+              )}
               {columns.map((column) => (
                 <HeaderCell
                   key={column.key}
@@ -442,34 +513,50 @@ export default function RcSesTable<T>({
             </TableRow>
           </TableHead>
           <TableBody>
-            {visibleRows.map((item, index) => (
-              <TableRow key={getItemId(item)}>
-                {columns.map((column) => (
-                  <TableCell
-                    key={column.key}
-                    component={column.isRowHeader ? 'th' : 'td'}
-                    scope={column.isRowHeader ? 'row' : undefined}
-                    align={column.align ?? defaultAlignment[column.type ?? 'text']}
-                    data-fixed-edge={column.fixedEdge}
-                    sx={{
-                      padding: 'var(--rc-table-padding)',
-                      ...(column.type === 'checkbox' && {
-                        '& > .MuiCheckbox-root': { padding: 0 },
-                      }),
-                      ...(column.type === 'expand' || column.type === 'expanded'
-                        ? { paddingRight: 0 }
-                        : {}),
-                    }}
-                  >
-                    {renderContent(
-                      column,
-                      item,
-                      pagination && !controlled ? start + index : index,
-                    )}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))}
+            {visibleRows.map((item, index) => {
+              const id = String(getItemId(item))
+              return (
+                <TableRow
+                  key={id}
+                  aria-selected={hasSelection ? selected.has(id) : undefined}
+                >
+                  {hasSelection && (
+                    <TableCell align='center' sx={{ padding: 0 }}>
+                      <RcSesSimpleCheckbox
+                        checked={selected.has(id)}
+                        slotProps={{ input: { 'aria-label': t('selectRow', { id }) } }}
+                        onChange={(_, checked) => toggleSelection(id, checked)}
+                        sx={{ padding: 0 }}
+                      />
+                    </TableCell>
+                  )}
+                  {columns.map((column) => (
+                    <TableCell
+                      key={column.key}
+                      component={column.isRowHeader ? 'th' : 'td'}
+                      scope={column.isRowHeader ? 'row' : undefined}
+                      align={column.align ?? defaultAlignment[column.type ?? 'text']}
+                      data-fixed-edge={column.fixedEdge}
+                      sx={{
+                        padding: 'var(--rc-table-padding)',
+                        ...(column.type === 'checkbox' && {
+                          '& > .MuiCheckbox-root': { padding: 0 },
+                        }),
+                        ...(column.type === 'expand' || column.type === 'expanded'
+                          ? { paddingRight: 0 }
+                          : {}),
+                      }}
+                    >
+                      {renderContent(
+                        column,
+                        item,
+                        pagination && !controlled ? start + index : index,
+                      )}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              )
+            })}
           </TableBody>
         </Table>
       </TableContainer>

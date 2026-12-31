@@ -1,6 +1,6 @@
 import { Box } from '@mui/material'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { type Key, useState } from 'react'
+import { useState } from 'react'
 
 import { PlusIcon } from '@/assets/icons/phosphorIcons'
 import RcSesButton from '@/components/common/Button'
@@ -10,7 +10,6 @@ import RcSesTable, {
   type RcSesTableProps,
   type RcSesTableSortDirection,
 } from '@/components/common/Table'
-import RcSesSimpleCheckbox from '@/components/form/inputs/SimpleCheckbox'
 
 interface RecordItem {
   id: string
@@ -95,33 +94,16 @@ const columns: RcSesTableColumn<RecordItem>[] = [
   },
 ]
 
-function TableDemo({ columns: demoColumns, ...args }: RcSesTableProps<RecordItem>) {
-  const [selectedIds, setSelectedIds] = useState<Set<Key>>(() => new Set())
-  const selection: RcSesTableColumn<RecordItem> = {
-    key: 'selection',
-    label: 'Pasirinkimas',
-    type: 'checkbox',
-    renderHeader: () => null,
-    renderCell: (item) => {
-      const id = args.getItemId(item)
-      return (
-        <RcSesSimpleCheckbox
-          checked={selectedIds.has(id)}
-          slotProps={{ input: { 'aria-label': `Pasirinkti ${item.id}` } }}
-          onChange={(_, checked) => {
-            setSelectedIds((previous) => {
-              const next = new Set(previous)
-              if (checked) next.add(id)
-              else next.delete(id)
-              return next
-            })
-          }}
-        />
-      )
-    },
-  }
-
-  return <RcSesTable {...args} columns={[selection, ...demoColumns]} />
+function SelectionDemo(args: RcSesTableProps<RecordItem>) {
+  const [ids, setIds] = useState<Set<string>>(() => new Set())
+  return (
+    <>
+      <RcSesTable {...args} onSelectionChange={setIds} />
+      <Box component='output' sx={{ display: 'block', mt: 2, overflowWrap: 'anywhere' }}>
+        Pasirinkti įrašai ({ids.size}) {Array.from(ids).join(', ')}
+      </Box>
+    </>
+  )
 }
 
 function ControlledSortingDemo({
@@ -187,7 +169,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The table sorts the full dataset before paging. By default it shows 10 rows on desktop and 5 on mobile. Set pagination to false to show all rows. For controlled pagination, supply the current page of rows and pagination with page, totalItems and onChange. Use sortable and sortKey for internal sorting or sortDirection and onSortClick for controlled sorting.',
+          'Use selectionMode to enable single or multiple row selection. onSelectionChange returns a Set of string IDs. In multiple mode the header checkbox selects all supplied records, including other local pages. Pass selectedKeys to control selection. The table sorts the full dataset before paging. By default it shows 10 rows on desktop and 5 on mobile. Set pagination to false to show all rows. For controlled pagination, supply the current page of rows and pagination with page, totalItems and onChange. Use sortable and sortKey for internal sorting or sortDirection and onSortClick for controlled sorting.',
       },
     },
   },
@@ -197,9 +179,12 @@ const meta = {
     ariaLabel: 'Įgaliojimai',
     getItemId: (item) => item.id,
     density: 'regular',
+    selectionMode: 'none',
   },
   argTypes: {
     density: { control: 'radio', options: ['regular', 'compact'] },
+    selectionMode: { control: 'radio', options: ['none', 'single', 'multiple'] },
+    selectedKeys: { control: false },
     columns: { control: false },
     getItemId: { control: false },
     pagination: { control: 'object' },
@@ -216,8 +201,20 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Regular: Story = {
-  render: (args) => <TableDemo {...args} />,
+export const Regular: Story = {}
+
+export const SingleSelection: Story = {
+  args: { selectionMode: 'single' },
+  render: (args) => <SelectionDemo key={args.selectionMode} {...args} />,
+}
+
+export const MultipleSelection: Story = {
+  args: { selectionMode: 'multiple' },
+  render: (args) => <SelectionDemo key={args.selectionMode} {...args} />,
+}
+
+export const WithoutSelection: Story = {
+  args: { selectionMode: 'none' },
 }
 
 export const ControlledSorting: Story = {
@@ -229,8 +226,7 @@ export const Compact: Story = {
 }
 
 export const UncontrolledPagination: Story = {
-  args: { data: records },
-  render: (args) => <TableDemo {...args} />,
+  args: { data: records, selectionMode: 'multiple' },
 }
 
 export const ControlledPagination: Story = {
@@ -271,8 +267,8 @@ export const MobilePagination: Story = {
 export const RowStates: Story = {
   args: {
     data: data.slice(0, 3),
+    selectionMode: 'multiple',
   },
-  render: (args) => <TableDemo {...args} />,
 }
 
 export const HeaderVariants: Story = {

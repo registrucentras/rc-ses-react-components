@@ -18,6 +18,11 @@
       "showMore": "Show more",
       "showLess": "Show less"
     },
+    "RcSesTable": {
+      "selection": "Selection",
+      "selectAll": "Select all records",
+      "selectRow": "Select {{id}}"
+    },
     "RcSesAlert": {
       "close": "Close"
     },
