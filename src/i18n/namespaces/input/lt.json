@@ -21,10 +21,10 @@
     "RcSesTable": {
       "selection": "Pasirinkimas",
       "selectAll": "Pasirinkti visus įrašus",
-      "selectRow": "Pasirinkti {{id}}",
+      "selectRow": "Pasirinkti {{label}}",
       "details": "Išsami informacija",
-      "expandRow": "Rodyti įrašo {{id}} informaciją",
-      "collapseRow": "Slėpti įrašo {{id}} informaciją"
+      "expandRow": "Rodyti įrašo {{label}} informaciją",
+      "collapseRow": "Slėpti įrašo {{label}} informaciją"
     },
     "RcSesAlert": {
       "close": "Uždaryti"

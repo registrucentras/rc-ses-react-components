@@ -129,6 +129,8 @@ export interface RcSesTableProps<T> {
   data: readonly T[]
   columns: readonly RcSesTableColumn<T>[]
   getItemId: (item: T) => Key
+  /** Accessible row name for selection and expansion, e.g. for custom JSX cells. */
+  getRowLabel?: CellRenderer<T, string>
   ariaLabel: string
   density?: RcSesTableDensity
   /** Adds a selection column. Defaults to none. */
@@ -351,6 +353,7 @@ export default function RcSesTable<T>({
   data,
   columns,
   getItemId,
+  getRowLabel,
   ariaLabel,
   density = 'regular',
   selectionMode = 'none',
@@ -442,6 +445,10 @@ export default function RcSesTable<T>({
       }))
     : contentColumns
   const activeColumn = dataColumns.find((column) => column.key === sort?.key)
+  const rowHeader = dataColumns.find((column) => column.isRowHeader)
+  const labelColumn =
+    rowHeader ?? dataColumns.find((column) => !column.type || column.type === 'text')
+  const labelIndex = labelColumn ? dataColumns.indexOf(labelColumn) : -1
   const internalSort = activeColumn?.sortable && activeColumn.sortDirection === undefined
   const sortKey = internalSort ? activeColumn.sortKey : undefined
   const direction = internalSort ? (sort?.direction ?? null) : null
@@ -614,9 +621,23 @@ export default function RcSesTable<T>({
             {visibleRows.map((item, index) => {
               const id = String(getItemId(item))
               const rowIndex = pagination && !controlled ? start + index : index
+              const cellContents = dataColumns.map((column) =>
+                renderContent(column, item, rowIndex),
+              )
               const detailId = `${tableId}-detail-${encodeURIComponent(id)}`
               const canExpand =
                 !!renderRowDetails && (isRowExpandable?.(item, rowIndex) ?? true)
+              const labelContent = cellContents[labelIndex]
+              const cellText =
+                typeof labelContent === 'string' || typeof labelContent === 'number'
+                  ? String(labelContent).trim()
+                  : ''
+              const rowLabel =
+                (hasSelection || canExpand
+                  ? getRowLabel?.(item, rowIndex).trim()
+                  : undefined) ||
+                cellText ||
+                id
               const customToggle = canExpand
                 ? expansionColumn?.renderCell(item, rowIndex)
                 : undefined
@@ -627,7 +648,7 @@ export default function RcSesTable<T>({
                 <ExpandButton
                   ariaLabel={
                     customToggle?.ariaLabel ??
-                    t(expanded ? 'collapseRow' : 'expandRow', { id })
+                    t(expanded ? 'collapseRow' : 'expandRow', { label: rowLabel })
                   }
                   expanded={expanded}
                   controls={detailId}
@@ -649,7 +670,9 @@ export default function RcSesTable<T>({
                       >
                         <RcSesSimpleCheckbox
                           checked={selected.has(id)}
-                          slotProps={{ input: { 'aria-label': t('selectRow', { id }) } }}
+                          slotProps={{
+                            input: { 'aria-label': t('selectRow', { label: rowLabel }) },
+                          }}
                           onChange={(_, checked) => toggleSelection(id, checked)}
                           sx={{ padding: 0 }}
                         />
@@ -689,10 +712,10 @@ export default function RcSesTable<T>({
                             }}
                           >
                             {toggle}
-                            {renderContent(column, item, rowIndex)}
+                            {cellContents[columnIndex]}
                           </Box>
                         ) : (
-                          renderContent(column, item, rowIndex)
+                          cellContents[columnIndex]
                         )}
                       </TableCell>
                     ))}

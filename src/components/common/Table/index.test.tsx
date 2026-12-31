@@ -20,6 +20,54 @@ const props: RcSesTableProps<number> = {
 }
 
 describe('RcSesTable row details', () => {
+  test('uses the row header text for both controls and falls back to the ID for blank text', () => {
+    const renderCell = vi.fn((item: number) => (item === 3 ? '  Užsakymas  ' : ' '))
+    render(
+      <RcSesTable
+        {...props}
+        columns={[
+          ...props.columns,
+          { key: 'name', label: 'Pavadinimas', isRowHeader: true, renderCell },
+        ]}
+        selectionMode='multiple'
+        renderRowDetails={(item) => `Įrašas ${item}`}
+      />,
+    )
+
+    expect(renderCell).toHaveBeenCalledTimes(2)
+    expect(
+      screen.getByRole('checkbox', { name: 'Pasirinkti Užsakymas' }),
+    ).toBeInTheDocument()
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Rodyti įrašo Užsakymas informaciją' }),
+    )
+    expect(
+      screen.getByRole('button', { name: 'Slėpti įrašo Užsakymas informaciją' }),
+    ).toBeVisible()
+    expect(screen.getByRole('checkbox', { name: 'Pasirinkti 1' })).toBeInTheDocument()
+  })
+
+  test('allows a custom accessible row label for JSX content', () => {
+    render(
+      <RcSesTable
+        {...props}
+        columns={[
+          {
+            key: 'name',
+            label: 'Pavadinimas',
+            isRowHeader: true,
+            renderCell: (item) => <strong>Įrašas {item}</strong>,
+          },
+        ]}
+        getRowLabel={(item) => `Įrašas ${item}`}
+        selectionMode='single'
+      />,
+    )
+    expect(
+      screen.getByRole('checkbox', { name: 'Pasirinkti Įrašas 3' }),
+    ).toBeInTheDocument()
+  })
+
   test('only expandable rows have a toggle and details, even with default expanded keys', () => {
     render(
       <RcSesTable
