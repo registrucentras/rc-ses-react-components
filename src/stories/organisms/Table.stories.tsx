@@ -7,6 +7,7 @@ import RcSesButton from '@/components/common/Button'
 import { usePaginationLayout } from '@/components/common/DataPagination/paginationModel'
 import RcSesTable, {
   type RcSesTableColumn,
+  RcSesTableDetailField,
   type RcSesTableProps,
   type RcSesTableSortDirection,
 } from '@/components/common/Table'
@@ -169,7 +170,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Use selectionMode to enable single or multiple row selection. onSelectionChange returns a Set of string IDs. In multiple mode the header checkbox selects all supplied records, including other local pages. Pass selectedKeys to control selection. The table sorts the full dataset before paging. By default it shows 10 rows on desktop and 5 on mobile. Set pagination to false to show all rows. For controlled pagination, supply the current page of rows and pagination with page, totalItems and onChange. Use sortable and sortKey for internal sorting or sortDirection and onSortClick for controlled sorting.',
+          'Use renderRowDetails to add expandable rows. RcSesTableDetailField displays a label and value. Use selectionMode to enable single or multiple row selection. onSelectionChange returns a Set of string IDs. In multiple mode the header checkbox selects all supplied records, including other local pages. Pass selectedKeys to control selection. The table sorts the full dataset before paging. By default it shows 10 rows on desktop and 5 on mobile. Set pagination to false to show all rows. For controlled pagination, supply the current page of rows and pagination with page, totalItems and onChange. Use sortable and sortKey for internal sorting or sortDirection and onSortClick for controlled sorting.',
       },
     },
   },
@@ -281,6 +282,187 @@ export const HeaderVariants: Story = {
       { ...columns[3], sortDirection: 'desc' },
     ],
   },
+}
+
+interface Order {
+  id: string
+  number: string
+  title: string
+  date: string
+  status: string
+  variant: 'success' | 'warning' | 'info' | 'error'
+  action: string
+  company: string
+  purpose: string
+}
+
+const orders: Order[] = [
+  {
+    id: '1',
+    number: '-',
+    title: 'Nekilnojamojo daikto įregistravimas',
+    date: '2026-10-12',
+    status: 'Reikia veiksmo',
+    variant: 'warning',
+    action: 'Įkelti dokumentus',
+    company: 'UAB „Pavyzdys“',
+    purpose: 'Nekilnojamojo daikto registracija',
+  },
+  {
+    id: '7258454',
+    number: '7258454',
+    title: 'NS finansinių ataskaitų dokumentų užsakymas',
+    date: '2026-10-02',
+    status: 'Įvykdytas',
+    variant: 'success',
+    action: 'Atsisiųsti rezultatus',
+    company: 'UAB „Pavyzdys“',
+    purpose: 'Teisės aktuose nustatytoms funkcijoms atlikti',
+  },
+  {
+    id: '7258412',
+    number: '7258412',
+    title: 'Nekilnojamojo turto registro išrašas',
+    date: '2026-09-30',
+    status: 'Vykdomas',
+    variant: 'info',
+    action: 'Peržiūrėti užsakymą',
+    company: 'UAB „Pavyzdys“',
+    purpose: 'Duomenų patikrinimas',
+  },
+  {
+    id: '4',
+    number: '-',
+    title: 'Adreso istorijos užsakymas',
+    date: '2026-09-28',
+    status: 'Atmestas',
+    variant: 'error',
+    action: 'Užsakyti iš naujo',
+    company: 'UAB „Pavyzdys“',
+    purpose: 'Adreso patikslinimas',
+  },
+]
+
+function ExpandableOrders({
+  isRowExpandable,
+  selectionMode = 'none',
+}: Pick<RcSesTableProps<Order>, 'isRowExpandable' | 'selectionMode'>) {
+  const { isMobile } = usePaginationLayout()
+  const titleWidth = selectionMode === 'none' ? 300 : 252
+  const numberColumn: RcSesTableColumn<Order> = {
+    key: 'number',
+    label: 'Prašymo numeris',
+    width: 140,
+    sortable: true,
+    sortKey: 'number',
+    renderCell: (order) => order.number,
+  }
+  const orderColumns: RcSesTableColumn<Order>[] = [
+    ...(isMobile ? [] : [numberColumn]),
+    {
+      key: 'title',
+      label: 'Pavadinimas',
+      width: isMobile ? 136 : titleWidth,
+      isRowHeader: true,
+      sortable: !isMobile,
+      sortKey: 'title',
+      renderCell: (order) =>
+        isMobile && order.id === '7258454'
+          ? 'NS finansinių ataskaitų užsakymas'
+          : order.title,
+    },
+    {
+      key: 'date',
+      label: isMobile ? 'Pateikta' : 'Pateikimo data',
+      width: isMobile ? 120 : 140,
+      sortable: true,
+      sortKey: 'date',
+      renderCell: (order) => order.date,
+    },
+    {
+      key: 'status',
+      label: 'Statusas',
+      type: 'status',
+      width: isMobile ? 160 : 152,
+      renderCell: (order) => ({ label: order.status, variant: order.variant }),
+    },
+    {
+      key: 'action',
+      label: 'Veiksmai',
+      type: 'action',
+      align: 'left',
+      width: isMobile ? 200 : 220,
+      renderHeader: () => null,
+      renderCell: (order) => (
+        <RcSesButton size='small' variant='outlined' color='grey'>
+          {order.action}
+        </RcSesButton>
+      ),
+    },
+  ]
+
+  return (
+    <Box sx={{ maxWidth: isMobile ? 358 : 1000 }}>
+      <RcSesTable
+        ariaLabel='Užsakymai'
+        data={isMobile ? orders.slice(0, 3) : orders}
+        columns={orderColumns}
+        getItemId={(order) => order.id}
+        selectionMode={selectionMode}
+        isRowExpandable={isRowExpandable}
+        defaultExpandedKeys={new Set(['7258454'])}
+        renderRowDetails={(order) => (
+          <>
+            {isMobile && (
+              <RcSesTableDetailField label='Prašymo numeris'>
+                {order.number}
+              </RcSesTableDetailField>
+            )}
+            <RcSesTableDetailField label='Juridinis asmuo'>
+              {order.company}
+              {!isMobile && ', 304000000'}
+            </RcSesTableDetailField>
+            {!isMobile && order.id === '7258454' && (
+              <>
+                <RcSesTableDetailField label='Laikotarpis, ataskaitų tipas'>
+                  2016-01-01 - 2016-12-31, metinės finansinės ataskaitos
+                </RcSesTableDetailField>
+                <RcSesTableDetailField label='Pasirinkti dokumentai'>
+                  Aiškinamasis raštas
+                </RcSesTableDetailField>
+              </>
+            )}
+            <RcSesTableDetailField label='Tikslas'>{order.purpose}</RcSesTableDetailField>
+          </>
+        )}
+      />
+    </Box>
+  )
+}
+
+export const ExpandableRows: Story = {
+  render: () => <ExpandableOrders />,
+}
+
+export const ExpandableRowsWithSelection: Story = {
+  args: { selectionMode: 'multiple' },
+  render: ({ selectionMode }) => <ExpandableOrders selectionMode={selectionMode} />,
+}
+
+export const PartiallyExpandableRows: Story = {
+  render: () => <ExpandableOrders isRowExpandable={(order) => order.number !== '-'} />,
+}
+
+export const MobileExpandableRows: Story = {
+  tags: ['viewport-390', '!autodocs'],
+  globals: { viewport: { value: 'mobile390' } },
+  render: () => <ExpandableOrders />,
+}
+
+export const MobileExpandableRowsWithSelection: Story = {
+  ...ExpandableRowsWithSelection,
+  tags: ['viewport-390', '!autodocs'],
+  globals: { viewport: { value: 'mobile390' } },
 }
 
 function CellTypesDemo({ columns: demoColumns, ...args }: RcSesTableProps<RecordItem>) {

@@ -166,7 +166,7 @@ export { RcSesTooltip }
 export { RcSesTextField }
 export type { TextFieldProps, TextFieldPreset } from '@/components/form/inputs/TextField'
 export { DataPagination }
-export { default as RcSesTable } from '@/components/common/Table'
+export { default as RcSesTable, RcSesTableDetailField } from '@/components/common/Table'
 export type {
   RcSesTableCellType,
   RcSesTableColumn,

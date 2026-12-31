@@ -21,7 +21,10 @@
     "RcSesTable": {
       "selection": "Selection",
       "selectAll": "Select all records",
-      "selectRow": "Select {{id}}"
+      "selectRow": "Select {{id}}",
+      "details": "Details",
+      "expandRow": "Show details for {{id}}",
+      "collapseRow": "Hide details for {{id}}"
     },
     "RcSesAlert": {
       "close": "Close"

@@ -19,6 +19,54 @@ const props: RcSesTableProps<number> = {
   pagination: { desktopPageSize: 2, mobilePageSize: 2 },
 }
 
+describe('RcSesTable row details', () => {
+  test('only expandable rows have a toggle and details, even with default expanded keys', () => {
+    render(
+      <RcSesTable
+        {...props}
+        isRowExpandable={(item) => item === 1}
+        defaultExpandedKeys={new Set(['3', '1'])}
+        renderRowDetails={(item) => `Įrašas ${item}`}
+      />,
+    )
+
+    expect(
+      screen.queryByRole('button', { name: /įrašo 3 informaciją/ }),
+    ).not.toBeInTheDocument()
+    expect(screen.queryByText('Įrašas 3')).not.toBeInTheDocument()
+    expect(screen.getByText('Įrašas 1')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Slėpti įrašo 1 informaciją' }))
+    expect(screen.queryByText('Įrašas 1')).not.toBeInTheDocument()
+  })
+
+  test('keeps details linked to the record across sorting and paging', () => {
+    render(
+      <RcSesTable
+        {...props}
+        selectionMode='multiple'
+        renderRowDetails={(item) => `Įrašas ${item}`}
+      />,
+    )
+
+    const toggle = screen.getByRole('button', { name: 'Rodyti įrašo 3 informaciją' })
+    const detail = document.getElementById(toggle.getAttribute('aria-controls')!)
+    expect(detail).not.toBeVisible()
+    fireEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(detail).toBeVisible()
+    expect(detail).toHaveTextContent('Įrašas 3')
+    expect(detail?.querySelector('td')).toHaveAttribute('colspan', '3')
+    expect(screen.getByRole('checkbox', { name: 'Pasirinkti 3' })).not.toBeChecked()
+
+    fireEvent.click(screen.getByRole('button', { name: 'ID' }))
+    expect(screen.queryByText('Įrašas 3')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Kitas puslapis' }))
+    expect(screen.getByText('Įrašas 3')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Slėpti įrašo 3 informaciją' }))
+    expect(screen.queryByText('Įrašas 3')).not.toBeInTheDocument()
+  })
+})
+
 describe('RcSesTable selection', () => {
   test('keeps selected IDs across local pages and sorting', () => {
     const onSelectionChange = vi.fn()
